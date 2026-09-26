@@ -1,0 +1,8 @@
+{
+  "name": "Base Hostel",
+  "description": "Sinta-se em casa, viva como um local. Reserve sua estadia no Base Hostel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
