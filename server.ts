@@ -1,5 +1,6 @@
 import express from 'express';
 import path from 'path';
+import fs from 'fs';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI } from '@google/genai';
 import dotenv from 'dotenv';
@@ -10,14 +11,15 @@ dotenv.config();
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const isProd = process.env.NODE_ENV === 'production';
 
-const ai = new GoogleGenAI({
-  apiKey: process.env.GEMINI_API_KEY,
+const geminiApiKey = process.env.GEMINI_API_KEY;
+const ai = geminiApiKey ? new GoogleGenAI({
+  apiKey: geminiApiKey,
   httpOptions: {
     headers: {
       'User-Agent': 'aistudio-build',
     }
   }
-});
+}) : null;
 
 const SYSTEM_INSTRUCTION = `Você é o Concierge Virtual do Base Hostel. 
 Seu tom é amigável, autêntico, jovem e prestativo. Você fala em Português do Brasil.
@@ -40,8 +42,10 @@ async function startServer() {
   const app = express();
   app.use(express.json());
 
+  let vite: any = null;
+
   if (!isProd) {
-    const vite = await createViteServer({
+    vite = await createViteServer({
       server: { 
         middlewareMode: true,
         hmr: process.env.DISABLE_HMR !== 'true',
@@ -58,14 +62,16 @@ async function startServer() {
     try {
       const { message, history } = req.body;
       
-      // The history in the request is expected to be an array of { role: string, parts: { text: string }[] }
-      // We need to include the system instruction in the chat creation or as the first message if needed,
-      // but the new SDK allows config in generateContent.
-      
+      if (!ai) {
+        return res.json({ 
+          text: 'Olá! Sou o concierge virtual do Base Hostel. No momento estou operando em modo demonstrativo (configure a GEMINI_API_KEY no arquivo .env para respostas completas de IA). Para reservas e disponibilidade em tempo real, utilize os botões "Ver Disponibilidade" na página!' 
+        });
+      }
+
       const response = await ai.models.generateContent({
         model: "gemini-3.8-flash",
         contents: [
-          ...history,
+          ...(history || []),
           { role: 'user', parts: [{ text: message }] }
         ],
         config: {
@@ -81,23 +87,22 @@ async function startServer() {
   });
 
   // Handle SPA routing
-  app.get('*', async (req, res) => {
-    if (isProd) {
-      res.sendFile(path.join(__dirname, 'dist/index.html'));
-    } else {
-      const template = `<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Base Hostel | Viva como um Local</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>`;
-      res.status(200).set({ 'Content-Type': 'text/html' }).end(template);
+  app.get('*', async (req, res, next) => {
+    const url = req.originalUrl;
+    try {
+      if (isProd) {
+        res.sendFile(path.join(__dirname, 'dist/index.html'));
+      } else {
+        const indexPath = path.resolve(__dirname, 'index.html');
+        let template = fs.readFileSync(indexPath, 'utf-8');
+        template = await vite.transformIndexHtml(url, template);
+        res.status(200).set({ 'Content-Type': 'text/html' }).end(template);
+      }
+    } catch (e) {
+      if (vite) {
+        vite.ssrFixStacktrace(e);
+      }
+      next(e);
     }
   });
 
@@ -108,3 +113,4 @@ async function startServer() {
 }
 
 startServer();
+

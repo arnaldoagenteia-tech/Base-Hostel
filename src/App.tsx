@@ -16,12 +16,17 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
+import heroImg from './assets/images/hero_base_hostel_lobby_1790442673710.jpg';
+import dormImg from './assets/images/shared_dorm_room_1790442683965.jpg';
+import privateImg from './assets/images/private_room_hostel_1790442693541.jpg';
+import kitchenImg from './assets/images/social_kitchen_area_1790442703990.jpg';
+
 // --- Assets ---
 const IMAGES = {
-  hero: '/src/assets/images/hero_base_hostel_lobby_1790442673710.jpg',
-  dorm: '/src/assets/images/shared_dorm_room_1790442683965.jpg',
-  private: '/src/assets/images/private_room_hostel_1790442693541.jpg',
-  kitchen: '/src/assets/images/social_kitchen_area_1790442703990.jpg',
+  hero: heroImg,
+  dorm: dormImg,
+  private: privateImg,
+  kitchen: kitchenImg,
 };
 
 // --- Components ---
