@@ -397,9 +397,19 @@ const FAQ = () => {
   );
 };
 
+interface ChatMessage {
+  role: 'user' | 'model';
+  parts: { text: string }[];
+  action?: {
+    type: 'BOOKING' | 'WHATSAPP' | 'NONE';
+    label: string;
+    url?: string;
+  };
+}
+
 const FloatingActions = () => {
   const [isChatOpen, setIsChatOpen] = useState(false);
-  const [messages, setMessages] = useState<{ role: 'user' | 'model', parts: { text: string }[] }[]>([]);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
@@ -418,7 +428,14 @@ const FloatingActions = () => {
         body: JSON.stringify({ message: userMsg, history: messages }),
       });
       const data = await res.json();
-      setMessages(prev => [...prev, { role: 'model', parts: [{ text: data.text }] }]);
+      setMessages(prev => [
+        ...prev, 
+        { 
+          role: 'model', 
+          parts: [{ text: data.text || data.message || 'Olá! Como posso ajudar?' }],
+          action: data.action?.type && data.action?.type !== 'NONE' ? data.action : undefined
+        }
+      ]);
     } catch (error) {
       setMessages(prev => [...prev, { role: 'model', parts: [{ text: 'Ops, tive um probleminha. Pode repetir?' }] }]);
     } finally {
@@ -462,10 +479,28 @@ const FloatingActions = () => {
               )}
               {messages.map((m, i) => (
                 <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                  <div className={`max-w-[80%] p-4 rounded-2xl text-sm ${
-                    m.role === 'user' ? 'bg-base-primary text-white' : 'bg-base-background text-base-secondary'
+                  <div className={`max-w-[85%] p-4 rounded-2xl text-sm ${
+                    m.role === 'user' ? 'bg-base-primary text-white' : 'bg-base-background text-base-secondary border border-base-border/50'
                   }`}>
-                    {m.parts[0].text}
+                    <p className="leading-relaxed whitespace-pre-wrap">{m.parts[0].text}</p>
+                    
+                    {/* Contextual Action Button */}
+                    {m.action && m.action.url && (
+                      <div className="mt-3 pt-2 border-t border-base-border/40">
+                        <a
+                          href={m.action.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`inline-flex items-center gap-2 text-xs font-bold px-3.5 py-2 rounded-xl transition-all shadow-sm ${
+                            m.action.type === 'WHATSAPP' 
+                              ? 'bg-[#25D366] hover:bg-[#20bd5a] text-white' 
+                              : 'bg-base-primary hover:bg-base-primary-hover text-white'
+                          }`}
+                        >
+                          {m.action.label} <ArrowRight size={13} />
+                        </a>
+                      </div>
+                    )}
                   </div>
                 </div>
               ))}
