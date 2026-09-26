@@ -397,8 +397,8 @@ const FAQ = () => {
   );
 };
 
-const ChatAgent = () => {
-  const [isOpen, setIsOpen] = useState(false);
+const FloatingActions = () => {
+  const [isChatOpen, setIsChatOpen] = useState(false);
   const [messages, setMessages] = useState<{ role: 'user' | 'model', parts: { text: string }[] }[]>([]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -426,10 +426,13 @@ const ChatAgent = () => {
     }
   };
 
+  const whatsappUrl = "https://wa.me/5591985507873?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20o%20Base%20Hostel%20em%20Bel%C3%A9m.";
+
   return (
-    <div className="fixed bottom-6 right-6 z-[100]">
+    <div className="fixed bottom-6 right-6 z-[100] flex flex-col items-end gap-3">
+      {/* Concierge Modal */}
       <AnimatePresence>
-        {isOpen && (
+        {isChatOpen && (
           <motion.div 
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -446,7 +449,7 @@ const ChatAgent = () => {
                   <p className="text-white/60 text-[10px] uppercase tracking-widest">Online para ajudar</p>
                 </div>
               </div>
-              <button onClick={() => setIsOpen(false)} className="text-white/60 hover:text-white transition-colors">
+              <button onClick={() => setIsChatOpen(false)} className="text-white/60 hover:text-white transition-colors">
                 <X size={20} />
               </button>
             </div>
@@ -497,17 +500,39 @@ const ChatAgent = () => {
         )}
       </AnimatePresence>
 
-      <button 
-        onClick={() => setIsOpen(!isOpen)}
-        className="w-16 h-16 bg-base-secondary text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-transform active:scale-95"
+      {/* WhatsApp Floating Button */}
+      <a
+        href={whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Falar no WhatsApp"
+        className="group flex items-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white p-4 md:px-5 md:py-3.5 rounded-full shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95"
       >
-        <MessageSquare size={28} />
+        <svg 
+          className="w-6 h-6 fill-current" 
+          viewBox="0 0 24 24"
+        >
+          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.062-1.922-.449-1.571-.653-2.58-2.253-2.658-2.358-.078-.106-.633-.843-.633-1.609 0-.766.401-1.144.544-1.298.144-.155.314-.194.419-.194.105 0 .21.002.302.007.097.005.228-.037.356.27.131.314.449 1.097.488 1.177.039.08.065.174.013.279-.052.105-.078.172-.157.265-.078.093-.165.207-.235.279-.08.082-.163.171-.07.33.092.158.41 1.677 1.493 2.164.331.149.589.237.791.301.332.106.634.091.872.056.267-.04.837-.342.955-.672.118-.33.118-.612.083-.672-.035-.06-.131-.097-.275-.169z" />
+          <path d="M12 2C6.477 2 2 6.477 2 12c0 1.891.526 3.66 1.438 5.177L2 22l4.98-1.385C8.42 21.498 10.151 22 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18.2c-1.637 0-3.153-.485-4.436-1.317l-.318-.207-2.957.822.836-2.885-.226-.339C4.015 14.945 3.5 13.518 3.5 12c0-4.687 3.813-8.5 8.5-8.5s8.5 3.813 8.5 8.5-3.813 8.5-8.5 8.5z"/>
+        </svg>
+        <span className="hidden md:inline font-bold text-xs tracking-wider uppercase">WhatsApp</span>
+      </a>
+
+      {/* Concierge Button */}
+      <button 
+        onClick={() => setIsChatOpen(!isChatOpen)}
+        aria-label="Abrir Concierge Virtual"
+        className="w-14 h-14 md:w-16 md:h-16 bg-base-secondary text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-transform active:scale-95"
+      >
+        <MessageSquare size={26} />
       </button>
     </div>
   );
 };
 
 export default function App() {
+  const whatsappUrl = "https://wa.me/5591985507873?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20o%20Base%20Hostel%20em%20Bel%C3%A9m.";
+
   return (
     <div className="min-h-screen bg-white">
       <Header />
@@ -664,8 +689,13 @@ export default function App() {
                   <span className="text-base-secondary">Rua Gama Abreu, 138 - Batista Campos, Belém - PA</span>
                 </li>
                 <li className="flex flex-col">
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-base-text-muted">Telefone / WhatsApp</span>
-                  <a href="tel:+5591985507873" className="text-base-primary font-semibold hover:underline">
+                  <span className="text-[10px] uppercase font-bold tracking-wider text-base-text-muted">WhatsApp Oficial</span>
+                  <a 
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#25D366] font-bold hover:underline inline-flex items-center gap-1.5"
+                  >
                     (91) 98550-7873
                   </a>
                 </li>
@@ -685,8 +715,9 @@ export default function App() {
         </div>
       </footer>
 
-      <ChatAgent />
+      <FloatingActions />
     </div>
   );
 }
+
 
