@@ -189,7 +189,7 @@ const Hero = () => {
           transition={{ delay: 0.1 }}
           className="text-xl md:text-2xl font-light mb-12 max-w-2xl mx-auto text-balance leading-relaxed"
         >
-          Sinta-se em casa, viva como um local. A experiência autêntica que você procura em [CIDADE PENDENTE].
+          Sinta-se em casa, viva como um local. Um casarão amplo e acolhedor no coração de Belém.
         </motion.p>
       </div>
       
@@ -208,19 +208,19 @@ const About = () => {
           <div className="space-y-8">
             <span className="text-xs uppercase tracking-[0.3em] font-bold text-base-primary">O Espírito Base</span>
             <h2 className="text-4xl md:text-5xl font-display uppercase leading-[1.1] text-balance">
-              Mais que uma cama, um ponto de encontro.
+              Mais que uma cama, um ponto de encontro em Belém.
             </h2>
             <div className="space-y-6 text-base-text-muted leading-relaxed">
               <p>
-                O Base Hostel nasceu da vontade de criar um espaço onde viajantes de todo o mundo pudessem se conectar com a essência local da cidade.
+                O Base Hostel está localizado no coração de Belém, em um casarão amplo e restaurado, pensado para oferecer o equilíbrio perfeito entre convivência, história e descanso.
               </p>
               <p>
-                Aqui, valorizamos a simplicidade, a autenticidade e, acima de tudo, as histórias de quem passa por nossas portas. Nossa estrutura foi pensada para equilibrar o descanso necessário com a vibração social que só um hostel pode oferecer.
+                Oferecemos dormitórios compartilhados femininos e mistos, além de quartos privativos e familiar. Conte com ar-condicionado, Wi-Fi gratuito, café da manhã delicioso e áreas comuns feitas para trocar experiências com viajantes do mundo todo.
               </p>
             </div>
             <div className="flex gap-4">
               <a href="#acomodações" className="text-sm font-bold border-b-2 border-base-primary pb-1 flex items-center gap-2 hover:gap-3 transition-all">
-                Conheça nossos quartos <ArrowRight size={14} />
+                Conheça nossas acomodações <ArrowRight size={14} />
               </a>
             </div>
           </div>
@@ -228,9 +228,9 @@ const About = () => {
             <div className="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl">
               <img src={IMAGES.kitchen} alt="Social Area" className="w-full h-full object-cover" />
             </div>
-            <div className="absolute -bottom-10 -left-10 bg-white p-8 rounded-3xl shadow-xl hidden md:block max-w-[200px] border border-base-border">
+            <div className="absolute -bottom-10 -left-10 bg-white p-8 rounded-3xl shadow-xl hidden md:block max-w-[220px] border border-base-border">
               <p className="text-3xl font-display text-base-primary mb-1">100%</p>
-              <p className="text-xs uppercase font-bold tracking-wider text-base-text-muted leading-tight">Autêntico e focado na comunidade</p>
+              <p className="text-xs uppercase font-bold tracking-wider text-base-text-muted leading-tight">Casarão Histórico e Restaurado</p>
             </div>
           </div>
         </div>
@@ -240,24 +240,28 @@ const About = () => {
 };
 
 const RoomCard = ({ title, img, features, capacity }: any) => (
-  <div className="group bg-white rounded-[2rem] overflow-hidden border border-base-border hover:shadow-2xl transition-all duration-500">
-    <div className="aspect-[4/3] overflow-hidden">
-      <img src={img} alt={title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-    </div>
-    <div className="p-8 space-y-6">
-      <div className="space-y-2">
-        <h3 className="text-2xl font-display uppercase">{title}</h3>
-        <p className="text-xs text-base-text-muted flex items-center gap-2">
-          <Users size={12} /> Até {capacity} pessoas
-        </p>
+  <div className="group bg-white rounded-[2rem] overflow-hidden border border-base-border hover:shadow-2xl transition-all duration-500 flex flex-col justify-between">
+    <div>
+      <div className="aspect-[4/3] overflow-hidden">
+        <img src={img} alt={title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
       </div>
-      <ul className="space-y-3">
-        {features.map((f: string) => (
-          <li key={f} className="text-sm text-base-text-muted flex items-center gap-3">
-            <div className="w-1.5 h-1.5 rounded-full bg-base-primary/30" /> {f}
-          </li>
-        ))}
-      </ul>
+      <div className="p-8 space-y-6">
+        <div className="space-y-2">
+          <h3 className="text-2xl font-display uppercase">{title}</h3>
+          <p className="text-xs text-base-text-muted flex items-center gap-2">
+            <Users size={12} /> Até {capacity} pessoas
+          </p>
+        </div>
+        <ul className="space-y-3">
+          {features.map((f: string) => (
+            <li key={f} className="text-sm text-base-text-muted flex items-center gap-3">
+              <div className="w-1.5 h-1.5 rounded-full bg-base-primary/30" /> {f}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    <div className="p-8 pt-0">
       <button 
         onClick={() => window.open('https://booking.hqbeds.com.br/basehostel', '_blank')}
         className="w-full py-4 rounded-xl border border-base-border font-bold text-xs uppercase tracking-widest hover:bg-base-secondary hover:text-white transition-all"
@@ -274,19 +278,25 @@ const Accommodations = () => {
       title: "Dormitório Misto",
       img: IMAGES.dorm,
       capacity: "8",
-      features: ["Beliches em madeira", "Locker individual", "Wi-Fi Grátis", "Ar-condicionado"]
-    },
-    {
-      title: "Quarto Privativo",
-      img: IMAGES.private,
-      capacity: "2",
-      features: ["Cama Queen Size", "Roupa de cama Premium", "Privacidade total", "Mesa de trabalho"]
+      features: ["Ar-condicionado", "Locker individual", "Wi-Fi Gratuito", "Café da Manhã"]
     },
     {
       title: "Dormitório Feminino",
       img: IMAGES.dorm,
       capacity: "6",
-      features: ["Exclusivo para mulheres", "Maior conforto", "Locker amplo", "Espelho de corpo inteiro"]
+      features: ["Exclusivo para mulheres", "Ar-condicionado", "Locker individual", "Wi-Fi Gratuito"]
+    },
+    {
+      title: "Quarto Privativo",
+      img: IMAGES.private,
+      capacity: "2",
+      features: ["Privacidade total", "Cama de Casal", "Ar-condicionado", "Café da Manhã"]
+    },
+    {
+      title: "Quarto Familiar",
+      img: IMAGES.private,
+      capacity: "4",
+      features: ["Espaço para famílias", "Ar-condicionado", "Wi-Fi Gratuito", "Café da Manhã"]
     }
   ];
 
@@ -297,7 +307,7 @@ const Accommodations = () => {
           <span className="text-xs uppercase tracking-[0.3em] font-bold text-base-primary">Onde você vai descansar</span>
           <h2 className="text-5xl font-display uppercase">Escolha sua Base</h2>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {rooms.map(room => <RoomCard key={room.title} {...room} />)}
         </div>
       </div>
@@ -307,10 +317,10 @@ const Accommodations = () => {
 
 const Amenities = () => {
   const list = [
-    { icon: Wifi, title: "Wi-Fi Rápido", desc: "Conectividade em todas as áreas" },
-    { icon: Coffee, title: "Café da Manhã", desc: "[OPCIONAL — VERIFICAR]" },
-    { icon: Utensils, title: "Cozinha Equipada", desc: "Prepare suas próprias refeições" },
-    { icon: MapPin, title: "Localização", desc: "Perto de tudo que importa" },
+    { icon: Wifi, title: "Wi-Fi Gratuito", desc: "Conexão rápida em todas as áreas" },
+    { icon: Coffee, title: "Café da Manhã", desc: "Incluso para começar bem o dia" },
+    { icon: Utensils, title: "Cozinha & Áreas Comuns", desc: "Espaço amplo em casarão restaurado" },
+    { icon: MapPin, title: "Batista Campos", desc: "Coração cultural e histórico de Belém" },
   ];
 
   return (
@@ -335,10 +345,22 @@ const Amenities = () => {
 const FAQ = () => {
   const [open, setOpen] = useState(0);
   const questions = [
-    { q: "Qual o horário de Check-in e Check-out?", a: "[HORÁRIOS PENDENTES — BASE HOSTEL]" },
-    { q: "O hostel oferece café da manhã?", a: "[INFORMAÇÃO PENDENTE — BASE HOSTEL]" },
-    { q: "Existem armários para as malas?", a: "Sim, todos os dormitórios possuem lockers individuais. Recomendamos trazer seu próprio cadeado." },
-    { q: "Posso cancelar minha reserva?", a: "As políticas de cancelamento dependem da tarifa escolhida. Verifique os detalhes no sistema HQBeds antes de concluir." }
+    { 
+      q: "Qual a localização do Base Hostel?", 
+      a: "Estamos localizados na Rua Gama Abreu, 138 - Batista Campos, Belém - PA. Uma localização privilegiada perto do Theatro da Paz, Estação das Docas, Ver-o-Peso e Basílica de Nazaré." 
+    },
+    { 
+      q: "O hostel oferece café da manhã e ar-condicionado?", 
+      a: "Sim! Oferecemos café da manhã, ar-condicionado em todas as acomodações, Wi-Fi gratuito e áreas comuns completas." 
+    },
+    { 
+      q: "Quais tipos de quartos estão disponíveis?", 
+      a: "Temos dormitórios compartilhados femininos e mistos, além de quartos privativos e quartos para famílias." 
+    },
+    { 
+      q: "Como faço para consultar valores e reservar?", 
+      a: "Clique no botão 'RESERVAR' ou 'VER DISPONIBILIDADE' para ser direcionado ao nosso motor oficial de reservas HQBeds com disponibilidade e tarifas em tempo real." 
+    }
   ];
 
   return (
@@ -432,7 +454,7 @@ const ChatAgent = () => {
             <div className="flex-1 overflow-y-auto p-6 space-y-4">
               {messages.length === 0 && (
                 <div className="text-center py-8 space-y-4">
-                  <p className="text-sm text-base-text-muted">Oi! 👋 Sou o concierge do Base. Como posso ajudar sua estadia hoje?</p>
+                  <p className="text-sm text-base-text-muted">Oi! 👋 Sou o concierge do Base Hostel em Belém. Posso tirar dúvidas sobre localização, acomodações e estrutura!</p>
                 </div>
               )}
               {messages.map((m, i) => (
@@ -460,7 +482,7 @@ const ChatAgent = () => {
                 value={input}
                 onChange={e => setInput(e.target.value)}
                 onKeyPress={e => e.key === 'Enter' && sendMessage()}
-                placeholder="Pergunte sobre quartos, localização..." 
+                placeholder="Dúvidas sobre o Base Hostel em Belém..." 
                 className="flex-1 bg-base-background rounded-xl px-4 py-3 text-sm focus:ring-1 focus:ring-base-primary outline-none"
               />
               <button 
@@ -520,28 +542,63 @@ export default function App() {
         {/* Location Section */}
         <section id="localização" className="py-32 bg-base-background">
           <div className="container mx-auto px-6">
-            <div className="bg-white rounded-[3rem] p-12 md:p-20 shadow-xl border border-base-border grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-              <div className="space-y-8">
-                <span className="text-xs uppercase tracking-[0.3em] font-bold text-base-primary">Como chegar</span>
-                <h2 className="text-5xl font-display uppercase">Perto de Tudo.</h2>
-                <div className="space-y-4">
+            <div className="bg-white rounded-[3rem] p-8 md:p-16 shadow-xl border border-base-border grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+              <div className="lg:col-span-6 space-y-8">
+                <div className="space-y-3">
+                  <span className="text-xs uppercase tracking-[0.3em] font-bold text-base-primary">Como chegar</span>
+                  <h2 className="text-4xl md:text-5xl font-display uppercase tracking-tight">Perto de Tudo.</h2>
+                </div>
+
+                <div className="space-y-6">
                   <div className="flex items-start gap-4">
-                    <MapPin className="text-base-primary shrink-0" />
+                    <div className="p-3 bg-base-primary/10 rounded-2xl text-base-primary shrink-0">
+                      <MapPin size={24} />
+                    </div>
                     <div>
-                      <p className="font-bold">Endereço</p>
-                      <p className="text-base-text-muted">[ENDEREÇO PENDENTE — BASE HOSTEL]</p>
+                      <p className="font-bold text-base-secondary text-lg">Endereço</p>
+                      <p className="text-base-text-muted font-medium">Rua Gama Abreu, 138 - Batista Campos</p>
+                      <p className="text-sm text-base-text-muted">Belém - PA</p>
                     </div>
                   </div>
+
                   <p className="text-sm text-base-text-muted leading-relaxed">
-                    Estamos localizados estrategicamente para que você aproveite o melhor da cidade a pé ou de transporte público.
+                    O Base Hostel está localizado no coração de Belém, em um casarão amplo e restaurado no tradicional bairro de Batista Campos. Localização perfeita para explorar a cidade a pé ou de transporte público.
                   </p>
+
+                  <div className="space-y-3 pt-2">
+                    <p className="text-xs uppercase font-bold tracking-widest text-base-text-muted">Principais pontos próximos:</p>
+                    <div className="flex flex-wrap gap-2">
+                      {['Theatro da Paz', 'Estação das Docas', 'Mercado Ver-o-Peso', 'Basílica de Nazaré'].map((point) => (
+                        <span key={point} className="text-xs font-semibold px-3 py-1.5 bg-base-background border border-base-border rounded-full text-base-secondary">
+                          📍 {point}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                 </div>
-                <button className="bg-base-secondary text-white px-8 py-4 rounded-xl font-bold flex items-center gap-3">
+
+                <a 
+                  href="https://www.google.com/maps/search/?api=1&query=Rua+Gama+Abreu,+138+-+Batista+Campos,+Bel%C3%A9m+-+PA"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-3 bg-base-secondary hover:bg-base-secondary/90 text-white px-8 py-4 rounded-xl font-bold transition-all shadow-lg shadow-base-secondary/20"
+                >
                   ABRIR NO GOOGLE MAPS <ArrowRight size={20} />
-                </button>
+                </a>
               </div>
-              <div className="aspect-square bg-slate-100 rounded-3xl flex items-center justify-center border-2 border-dashed border-slate-300">
-                <p className="text-sm font-bold text-slate-400 uppercase tracking-widest">[MAPA INTERATIVO PENDENTE]</p>
+
+              {/* Interactive Map */}
+              <div className="lg:col-span-6 aspect-[4/3] lg:aspect-square w-full rounded-3xl overflow-hidden shadow-inner border border-base-border">
+                <iframe
+                  title="Localização do Base Hostel no Google Maps"
+                  src="https://maps.google.com/maps?q=Rua%20Gama%20Abreu,%20138%20-%20Batista%20Campos,%20Bel%C3%A9m%20-%20PA&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0 }}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="w-full h-full"
+                />
               </div>
             </div>
           </div>
@@ -579,14 +636,15 @@ export default function App() {
             <div className="space-y-6">
               <span className="text-2xl font-display uppercase">Base Hostel</span>
               <p className="text-sm text-base-text-muted">Viva como um local, sinta-se em casa.</p>
+              <p className="text-xs text-base-text-muted">Casarão amplo e restaurado no coração de Belém.</p>
             </div>
             <div>
               <h5 className="font-bold mb-6">Menu</h5>
               <ul className="space-y-4 text-sm text-base-text-muted">
-                <li><a href="#o-base">O Base</a></li>
-                <li><a href="#acomodações">Acomodações</a></li>
-                <li><a href="#experiência">Experiência</a></li>
-                <li><a href="#localização">Localização</a></li>
+                <li><a href="#o-base" className="hover:text-base-primary transition-colors">O Base</a></li>
+                <li><a href="#acomodações" className="hover:text-base-primary transition-colors">Acomodações</a></li>
+                <li><a href="#experiência" className="hover:text-base-primary transition-colors">Experiência</a></li>
+                <li><a href="#localização" className="hover:text-base-primary transition-colors">Localização</a></li>
               </ul>
             </div>
             <div>
@@ -595,19 +653,34 @@ export default function App() {
                 <li>Check-in / Check-out</li>
                 <li>Privacidade</li>
                 <li>Termos de Uso</li>
+                <li>Cancelamento via HQBeds</li>
               </ul>
             </div>
             <div>
               <h5 className="font-bold mb-6">Contato</h5>
               <ul className="space-y-4 text-sm text-base-text-muted">
-                <li>[TELEFONE PENDENTE]</li>
-                <li>[EMAIL PENDENTE]</li>
+                <li className="flex flex-col">
+                  <span className="text-[10px] uppercase font-bold tracking-wider text-base-text-muted">Endereço</span>
+                  <span className="text-base-secondary">Rua Gama Abreu, 138 - Batista Campos, Belém - PA</span>
+                </li>
+                <li className="flex flex-col">
+                  <span className="text-[10px] uppercase font-bold tracking-wider text-base-text-muted">Telefone / WhatsApp</span>
+                  <a href="tel:+5591985507873" className="text-base-primary font-semibold hover:underline">
+                    (91) 98550-7873
+                  </a>
+                </li>
+                <li className="flex flex-col">
+                  <span className="text-[10px] uppercase font-bold tracking-wider text-base-text-muted">E-mail</span>
+                  <a href="mailto:jorgeneto.j@gmail.com" className="text-base-primary font-semibold hover:underline">
+                    jorgeneto.j@gmail.com
+                  </a>
+                </li>
               </ul>
             </div>
           </div>
           <div className="flex flex-col md:flex-row justify-between items-center gap-6 pt-12 border-t border-base-border text-[10px] uppercase tracking-widest font-bold text-base-text-muted">
             <p>&copy; 2026 Base Hostel. Todos os direitos reservados.</p>
-            <p>Orgulhosamente construído com Base.</p>
+            <p>Rua Gama Abreu, 138 - Batista Campos, Belém - PA</p>
           </div>
         </div>
       </footer>
@@ -616,3 +689,4 @@ export default function App() {
     </div>
   );
 }
+
