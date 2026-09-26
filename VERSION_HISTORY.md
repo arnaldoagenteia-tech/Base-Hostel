@@ -8,6 +8,7 @@ Documento oficial de versionamento e registro de mudanças (*Changelog*) do proj
 
 | Versão | Data | Commit | Descrição Principal |
 |---|---|---|---|
+| **v1.5.0** | 26/09/2026 | *pending* | Carrossel Móvel Interativo, Anti-Jitter Layout & Responsividade Full |
 | **v1.4.0** | 26/09/2026 | `8ee6429` | Seção visual de Prova Social Google ("Quem se hospeda recomenda") |
 | **v1.3.0** | 26/09/2026 | `1a97829` | Motor Concierge RAG Determinístico, Gemini Econômico & Handoff WhatsApp |
 | **v1.2.0** | 26/09/2026 | `1d2b3dc` | Botão Flutuante de Conversão WhatsApp & Roadmap Estratégico |
@@ -18,6 +19,19 @@ Documento oficial de versionamento e registro de mudanças (*Changelog*) do proj
 ---
 
 ## 🚀 Detalhamento por Versão
+
+### [v1.5.0] — 2026-09-26
+#### 📱 Responsividade & UI Mobile
+- **Carrossel Interativo de Fotos (`GallerySection`):**
+  - No mobile e tablet: slider com navegação por setas com efeito *glassmorphism*, indicadores de posição (*dots*), contador de slides (`1 / 4`) e legendas contextuais de cada ambiente.
+  - No desktop: preservado o layout Bento Grid amplo de 4 quadros com animações no *hover*.
+- **Correção de Overflow & Anti-Jitter:**
+  - Contenção global de largura em `html`, `body` e `#root` (`overflow-x: hidden; width: 100%; box-sizing: border-box`).
+  - Eliminação de deslocamentos negativos de margem que causavam oscilação horizontal e corte do logo/cabeçalho no mobile.
+  - Modal do Concierge IA e botão flutuante de WhatsApp ajustados para bounds seguros em telas compactas.
+- **Grids Adaptativos:** Ajustes de breakpoints (`sm:`, `md:`, `lg:`, `xl:`) em todas as seções (Hero, Barra de Busca, Acomodações, Comodidades, Localização, Prova Social, FAQ e Rodapé).
+
+---
 
 ### [v1.4.0] — 2026-09-26
 #### 🌟 Adicionado

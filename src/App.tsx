@@ -9,6 +9,8 @@ import {
   MapPin, 
   ChevronDown, 
   ChevronUp, 
+  ChevronLeft,
+  ChevronRight,
   MessageSquare, 
   X,
   Menu,
@@ -37,30 +39,39 @@ const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 50);
+    const handleScroll = () => setIsScrolled(window.scrollY > 40);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
     <header 
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? 'bg-white/90 backdrop-blur-md py-3 shadow-sm border-b border-base-border' : 'bg-transparent py-6'
+      className={`fixed top-0 left-0 right-0 w-full z-50 transition-all duration-300 ${
+        isScrolled 
+          ? 'bg-white/95 backdrop-blur-md py-3 sm:py-4 shadow-sm border-b border-base-border' 
+          : 'bg-gradient-to-b from-black/70 via-black/40 to-transparent py-4 sm:py-6'
       }`}
     >
-      <div className="container mx-auto px-6 flex items-center justify-between">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
         {/* Zone 1: Brand */}
-        <a href="#" className={`text-2xl font-display uppercase tracking-tighter ${isScrolled ? 'text-base-secondary' : 'text-white'}`}>
+        <a 
+          href="#" 
+          className={`text-xl sm:text-2xl font-display uppercase tracking-normal sm:tracking-tight whitespace-nowrap shrink-0 transition-colors ${
+            isScrolled ? 'text-base-secondary' : 'text-white'
+          }`}
+        >
           Base Hostel
         </a>
 
-        {/* Zone 2: Navigation */}
-        <nav className="hidden md:flex items-center gap-8">
+        {/* Zone 2: Navigation (Tablet / Desktop) */}
+        <nav className="hidden md:flex items-center gap-6 lg:gap-8">
           {['O Base', 'Acomodações', 'Experiência', 'Localização'].map((item) => (
             <a 
               key={item} 
               href={`#${item.toLowerCase().replace(' ', '-')}`}
-              className={`text-sm font-medium transition-colors hover:opacity-70 ${isScrolled ? 'text-base-secondary' : 'text-white'}`}
+              className={`text-xs lg:text-sm font-medium transition-colors hover:opacity-75 ${
+                isScrolled ? 'text-base-secondary' : 'text-white'
+              }`}
             >
               {item}
             </a>
@@ -68,20 +79,25 @@ const Header = () => {
         </nav>
 
         {/* Zone 3: Actions */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3 sm:gap-4 shrink-0">
           <a 
             href="https://booking.hqbeds.com.br/basehostel"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden md:block bg-base-primary hover:bg-base-primary-hover text-white px-6 py-2 rounded-full text-xs font-bold transition-all"
+            className="hidden sm:inline-flex bg-base-primary hover:bg-base-primary-hover text-white px-5 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs font-bold transition-all shadow-md active:scale-95 whitespace-nowrap"
           >
             RESERVAR
           </a>
           <button 
-            className="md:hidden p-2" 
+            className="md:hidden p-2 rounded-lg text-current hover:bg-black/5 active:scale-95 transition-all flex items-center justify-center" 
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label={mobileMenuOpen ? "Fechar menu" : "Abrir menu"}
           >
-            <Menu className={isScrolled ? 'text-base-secondary' : 'text-white'} size={24} />
+            {mobileMenuOpen ? (
+              <X className={isScrolled ? 'text-base-secondary' : 'text-white'} size={24} />
+            ) : (
+              <Menu className={isScrolled ? 'text-base-secondary' : 'text-white'} size={24} />
+            )}
           </button>
         </div>
       </div>
@@ -90,34 +106,42 @@ const Header = () => {
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div 
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="absolute top-0 left-0 w-full bg-white shadow-xl p-8 md:hidden"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            className="w-full bg-white shadow-2xl border-b border-base-border md:hidden overflow-hidden"
           >
-            <div className="flex justify-between items-center mb-8">
-              <span className="text-xl font-display uppercase text-base-secondary">Base Hostel</span>
-              <button onClick={() => setMobileMenuOpen(false)}><X size={24} /></button>
-            </div>
-            <div className="flex flex-col gap-6">
+            <div className="w-full px-6 py-6 flex flex-col gap-4">
               {['O Base', 'Acomodações', 'Experiência', 'Localização'].map((item) => (
                 <a 
                   key={item} 
                   href={`#${item.toLowerCase().replace(' ', '-')}`}
-                  className="text-lg font-medium text-base-secondary"
+                  className="text-base font-semibold text-base-secondary py-2 border-b border-base-border/50 hover:text-base-primary transition-colors"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   {item}
                 </a>
               ))}
-              <a 
-                href="https://booking.hqbeds.com.br/basehostel"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-base-primary text-white text-center py-4 rounded-xl font-bold"
-              >
-                RESERVAR AGORA
-              </a>
+              <div className="pt-2 flex flex-col gap-3">
+                <a 
+                  href="https://booking.hqbeds.com.br/basehostel"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-base-primary hover:bg-base-primary-hover text-white text-center py-3.5 rounded-xl font-bold text-sm shadow-md active:scale-95 transition-all"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  RESERVAR AGORA (HQBEDS)
+                </a>
+                <a 
+                  href="https://wa.me/5591985507873?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20o%20Base%20Hostel%20em%20Bel%C3%A9m."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-[#25D366] hover:bg-[#20bd5a] text-white text-center py-3.5 rounded-xl font-bold text-sm shadow-md active:scale-95 transition-all"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  FALAR NO WHATSAPP
+                </a>
+              </div>
             </div>
           </motion.div>
         )}
@@ -128,34 +152,40 @@ const Header = () => {
 
 const BookingBar = () => {
   return (
-    <div className="w-full max-w-5xl mx-auto -mt-16 relative z-30 px-4">
-      <div className="bg-white rounded-2xl shadow-2xl p-4 md:p-6 grid grid-cols-1 md:grid-cols-4 gap-4 items-end border border-base-border">
-        <div className="space-y-2">
+    <div className="w-full max-w-5xl mx-auto -mt-12 sm:-mt-16 md:-mt-20 relative z-30 px-4 sm:px-6">
+      <div className="bg-white rounded-2xl sm:rounded-3xl shadow-2xl p-4 sm:p-6 md:p-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 items-end border border-base-border">
+        <div className="space-y-1.5 sm:space-y-2">
           <label className="text-[10px] uppercase tracking-widest font-bold text-base-text-muted flex items-center gap-2">
-            <Calendar size={12} /> Check-in
+            <Calendar size={13} className="text-base-primary" /> Check-in
           </label>
-          <input type="date" className="w-full bg-base-background border-none rounded-lg p-3 text-sm focus:ring-2 focus:ring-base-primary outline-none" />
+          <input 
+            type="date" 
+            className="w-full bg-base-background border border-base-border/60 rounded-xl p-3 text-xs sm:text-sm text-base-secondary focus:ring-2 focus:ring-base-primary focus:border-transparent outline-none transition-all" 
+          />
         </div>
-        <div className="space-y-2">
+        <div className="space-y-1.5 sm:space-y-2">
           <label className="text-[10px] uppercase tracking-widest font-bold text-base-text-muted flex items-center gap-2">
-            <Calendar size={12} /> Check-out
+            <Calendar size={13} className="text-base-primary" /> Check-out
           </label>
-          <input type="date" className="w-full bg-base-background border-none rounded-lg p-3 text-sm focus:ring-2 focus:ring-base-primary outline-none" />
+          <input 
+            type="date" 
+            className="w-full bg-base-background border border-base-border/60 rounded-xl p-3 text-xs sm:text-sm text-base-secondary focus:ring-2 focus:ring-base-primary focus:border-transparent outline-none transition-all" 
+          />
         </div>
-        <div className="space-y-2">
+        <div className="space-y-1.5 sm:space-y-2">
           <label className="text-[10px] uppercase tracking-widest font-bold text-base-text-muted flex items-center gap-2">
-            <Users size={12} /> Hóspedes
+            <Users size={13} className="text-base-primary" /> Hóspedes
           </label>
-          <select className="w-full bg-base-background border-none rounded-lg p-3 text-sm focus:ring-2 focus:ring-base-primary outline-none appearance-none">
+          <select className="w-full bg-base-background border border-base-border/60 rounded-xl p-3 text-xs sm:text-sm text-base-secondary focus:ring-2 focus:ring-base-primary focus:border-transparent outline-none transition-all">
             <option>1 Pessoa</option>
             <option>2 Pessoas</option>
             <option>3 Pessoas</option>
-            <option>Grupo (4+)</option>
+            <option>Grupo (4+ Pessoas)</option>
           </select>
         </div>
         <button 
           onClick={() => window.open('https://booking.hqbeds.com.br/basehostel', '_blank')}
-          className="bg-base-primary hover:bg-base-primary-hover text-white font-bold py-4 rounded-xl transition-all shadow-lg shadow-base-primary/20 flex items-center justify-center gap-2 text-sm uppercase tracking-wide"
+          className="w-full bg-base-primary hover:bg-base-primary-hover text-white font-bold py-3.5 sm:py-4 rounded-xl transition-all shadow-lg shadow-base-primary/25 flex items-center justify-center gap-2 text-xs sm:text-sm uppercase tracking-wide active:scale-95"
         >
           Ver Disponibilidade <ArrowRight size={16} />
         </button>
@@ -166,21 +196,21 @@ const BookingBar = () => {
 
 const Hero = () => {
   return (
-    <section className="relative h-screen flex items-center justify-center overflow-hidden">
+    <section className="relative min-h-[92vh] sm:min-h-screen flex items-center justify-center overflow-hidden w-full">
       <div className="absolute inset-0 z-0">
         <img 
           src={IMAGES.hero} 
           alt="Base Hostel Lobby" 
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-black/40" />
+        <div className="absolute inset-0 bg-black/45 md:bg-black/40" />
       </div>
       
-      <div className="container mx-auto px-6 relative z-10 text-center text-white pt-20">
+      <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center text-white pt-24 sm:pt-28 md:pt-32 pb-16">
         <motion.h1 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-6xl md:text-8xl font-display uppercase mb-6 tracking-tighter"
+          className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-display uppercase mb-4 sm:mb-6 tracking-normal sm:tracking-tight break-words"
         >
           Base Hostel
         </motion.h1>
@@ -188,14 +218,14 @@ const Hero = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="text-xl md:text-2xl font-light mb-12 max-w-2xl mx-auto text-balance leading-relaxed"
+          className="text-sm sm:text-base md:text-xl lg:text-2xl font-light mb-8 sm:mb-12 max-w-2xl mx-auto text-balance leading-relaxed px-2"
         >
           Sinta-se em casa, viva como um local. Um casarão amplo e acolhedor no coração de Belém.
         </motion.p>
       </div>
       
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-50">
-        <ChevronDown className="text-white" size={32} />
+      <div className="absolute bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-60 hidden sm:block">
+        <ChevronDown className="text-white" size={28} />
       </div>
     </section>
   );
@@ -203,15 +233,15 @@ const Hero = () => {
 
 const About = () => {
   return (
-    <section id="o-base" className="py-32 bg-base-background">
-      <div className="container mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
-          <div className="space-y-8">
+    <section id="o-base" className="py-20 sm:py-28 md:py-32 bg-base-background overflow-hidden w-full">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          <div className="space-y-6 sm:space-y-8">
             <span className="text-xs uppercase tracking-[0.3em] font-bold text-base-primary">O Espírito Base</span>
-            <h2 className="text-4xl md:text-5xl font-display uppercase leading-[1.1] text-balance">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-display uppercase leading-[1.15] text-balance text-base-secondary">
               Mais que uma cama, um ponto de encontro em Belém.
             </h2>
-            <div className="space-y-6 text-base-text-muted leading-relaxed">
+            <div className="space-y-4 sm:space-y-6 text-sm sm:text-base text-base-text-muted leading-relaxed">
               <p>
                 O Base Hostel está localizado no coração de Belém, em um casarão amplo e restaurado, pensado para oferecer o equilíbrio perfeito entre convivência, história e descanso.
               </p>
@@ -219,19 +249,22 @@ const About = () => {
                 Oferecemos dormitórios compartilhados femininos e mistos, além de quartos privativos e familiar. Conte com ar-condicionado, Wi-Fi gratuito, café da manhã delicioso e áreas comuns feitas para trocar experiências com viajantes do mundo todo.
               </p>
             </div>
-            <div className="flex gap-4">
-              <a href="#acomodações" className="text-sm font-bold border-b-2 border-base-primary pb-1 flex items-center gap-2 hover:gap-3 transition-all">
-                Conheça nossas acomodações <ArrowRight size={14} />
+            <div className="flex gap-4 pt-2">
+              <a 
+                href="#acomodações" 
+                className="text-xs sm:text-sm font-bold border-b-2 border-base-primary pb-1 flex items-center gap-2 hover:gap-3 transition-all text-base-secondary"
+              >
+                Conheça nossas acomodações <ArrowRight size={14} className="text-base-primary" />
               </a>
             </div>
           </div>
-          <div className="relative">
-            <div className="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl">
+          <div className="relative w-full">
+            <div className="aspect-[4/5] rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl w-full">
               <img src={IMAGES.kitchen} alt="Social Area" className="w-full h-full object-cover" />
             </div>
-            <div className="absolute -bottom-10 -left-10 bg-white p-8 rounded-3xl shadow-xl hidden md:block max-w-[220px] border border-base-border">
-              <p className="text-3xl font-display text-base-primary mb-1">100%</p>
-              <p className="text-xs uppercase font-bold tracking-wider text-base-text-muted leading-tight">Casarão Histórico e Restaurado</p>
+            <div className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 md:-bottom-6 md:-left-6 bg-white p-5 sm:p-6 md:p-8 rounded-2xl sm:rounded-3xl shadow-xl max-w-[180px] sm:max-w-[220px] border border-base-border">
+              <p className="text-2xl sm:text-3xl font-display text-base-primary mb-1">100%</p>
+              <p className="text-[10px] sm:text-xs uppercase font-bold tracking-wider text-base-text-muted leading-tight">Casarão Histórico e Restaurado</p>
             </div>
           </div>
         </div>
@@ -241,31 +274,31 @@ const About = () => {
 };
 
 const RoomCard = ({ title, img, features, capacity }: any) => (
-  <div className="group bg-white rounded-[2rem] overflow-hidden border border-base-border hover:shadow-2xl transition-all duration-500 flex flex-col justify-between">
+  <div className="group bg-white rounded-2xl sm:rounded-[2rem] overflow-hidden border border-base-border hover:shadow-2xl transition-all duration-500 flex flex-col justify-between w-full">
     <div>
-      <div className="aspect-[4/3] overflow-hidden">
+      <div className="aspect-[4/3] overflow-hidden w-full">
         <img src={img} alt={title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
       </div>
-      <div className="p-8 space-y-6">
-        <div className="space-y-2">
-          <h3 className="text-2xl font-display uppercase">{title}</h3>
-          <p className="text-xs text-base-text-muted flex items-center gap-2">
-            <Users size={12} /> Até {capacity} pessoas
+      <div className="p-5 sm:p-7 space-y-4 sm:space-y-6">
+        <div className="space-y-1.5">
+          <h3 className="text-xl sm:text-2xl font-display uppercase text-base-secondary">{title}</h3>
+          <p className="text-xs text-base-text-muted flex items-center gap-1.5">
+            <Users size={13} className="text-base-primary" /> Até {capacity} pessoas
           </p>
         </div>
-        <ul className="space-y-3">
+        <ul className="space-y-2.5">
           {features.map((f: string) => (
-            <li key={f} className="text-sm text-base-text-muted flex items-center gap-3">
-              <div className="w-1.5 h-1.5 rounded-full bg-base-primary/30" /> {f}
+            <li key={f} className="text-xs sm:text-sm text-base-text-muted flex items-center gap-2.5">
+              <div className="w-1.5 h-1.5 rounded-full bg-base-primary shrink-0" /> {f}
             </li>
           ))}
         </ul>
       </div>
     </div>
-    <div className="p-8 pt-0">
+    <div className="p-5 sm:p-7 pt-0">
       <button 
         onClick={() => window.open('https://booking.hqbeds.com.br/basehostel', '_blank')}
-        className="w-full py-4 rounded-xl border border-base-border font-bold text-xs uppercase tracking-widest hover:bg-base-secondary hover:text-white transition-all"
+        className="w-full py-3.5 sm:py-4 rounded-xl border border-base-border font-bold text-xs uppercase tracking-widest hover:bg-base-secondary hover:text-white transition-all active:scale-95 text-base-secondary"
       >
         Ver Disponibilidade
       </button>
@@ -302,13 +335,13 @@ const Accommodations = () => {
   ];
 
   return (
-    <section id="acomodações" className="py-32">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-20 space-y-4">
+    <section id="acomodações" className="py-20 sm:py-28 md:py-32 overflow-hidden w-full">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-14 sm:mb-20 space-y-3 sm:space-y-4">
           <span className="text-xs uppercase tracking-[0.3em] font-bold text-base-primary">Onde você vai descansar</span>
-          <h2 className="text-5xl font-display uppercase">Escolha sua Base</h2>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-display uppercase text-base-secondary">Escolha sua Base</h2>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 sm:gap-8">
           {rooms.map(room => <RoomCard key={room.title} {...room} />)}
         </div>
       </div>
@@ -325,18 +358,172 @@ const Amenities = () => {
   ];
 
   return (
-    <section className="py-32 bg-base-secondary text-white">
-      <div className="container mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 text-center">
+    <section id="experiência" className="py-20 sm:py-28 md:py-32 bg-base-secondary text-white overflow-hidden w-full">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 lg:gap-12 text-center">
           {list.map(item => (
-            <div key={item.title} className="space-y-4">
-              <div className="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
-                <item.icon size={32} className="text-base-primary" />
+            <div key={item.title} className="space-y-3 sm:space-y-4 p-4 rounded-2xl bg-white/5 sm:bg-transparent">
+              <div className="w-14 h-14 sm:w-16 sm:h-16 bg-white/10 rounded-2xl flex items-center justify-center mx-auto mb-4 sm:mb-6">
+                <item.icon size={28} className="text-base-primary sm:w-8 sm:h-8" />
               </div>
-              <h4 className="text-lg font-bold">{item.title}</h4>
-              <p className="text-sm text-white/60 leading-relaxed">{item.desc}</p>
+              <h4 className="text-base sm:text-lg font-bold">{item.title}</h4>
+              <p className="text-xs sm:text-sm text-white/70 leading-relaxed max-w-xs mx-auto">{item.desc}</p>
             </div>
           ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+const GallerySection = () => {
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  const galleryItems = [
+    {
+      img: IMAGES.hero,
+      title: "Recepção & Convivência",
+      subtitle: "Ambiente amplo e acolhedor no casarão"
+    },
+    {
+      img: IMAGES.kitchen,
+      title: "Cozinha Social",
+      subtitle: "Área compartilhada para troca de experiências"
+    },
+    {
+      img: IMAGES.dorm,
+      title: "Dormitórios Climatizados",
+      subtitle: "Conforto, lockers e tomadas individuais"
+    },
+    {
+      img: IMAGES.private,
+      title: "Quartos Privativos",
+      subtitle: "Privacidade e descanso no coração de Belém"
+    }
+  ];
+
+  const prevSlide = () => {
+    setCurrentSlide((prev) => (prev === 0 ? galleryItems.length - 1 : prev - 1));
+  };
+
+  const nextSlide = () => {
+    setCurrentSlide((prev) => (prev === galleryItems.length - 1 ? 0 : prev + 1));
+  };
+
+  return (
+    <section className="py-20 sm:py-28 md:py-32 overflow-hidden w-full bg-white">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Header */}
+        <div className="text-center mb-10 sm:mb-16 space-y-2 sm:space-y-3">
+          <span className="text-xs uppercase tracking-[0.3em] font-bold text-base-primary">
+            Nossos Espaços
+          </span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-display uppercase text-base-secondary">
+            Viva a Experiência Base
+          </h2>
+          <p className="text-xs sm:text-sm md:text-base text-base-text-muted font-light max-w-xl mx-auto">
+            Casarão histórico restaurado com espaços integrados para descanso, convivência e cultura local.
+          </p>
+        </div>
+
+        {/* Mobile / Tablet Carousel View */}
+        <div className="block md:hidden">
+          <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-xl aspect-[4/3] sm:aspect-[16/10] bg-base-background border border-base-border">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentSlide}
+                initial={{ opacity: 0, scale: 0.98 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.98 }}
+                transition={{ duration: 0.3 }}
+                className="relative w-full h-full"
+              >
+                <img 
+                  src={galleryItems[currentSlide].img} 
+                  alt={galleryItems[currentSlide].title} 
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6 text-white z-10 space-y-1">
+                  <span className="text-[10px] sm:text-xs uppercase font-bold tracking-widest text-white/90 bg-black/40 backdrop-blur-md px-2.5 py-1 rounded-full inline-block mb-1 border border-white/20">
+                    {currentSlide + 1} / {galleryItems.length}
+                  </span>
+                  <h3 className="text-lg sm:text-xl font-display uppercase tracking-tight text-white font-bold">
+                    {galleryItems[currentSlide].title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-white/85 font-light">
+                    {galleryItems[currentSlide].subtitle}
+                  </p>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+
+            {/* Navigation Arrows */}
+            <button
+              onClick={prevSlide}
+              aria-label="Foto anterior"
+              className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/50 backdrop-blur-md text-white flex items-center justify-center hover:bg-black/70 active:scale-95 transition-all shadow-lg"
+            >
+              <ChevronLeft size={20} />
+            </button>
+            <button
+              onClick={nextSlide}
+              aria-label="Próxima foto"
+              className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/50 backdrop-blur-md text-white flex items-center justify-center hover:bg-black/70 active:scale-95 transition-all shadow-lg"
+            >
+              <ChevronRight size={20} />
+            </button>
+          </div>
+
+          {/* Dots Indicator */}
+          <div className="flex justify-center items-center gap-2 mt-4">
+            {galleryItems.map((_, idx) => (
+              <button
+                key={idx}
+                onClick={() => setCurrentSlide(idx)}
+                aria-label={`Ir para foto ${idx + 1}`}
+                className={`h-2 rounded-full transition-all duration-300 ${
+                  currentSlide === idx 
+                    ? 'w-7 bg-base-primary' 
+                    : 'w-2 bg-base-secondary/20 hover:bg-base-secondary/40'
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Desktop Bento Grid View */}
+        <div className="hidden md:grid md:grid-cols-4 gap-4 auto-rows-[280px] lg:auto-rows-[300px]">
+          <div className="md:col-span-2 md:row-span-2 rounded-[2rem] overflow-hidden shadow-md group relative">
+            <img src={IMAGES.hero} alt="Base Hostel Lobby" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6 text-white">
+              <div>
+                <p className="font-display uppercase text-lg font-bold">Recepção & Convivência</p>
+                <p className="text-xs text-white/80">Ambiente amplo e acolhedor</p>
+              </div>
+            </div>
+          </div>
+          <div className="rounded-[2rem] overflow-hidden shadow-md group relative">
+            <img src={IMAGES.kitchen} alt="Social Kitchen" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-5 text-white">
+              <p className="font-display uppercase text-sm font-bold">Cozinha Social</p>
+            </div>
+          </div>
+          <div className="rounded-[2rem] overflow-hidden shadow-md group relative">
+            <img src={IMAGES.dorm} alt="Shared Dorm" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-5 text-white">
+              <p className="font-display uppercase text-sm font-bold">Dormitórios Climatizados</p>
+            </div>
+          </div>
+          <div className="md:col-span-2 rounded-[2rem] overflow-hidden shadow-md group relative">
+            <img src={IMAGES.private} alt="Private Room" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6 text-white">
+              <div>
+                <p className="font-display uppercase text-base font-bold">Quartos Privativos</p>
+                <p className="text-xs text-white/80">Privacidade e descanso</p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -365,18 +552,20 @@ const FAQ = () => {
   ];
 
   return (
-    <section className="py-32 bg-base-background">
-      <div className="container mx-auto px-6 max-w-3xl">
-        <h2 className="text-4xl font-display uppercase text-center mb-16">Dúvidas Frequentes</h2>
-        <div className="space-y-4">
+    <section className="py-20 sm:py-28 md:py-32 bg-base-background overflow-hidden w-full">
+      <div className="w-full max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="text-3xl sm:text-4xl font-display uppercase text-center mb-10 sm:mb-16 text-base-secondary">Dúvidas Frequentes</h2>
+        <div className="space-y-3 sm:space-y-4">
           {questions.map((item, idx) => (
-            <div key={idx} className="bg-white rounded-2xl border border-base-border overflow-hidden">
+            <div key={idx} className="bg-white rounded-2xl border border-base-border overflow-hidden transition-all">
               <button 
                 onClick={() => setOpen(open === idx ? -1 : idx)}
-                className="w-full p-6 flex justify-between items-center text-left"
+                className="w-full p-4 sm:p-6 flex justify-between items-center text-left gap-4"
               >
-                <span className="font-bold text-base-secondary">{item.q}</span>
-                {open === idx ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+                <span className="font-bold text-sm sm:text-base text-base-secondary">{item.q}</span>
+                <span className="shrink-0 text-base-primary">
+                  {open === idx ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+                </span>
               </button>
               <AnimatePresence>
                 {open === idx && (
@@ -384,7 +573,7 @@ const FAQ = () => {
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: 'auto', opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
-                    className="px-6 pb-6 text-sm text-base-text-muted leading-relaxed"
+                    className="px-4 sm:px-6 pb-4 sm:pb-6 text-xs sm:text-sm text-base-text-muted leading-relaxed"
                   >
                     {item.a}
                   </motion.div>
@@ -447,7 +636,7 @@ const FloatingActions = () => {
   const whatsappUrl = "https://wa.me/5591985507873?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20o%20Base%20Hostel%20em%20Bel%C3%A9m.";
 
   return (
-    <div className="fixed bottom-6 right-6 z-[100] flex flex-col items-end gap-3">
+    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[100] flex flex-col items-end gap-3 max-w-[calc(100vw-2rem)]">
       {/* Concierge Modal */}
       <AnimatePresence>
         {isChatOpen && (
@@ -455,50 +644,56 @@ const FloatingActions = () => {
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            className="absolute bottom-20 right-0 w-[350px] md:w-[400px] h-[500px] bg-white rounded-3xl shadow-2xl border border-base-border flex flex-col overflow-hidden"
+            className="fixed inset-x-3 bottom-20 top-auto sm:inset-x-auto sm:right-6 sm:bottom-20 w-auto sm:w-[380px] md:w-[420px] h-[480px] sm:h-[520px] max-h-[80vh] bg-white rounded-3xl shadow-2xl border border-base-border flex flex-col overflow-hidden z-[110]"
           >
-            <div className="bg-base-secondary p-6 flex justify-between items-center">
+            <div className="bg-base-secondary p-4 sm:p-5 flex justify-between items-center shrink-0">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-base-primary flex items-center justify-center text-white">
-                  <MessageSquare size={20} />
+                <div className="w-9 h-9 rounded-full bg-base-primary flex items-center justify-center text-white">
+                  <MessageSquare size={17} />
                 </div>
                 <div>
                   <h4 className="text-white font-bold text-sm">Concierge Base</h4>
                   <p className="text-white/60 text-[10px] uppercase tracking-widest">Online para ajudar</p>
                 </div>
               </div>
-              <button onClick={() => setIsChatOpen(false)} className="text-white/60 hover:text-white transition-colors">
+              <button 
+                onClick={() => setIsChatOpen(false)} 
+                className="text-white/70 hover:text-white p-1 rounded-lg transition-colors"
+                aria-label="Fechar chat"
+              >
                 <X size={20} />
               </button>
             </div>
             
-            <div className="flex-1 overflow-y-auto p-6 space-y-4">
+            <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3.5">
               {messages.length === 0 && (
-                <div className="text-center py-8 space-y-4">
-                  <p className="text-sm text-base-text-muted">Oi! 👋 Sou o concierge do Base Hostel em Belém. Posso tirar dúvidas sobre localização, acomodações e estrutura!</p>
+                <div className="text-center py-6 space-y-3">
+                  <p className="text-xs sm:text-sm text-base-text-muted leading-relaxed">
+                    Oi! 👋 Sou o concierge do Base Hostel em Belém. Posso tirar dúvidas sobre localização, acomodações e estrutura!
+                  </p>
                 </div>
               )}
               {messages.map((m, i) => (
                 <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                  <div className={`max-w-[85%] p-4 rounded-2xl text-sm ${
+                  <div className={`max-w-[85%] p-3.5 rounded-2xl text-xs sm:text-sm ${
                     m.role === 'user' ? 'bg-base-primary text-white' : 'bg-base-background text-base-secondary border border-base-border/50'
                   }`}>
                     <p className="leading-relaxed whitespace-pre-wrap">{m.parts[0].text}</p>
                     
                     {/* Contextual Action Button */}
                     {m.action && m.action.url && (
-                      <div className="mt-3 pt-2 border-t border-base-border/40">
+                      <div className="mt-2.5 pt-2 border-t border-base-border/40">
                         <a
                           href={m.action.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className={`inline-flex items-center gap-2 text-xs font-bold px-3.5 py-2 rounded-xl transition-all shadow-sm ${
+                          className={`inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg transition-all shadow-sm ${
                             m.action.type === 'WHATSAPP' 
                               ? 'bg-[#25D366] hover:bg-[#20bd5a] text-white' 
                               : 'bg-base-primary hover:bg-base-primary-hover text-white'
                           }`}
                         >
-                          {m.action.label} <ArrowRight size={13} />
+                          {m.action.label} <ArrowRight size={12} />
                         </a>
                       </div>
                     )}
@@ -507,7 +702,7 @@ const FloatingActions = () => {
               ))}
               {isLoading && (
                 <div className="flex justify-start">
-                  <div className="bg-base-background p-4 rounded-2xl flex gap-1">
+                  <div className="bg-base-background p-3 rounded-2xl flex gap-1.5 border border-base-border/50">
                     <span className="w-1.5 h-1.5 bg-base-primary rounded-full animate-bounce" />
                     <span className="w-1.5 h-1.5 bg-base-primary rounded-full animate-bounce [animation-delay:0.2s]" />
                     <span className="w-1.5 h-1.5 bg-base-primary rounded-full animate-bounce [animation-delay:0.4s]" />
@@ -516,20 +711,21 @@ const FloatingActions = () => {
               )}
             </div>
 
-            <div className="p-4 border-t border-base-border flex gap-2">
+            <div className="p-3 border-t border-base-border flex gap-2 bg-white shrink-0">
               <input 
                 value={input}
                 onChange={e => setInput(e.target.value)}
                 onKeyPress={e => e.key === 'Enter' && sendMessage()}
-                placeholder="Dúvidas sobre o Base Hostel em Belém..." 
-                className="flex-1 bg-base-background rounded-xl px-4 py-3 text-sm focus:ring-1 focus:ring-base-primary outline-none"
+                placeholder="Dúvidas sobre o Base Hostel..." 
+                className="flex-1 bg-base-background rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:ring-1 focus:ring-base-primary outline-none text-base-secondary"
               />
               <button 
                 onClick={sendMessage}
                 disabled={isLoading}
-                className="bg-base-secondary text-white p-3 rounded-xl disabled:opacity-50"
+                aria-label="Enviar mensagem"
+                className="bg-base-secondary hover:bg-base-secondary/90 text-white p-2.5 rounded-xl disabled:opacity-50 transition-all active:scale-95 shrink-0"
               >
-                <ArrowRight size={20} />
+                <ArrowRight size={18} />
               </button>
             </div>
           </motion.div>
@@ -542,10 +738,10 @@ const FloatingActions = () => {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Falar no WhatsApp"
-        className="group flex items-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white p-4 md:px-5 md:py-3.5 rounded-full shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95"
+        className="group flex items-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white p-3.5 sm:p-4 md:px-5 md:py-3.5 rounded-full shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95"
       >
         <svg 
-          className="w-6 h-6 fill-current" 
+          className="w-5 h-5 sm:w-6 sm:h-6 fill-current shrink-0" 
           viewBox="0 0 24 24"
         >
           <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.062-1.922-.449-1.571-.653-2.58-2.253-2.658-2.358-.078-.106-.633-.843-.633-1.609 0-.766.401-1.144.544-1.298.144-.155.314-.194.419-.194.105 0 .21.002.302.007.097.005.228-.037.356.27.131.314.449 1.097.488 1.177.039.08.065.174.013.279-.052.105-.078.172-.157.265-.078.093-.165.207-.235.279-.08.082-.163.171-.07.33.092.158.41 1.677 1.493 2.164.331.149.589.237.791.301.332.106.634.091.872.056.267-.04.837-.342.955-.672.118-.33.118-.612.083-.672-.035-.06-.131-.097-.275-.169z" />
@@ -558,9 +754,9 @@ const FloatingActions = () => {
       <button 
         onClick={() => setIsChatOpen(!isChatOpen)}
         aria-label="Abrir Concierge Virtual"
-        className="w-14 h-14 md:w-16 md:h-16 bg-base-secondary text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-transform active:scale-95"
+        className="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 bg-base-secondary text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-105 active:scale-95 transition-all"
       >
-        <MessageSquare size={26} />
+        <MessageSquare size={22} className="sm:w-6 sm:h-6" />
       </button>
     </div>
   );
@@ -570,64 +766,46 @@ export default function App() {
   const whatsappUrl = "https://wa.me/5591985507873?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20o%20Base%20Hostel%20em%20Bel%C3%A9m.";
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen w-full max-w-[100vw] overflow-x-hidden bg-white text-base-secondary relative">
       <Header />
       
-      <main>
+      <main className="w-full overflow-x-hidden">
         <Hero />
         <BookingBar />
         <About />
         <Accommodations />
         <Amenities />
         
-        {/* Gallery Preview */}
-        <section className="py-32">
-          <div className="container mx-auto px-6">
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4 auto-rows-[300px]">
-              <div className="md:col-span-2 md:row-span-2 rounded-[2rem] overflow-hidden">
-                <img src={IMAGES.hero} className="w-full h-full object-cover" />
-              </div>
-              <div className="rounded-[2rem] overflow-hidden">
-                <img src={IMAGES.kitchen} className="w-full h-full object-cover" />
-              </div>
-              <div className="rounded-[2rem] overflow-hidden">
-                <img src={IMAGES.dorm} className="w-full h-full object-cover" />
-              </div>
-              <div className="md:col-span-2 rounded-[2rem] overflow-hidden">
-                <img src={IMAGES.private} className="w-full h-full object-cover" />
-              </div>
-            </div>
-          </div>
-        </section>
+        <GallerySection />
 
         {/* Location Section */}
-        <section id="localização" className="py-32 bg-base-background">
-          <div className="container mx-auto px-6">
-            <div className="bg-white rounded-[3rem] p-8 md:p-16 shadow-xl border border-base-border grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-              <div className="lg:col-span-6 space-y-8">
-                <div className="space-y-3">
+        <section id="localização" className="py-20 sm:py-28 md:py-32 bg-base-background overflow-hidden w-full">
+          <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="bg-white rounded-2xl sm:rounded-[2.5rem] md:rounded-[3rem] p-6 sm:p-10 md:p-14 lg:p-16 shadow-xl border border-base-border grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div className="lg:col-span-6 space-y-6 sm:space-y-8">
+                <div className="space-y-2 sm:space-y-3">
                   <span className="text-xs uppercase tracking-[0.3em] font-bold text-base-primary">Como chegar</span>
-                  <h2 className="text-4xl md:text-5xl font-display uppercase tracking-tight">Perto de Tudo.</h2>
+                  <h2 className="text-3xl sm:text-4xl md:text-5xl font-display uppercase tracking-tight text-base-secondary">Perto de Tudo.</h2>
                 </div>
 
-                <div className="space-y-6">
-                  <div className="flex items-start gap-4">
+                <div className="space-y-5 sm:space-y-6">
+                  <div className="flex items-start gap-3.5 sm:gap-4">
                     <div className="p-3 bg-base-primary/10 rounded-2xl text-base-primary shrink-0">
-                      <MapPin size={24} />
+                      <MapPin size={22} className="sm:w-6 sm:h-6" />
                     </div>
                     <div>
-                      <p className="font-bold text-base-secondary text-lg">Endereço</p>
-                      <p className="text-base-text-muted font-medium">Rua Gama Abreu, 138 - Batista Campos</p>
-                      <p className="text-sm text-base-text-muted">Belém - PA</p>
+                      <p className="font-bold text-base-secondary text-base sm:text-lg">Endereço</p>
+                      <p className="text-sm sm:text-base text-base-text-muted font-medium">Rua Gama Abreu, 138 - Batista Campos</p>
+                      <p className="text-xs sm:text-sm text-base-text-muted">Belém - PA</p>
                     </div>
                   </div>
 
-                  <p className="text-sm text-base-text-muted leading-relaxed">
+                  <p className="text-xs sm:text-sm text-base-text-muted leading-relaxed">
                     O Base Hostel está localizado no coração de Belém, em um casarão amplo e restaurado no tradicional bairro de Batista Campos. Localização perfeita para explorar a cidade a pé ou de transporte público.
                   </p>
 
-                  <div className="space-y-3 pt-2">
-                    <p className="text-xs uppercase font-bold tracking-widest text-base-text-muted">Principais pontos próximos:</p>
+                  <div className="space-y-2.5 pt-1">
+                    <p className="text-[10px] sm:text-xs uppercase font-bold tracking-widest text-base-text-muted">Principais pontos próximos:</p>
                     <div className="flex flex-wrap gap-2">
                       {['Theatro da Paz', 'Estação das Docas', 'Mercado Ver-o-Peso', 'Basílica de Nazaré'].map((point) => (
                         <span key={point} className="text-xs font-semibold px-3 py-1.5 bg-base-background border border-base-border rounded-full text-base-secondary">
@@ -638,18 +816,20 @@ export default function App() {
                   </div>
                 </div>
 
-                <a 
-                  href="https://www.google.com/maps/search/?api=1&query=Rua+Gama+Abreu,+138+-+Batista+Campos,+Bel%C3%A9m+-+PA"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 bg-base-secondary hover:bg-base-secondary/90 text-white px-8 py-4 rounded-xl font-bold transition-all shadow-lg shadow-base-secondary/20"
-                >
-                  ABRIR NO GOOGLE MAPS <ArrowRight size={20} />
-                </a>
+                <div>
+                  <a 
+                    href="https://www.google.com/maps/search/?api=1&query=Rua+Gama+Abreu,+138+-+Batista+Campos,+Bel%C3%A9m+-+PA"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2.5 sm:gap-3 bg-base-secondary hover:bg-base-secondary/90 text-white px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl font-bold text-xs sm:text-sm transition-all shadow-lg shadow-base-secondary/20 active:scale-95"
+                  >
+                    ABRIR NO GOOGLE MAPS <ArrowRight size={18} />
+                  </a>
+                </div>
               </div>
 
               {/* Interactive Map */}
-              <div className="lg:col-span-6 aspect-[4/3] lg:aspect-square w-full rounded-3xl overflow-hidden shadow-inner border border-base-border">
+              <div className="lg:col-span-6 aspect-[4/3] sm:aspect-[16/10] lg:aspect-square w-full rounded-2xl sm:rounded-3xl overflow-hidden shadow-inner border border-base-border min-h-[280px]">
                 <iframe
                   title="Localização do Base Hostel no Google Maps"
                   src="https://maps.google.com/maps?q=Rua%20Gama%20Abreu,%20138%20-%20Batista%20Campos,%20Bel%C3%A9m%20-%20PA&t=&z=16&ie=UTF8&iwloc=&output=embed"
@@ -658,7 +838,7 @@ export default function App() {
                   style={{ border: 0 }}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  className="w-full h-full"
+                  className="w-full h-full block"
                 />
               </div>
             </div>
@@ -671,21 +851,23 @@ export default function App() {
         <FAQ />
 
         {/* Final CTA */}
-        <section className="py-32">
-          <div className="container mx-auto px-6 text-center space-y-10">
-            <h2 className="text-5xl md:text-7xl font-display uppercase max-w-4xl mx-auto">Pronto para sua próxima aventura?</h2>
-            <div className="flex flex-col md:flex-row gap-4 justify-center">
+        <section className="py-20 sm:py-28 md:py-32 overflow-hidden w-full">
+          <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8 sm:space-y-10">
+            <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-display uppercase max-w-4xl mx-auto text-base-secondary">
+              Pronto para sua próxima aventura?
+            </h2>
+            <div className="flex flex-col sm:flex-row gap-3.5 sm:gap-4 justify-center items-center max-w-md sm:max-w-none mx-auto">
               <a 
                 href="https://booking.hqbeds.com.br/basehostel"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-base-primary text-white px-12 py-6 rounded-full font-bold text-xl hover:scale-105 transition-transform shadow-xl shadow-base-primary/30"
+                className="w-full sm:w-auto bg-base-primary hover:bg-base-primary-hover text-white px-8 sm:px-12 py-4 sm:py-5 rounded-full font-bold text-base sm:text-lg hover:scale-105 transition-all shadow-xl shadow-base-primary/25 active:scale-95 text-center"
               >
                 RESERVAR AGORA
               </a>
               <a 
                 href="#localização"
-                className="bg-white border border-base-border px-12 py-6 rounded-full font-bold text-xl hover:bg-base-background transition-colors"
+                className="w-full sm:w-auto bg-white border border-base-border px-8 sm:px-12 py-4 sm:py-5 rounded-full font-bold text-base sm:text-lg hover:bg-base-background transition-colors active:scale-95 text-center text-base-secondary"
               >
                 COMO CHEGAR
               </a>
@@ -694,17 +876,17 @@ export default function App() {
         </section>
       </main>
 
-      <footer className="py-20 bg-base-background border-t border-base-border">
-        <div className="container mx-auto px-6">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-20">
-            <div className="space-y-6">
-              <span className="text-2xl font-display uppercase">Base Hostel</span>
-              <p className="text-sm text-base-text-muted">Viva como um local, sinta-se em casa.</p>
+      <footer className="py-16 sm:py-20 bg-base-background border-t border-base-border overflow-hidden w-full">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 lg:gap-12 mb-14 sm:mb-20">
+            <div className="space-y-4 sm:space-y-6">
+              <span className="text-xl sm:text-2xl font-display uppercase text-base-secondary">Base Hostel</span>
+              <p className="text-xs sm:text-sm text-base-text-muted">Viva como um local, sinta-se em casa.</p>
               <p className="text-xs text-base-text-muted">Casarão amplo e restaurado no coração de Belém.</p>
             </div>
             <div>
-              <h5 className="font-bold mb-6">Menu</h5>
-              <ul className="space-y-4 text-sm text-base-text-muted">
+              <h5 className="font-bold text-sm uppercase tracking-wider mb-4 sm:mb-6 text-base-secondary">Menu</h5>
+              <ul className="space-y-3 sm:space-y-4 text-xs sm:text-sm text-base-text-muted">
                 <li><a href="#o-base" className="hover:text-base-primary transition-colors">O Base</a></li>
                 <li><a href="#acomodações" className="hover:text-base-primary transition-colors">Acomodações</a></li>
                 <li><a href="#experiência" className="hover:text-base-primary transition-colors">Experiência</a></li>
@@ -712,8 +894,8 @@ export default function App() {
               </ul>
             </div>
             <div>
-              <h5 className="font-bold mb-6">Políticas</h5>
-              <ul className="space-y-4 text-sm text-base-text-muted">
+              <h5 className="font-bold text-sm uppercase tracking-wider mb-4 sm:mb-6 text-base-secondary">Políticas</h5>
+              <ul className="space-y-3 sm:space-y-4 text-xs sm:text-sm text-base-text-muted">
                 <li>Check-in / Check-out</li>
                 <li>Privacidade</li>
                 <li>Termos de Uso</li>
@@ -721,11 +903,11 @@ export default function App() {
               </ul>
             </div>
             <div>
-              <h5 className="font-bold mb-6">Contato</h5>
-              <ul className="space-y-4 text-sm text-base-text-muted">
+              <h5 className="font-bold text-sm uppercase tracking-wider mb-4 sm:mb-6 text-base-secondary">Contato</h5>
+              <ul className="space-y-3 sm:space-y-4 text-xs sm:text-sm text-base-text-muted">
                 <li className="flex flex-col">
                   <span className="text-[10px] uppercase font-bold tracking-wider text-base-text-muted">Endereço</span>
-                  <span className="text-base-secondary">Rua Gama Abreu, 138 - Batista Campos, Belém - PA</span>
+                  <span className="text-base-secondary text-xs sm:text-sm">Rua Gama Abreu, 138 - Batista Campos, Belém - PA</span>
                 </li>
                 <li className="flex flex-col">
                   <span className="text-[10px] uppercase font-bold tracking-wider text-base-text-muted">WhatsApp Oficial</span>
@@ -733,21 +915,21 @@ export default function App() {
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#25D366] font-bold hover:underline inline-flex items-center gap-1.5"
+                    className="text-[#25D366] font-bold hover:underline inline-flex items-center gap-1.5 text-xs sm:text-sm"
                   >
                     (91) 98550-7873
                   </a>
                 </li>
                 <li className="flex flex-col">
                   <span className="text-[10px] uppercase font-bold tracking-wider text-base-text-muted">E-mail</span>
-                  <a href="mailto:jorgeneto.j@gmail.com" className="text-base-primary font-semibold hover:underline">
+                  <a href="mailto:jorgeneto.j@gmail.com" className="text-base-primary font-semibold hover:underline text-xs sm:text-sm">
                     jorgeneto.j@gmail.com
                   </a>
                 </li>
               </ul>
             </div>
           </div>
-          <div className="flex flex-col md:flex-row justify-between items-center gap-6 pt-12 border-t border-base-border text-[10px] uppercase tracking-widest font-bold text-base-text-muted">
+          <div className="flex flex-col sm:flex-row justify-between items-center gap-4 pt-8 sm:pt-12 border-t border-base-border text-[10px] sm:text-xs uppercase tracking-widest font-bold text-base-text-muted text-center sm:text-left">
             <p>&copy; 2026 Base Hostel. Todos os direitos reservados.</p>
             <p>Rua Gama Abreu, 138 - Batista Campos, Belém - PA</p>
           </div>
