@@ -20,6 +20,7 @@ import heroImg from './assets/images/hero_base_hostel_lobby_1790442673710.jpg';
 import dormImg from './assets/images/shared_dorm_room_1790442683965.jpg';
 import privateImg from './assets/images/private_room_hostel_1790442693541.jpg';
 import kitchenImg from './assets/images/social_kitchen_area_1790442703990.jpg';
+import { GoogleReviewsSection } from './components/GoogleReviewsSection.js';
 
 // --- Assets ---
 const IMAGES = {
@@ -663,6 +664,9 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        {/* Social Proof - Google Reviews Section */}
+        <GoogleReviewsSection />
 
         <FAQ />
 
