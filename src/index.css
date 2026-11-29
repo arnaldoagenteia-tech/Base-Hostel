@@ -1,21 +1,36 @@
 @import "tailwindcss";
+@import "@fontsource/poppins/300.css";
+@import "@fontsource/poppins/400.css";
+@import "@fontsource/poppins/500.css";
+@import "@fontsource/poppins/600.css";
 
 @theme {
-  --color-base-primary: #E63946;
-  --color-base-primary-hover: #D62828;
-  --color-base-secondary: #1D3557;
-  --color-base-background: #FBFBF9;
+  --color-base-primary: #2B2B2B;
+  --color-base-primary-hover: #F6FF72;
+  --color-base-secondary: #2B2B2B;
+  --color-base-background: #FFFFFF;
   --color-base-surface: #FFFFFF;
-  --color-base-text: #1D3557;
-  --color-base-text-muted: #457B9D;
-  --color-base-border: rgba(29, 53, 87, 0.1);
+  --color-base-surface-soft: #E8FFF0;
+  --color-base-text: #2B2B2B;
+  --color-base-text-muted: #555555;
+  --color-base-border: rgba(43, 43, 43, 0.12);
+  --color-brand-menta: #C4FFD6;
+  --color-brand-amarelo: #F6FF72;
+  --color-brand-lilas: #A8A1FF;
+  --color-brand-grafite: #2B2B2B;
 }
 
 :root {
   background-color: var(--color-base-background);
   color: var(--color-base-text);
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 400;
   overflow-x: hidden;
+}
+
+:focus-visible {
+  outline: 2px solid #A8A1FF !important;
+  outline-offset: 2px !important;
 }
 
 @layer base {
@@ -39,6 +54,7 @@
     position: relative;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   }
 
   #root {
@@ -55,7 +71,8 @@
 }
 
 .font-display {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
 }
 
 /* Custom scrollbar */
@@ -68,12 +85,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(29, 53, 87, 0.2);
+  background: rgba(43, 43, 43, 0.2);
   border-radius: 10px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(29, 53, 87, 0.4);
+  background: rgba(43, 43, 43, 0.4);
 }
 
 /* ==========================================================================
@@ -117,7 +134,7 @@
 @media (hover: hover) and (pointer: fine) {
   .card-hover-elevation:hover {
     transform: translateY(-4px);
-    box-shadow: 0 20px 25px -5px rgba(29, 53, 87, 0.08), 0 8px 10px -6px rgba(29, 53, 87, 0.04);
+    box-shadow: 0 20px 25px -5px rgba(43, 43, 43, 0.08), 0 8px 10px -6px rgba(43, 43, 43, 0.04);
   }
 }
 

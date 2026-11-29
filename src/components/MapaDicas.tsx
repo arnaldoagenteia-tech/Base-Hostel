@@ -169,7 +169,7 @@ export const MapaDicas: React.FC = () => {
       {/* Header do Mapa de Dicas */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-4 sm:mb-6 gap-2">
         <div>
-          <span className="text-[10px] sm:text-xs uppercase tracking-[0.25em] font-bold text-base-primary">
+          <span className="inline-block bg-[#F6FF72] text-[#2B2B2B] text-xs font-semibold uppercase tracking-[0.2em] px-3.5 py-1 rounded-full mb-2">
             Guia do Bairro
           </span>
           <h3 className="text-xl sm:text-2xl md:text-3xl font-display uppercase tracking-tight text-base-secondary">
@@ -200,13 +200,13 @@ export const MapaDicas: React.FC = () => {
           {/* Baía do Guajará a Oeste (Orla) */}
           <path
             d="M 0 0 L 150 0 Q 110 180 80 340 T 0 500 Z"
-            fill="#E0F2FE"
-            opacity="0.8"
+            fill="#A8A1FF"
+            fillOpacity="0.25"
           />
           <text 
             x="35" 
             y="260" 
-            fill="#7DD3FC" 
+            fill="#6B63B5" 
             fontSize="12" 
             fontWeight="bold" 
             letterSpacing="3" 
@@ -218,46 +218,46 @@ export const MapaDicas: React.FC = () => {
 
           {/* Quadras urbanas distribuídas cobrindo todo o mapa */}
           {/* Setor Norte */}
-          <rect x="180" y="30" width="160" height="90" rx="14" fill="#EEF2F6" />
-          <rect x="370" y="30" width="160" height="80" rx="14" fill="#EEF2F6" />
-          <rect x="560" y="30" width="180" height="90" rx="14" fill="#EEF2F6" />
-          <rect x="770" y="30" width="200" height="90" rx="14" fill="#EEF2F6" />
+          <rect x="180" y="30" width="160" height="90" rx="14" fill="#F1F3F5" />
+          <rect x="370" y="30" width="160" height="80" rx="14" fill="#F1F3F5" />
+          <rect x="560" y="30" width="180" height="90" rx="14" fill="#F1F3F5" />
+          <rect x="770" y="30" width="200" height="90" rx="14" fill="#F1F3F5" />
 
           {/* Setor Centro / Leste com área verde ao lado do Theatro da Paz */}
-          <rect x="440" y="140" width="180" height="95" rx="14" fill="#EEF2F6" />
-          <rect x="680" y="145" width="160" height="95" rx="14" fill="#EBF4EC" />
-          <rect x="860" y="145" width="115" height="95" rx="14" fill="#EEF2F6" />
+          <rect x="440" y="140" width="180" height="95" rx="14" fill="#F1F3F5" />
+          <rect x="680" y="145" width="160" height="95" rx="14" fill="#F1F3F5" />
+          <rect x="860" y="145" width="115" height="95" rx="14" fill="#F1F3F5" />
 
           {/* Setor Sul / Sudeste cobrindo o quadrante inferior */}
-          <rect x="140" y="310" width="180" height="150" rx="14" fill="#EEF2F6" />
-          <rect x="350" y="310" width="140" height="150" rx="14" fill="#EEF2F6" />
-          <rect x="560" y="310" width="190" height="150" rx="14" fill="#EEF2F6" />
-          <rect x="780" y="310" width="190" height="150" rx="14" fill="#EEF2F6" />
+          <rect x="140" y="310" width="180" height="150" rx="14" fill="#F1F3F5" />
+          <rect x="350" y="310" width="140" height="150" rx="14" fill="#F1F3F5" />
+          <rect x="560" y="310" width="190" height="150" rx="14" fill="#F1F3F5" />
+          <rect x="780" y="310" width="190" height="150" rx="14" fill="#F1F3F5" />
 
           {/* Avenida Presidente Vargas (liga o hostel e praça até a Estação das Docas) */}
           <line x1="180" y1="90" x2="560" y2="275" stroke="#FFFFFF" strokeWidth="20" strokeLinecap="round" />
-          <line x1="180" y1="90" x2="560" y2="275" stroke="#CBD5E1" strokeWidth="1" strokeDasharray="6 6" />
+          <line x1="180" y1="90" x2="560" y2="275" stroke="#D1D5DB" strokeWidth="1" strokeDasharray="6 6" />
 
           {/* RUA GAMA ABREU (linha exatamente em y = 275 / 55% onde o Base Hostel repousa) */}
           <line x1="120" y1="275" x2="1000" y2="275" stroke="#FFFFFF" strokeWidth="22" strokeLinecap="round" />
-          <line x1="120" y1="275" x2="1000" y2="275" stroke="#CBD5E1" strokeWidth="1" strokeDasharray="6 6" />
+          <line x1="120" y1="275" x2="1000" y2="275" stroke="#D1D5DB" strokeWidth="1" strokeDasharray="6 6" />
 
           {/* Travessa Padre Eutíquio (via vertical saindo de Gama Abreu para o Sul em x = 520) */}
           <line x1="520" y1="275" x2="520" y2="500" stroke="#FFFFFF" strokeWidth="20" strokeLinecap="round" />
-          <line x1="520" y1="275" x2="520" y2="500" stroke="#CBD5E1" strokeWidth="1" strokeDasharray="6 6" />
+          <line x1="520" y1="275" x2="520" y2="500" stroke="#D1D5DB" strokeWidth="1" strokeDasharray="6 6" />
 
           {/* Ruas Verticais de apoio */}
           <line x1="350" y1="0" x2="350" y2="500" stroke="#FFFFFF" strokeWidth="16" strokeLinecap="round" />
-          <line x1="350" y1="0" x2="350" y2="500" stroke="#CBD5E1" strokeWidth="1" strokeDasharray="6 6" />
+          <line x1="350" y1="0" x2="350" y2="500" stroke="#D1D5DB" strokeWidth="1" strokeDasharray="6 6" />
 
           <line x1="750" y1="0" x2="750" y2="500" stroke="#FFFFFF" strokeWidth="18" strokeLinecap="round" />
-          <line x1="750" y1="0" x2="750" y2="500" stroke="#CBD5E1" strokeWidth="1" strokeDasharray="6 6" />
+          <line x1="750" y1="0" x2="750" y2="500" stroke="#D1D5DB" strokeWidth="1" strokeDasharray="6 6" />
 
           {/* Rótulo AV. PRESIDENTE VARGAS (visível, desobstruído e sem pin sobreposto) */}
           <text 
             x="340" 
             y="155" 
-            fill="#94A3B8" 
+            fill="#71717A" 
             fontSize="10" 
             fontWeight="bold" 
             letterSpacing="1" 
@@ -271,7 +271,7 @@ export const MapaDicas: React.FC = () => {
           <text 
             x="508" 
             y="320" 
-            fill="#94A3B8" 
+            fill="#71717A" 
             fontSize="8.5" 
             fontWeight="bold" 
             letterSpacing="1" 
@@ -285,7 +285,7 @@ export const MapaDicas: React.FC = () => {
           <text 
             x="850" 
             y="267" 
-            fill="#94A3B8" 
+            fill="#71717A" 
             fontSize="10" 
             fontWeight="bold" 
             letterSpacing="2" 
@@ -304,7 +304,7 @@ export const MapaDicas: React.FC = () => {
           >
             {/* Anel Pulsante Suave (2s infinite) */}
             <span
-              className="absolute inset-0 -m-2 rounded-full bg-base-primary/30 pin-pulse-ring pointer-events-none"
+              className="absolute inset-0 -m-2 rounded-full bg-[#F6FF72]/40 pin-pulse-ring pointer-events-none"
               aria-hidden="true"
             />
             <button
@@ -312,13 +312,13 @@ export const MapaDicas: React.FC = () => {
               onClick={() => setActivePinId(activePinId === HOSTEL_PIN.id ? null : HOSTEL_PIN.id)}
               aria-label={`Ver detalhes de ${HOSTEL_PIN.nome}`}
               aria-expanded={activePinId === HOSTEL_PIN.id}
-              className={`relative flex items-center gap-1.5 px-3 py-1.5 rounded-full text-white font-bold text-xs shadow-lg transition-all active:scale-95 cursor-pointer ${
+              className={`relative flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[#2B2B2B] font-bold text-xs shadow-lg transition-all active:scale-95 cursor-pointer bg-[#F6FF72] ${
                 activePinId === HOSTEL_PIN.id
-                  ? 'bg-base-primary-hover ring-4 ring-base-primary/30 scale-105'
-                  : 'bg-base-primary hover:bg-base-primary-hover hover:scale-105'
+                  ? 'ring-4 ring-[#F6FF72]/60 scale-105'
+                  : 'hover:scale-105 hover:ring-2 hover:ring-[#F6FF72]/40'
               }`}
             >
-              <MapPin size={14} className="fill-white" />
+              <MapPin size={14} className="fill-[#2B2B2B] text-[#2B2B2B]" />
               <span className="tracking-tight whitespace-nowrap">Base Hostel</span>
             </button>
           </div>
@@ -332,9 +332,9 @@ export const MapaDicas: React.FC = () => {
                 className="absolute -translate-x-1/2 -translate-y-1/2 z-10"
                 style={{ left: `${dica.x}%`, top: `${dica.y}%` }}
               >
-                {/* Anel Pulsante Suave */}
+                {/* Anel Pulsante Suave Lilás */}
                 <span
-                  className="absolute inset-0 -m-1.5 rounded-full bg-base-secondary/20 pin-pulse-ring pointer-events-none"
+                  className="absolute inset-0 -m-1.5 rounded-full bg-[#A8A1FF]/40 pin-pulse-ring pointer-events-none"
                   aria-hidden="true"
                 />
                 <button
@@ -342,10 +342,10 @@ export const MapaDicas: React.FC = () => {
                   onClick={() => setActivePinId(isSelected ? null : dica.id)}
                   aria-label={`Ver dica: ${dica.nome} (${dica.tipo})`}
                   aria-expanded={isSelected}
-                  className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-white shadow-md transition-all active:scale-95 cursor-pointer ${
+                  className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-white shadow-md transition-all active:scale-95 cursor-pointer bg-[#2B2B2B] ${
                     isSelected
-                      ? 'bg-base-primary ring-4 ring-base-primary/30 scale-110 z-30'
-                      : 'bg-base-secondary hover:bg-base-primary hover:scale-110'
+                      ? 'ring-4 ring-[#A8A1FF] scale-110 z-30'
+                      : 'hover:bg-[#2B2B2B] hover:ring-2 hover:ring-[#A8A1FF]/60 hover:scale-110'
                   }`}
                 >
                   {getDicaIcon(dica.tipo)}
@@ -364,23 +364,23 @@ export const MapaDicas: React.FC = () => {
               style={getBalloonStyles(activePin)}
             >
               <div className="flex items-start justify-between gap-2 mb-1.5">
-                <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-md bg-base-primary/10 text-base-primary shrink-0">
+                <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-md bg-[#F6FF72] text-[#2B2B2B] shrink-0">
                   {activePin.tipo}
                 </span>
                 <button
                   type="button"
                   onClick={() => setActivePinId(null)}
                   aria-label="Fechar balão de dica"
-                  className="p-1 rounded-md text-base-text-muted hover:text-base-secondary hover:bg-base-background active:scale-95 transition-all"
+                  className="p-1 rounded-md text-[#555555] hover:text-[#2B2B2B] hover:bg-[#F1F3F5] active:scale-95 transition-all"
                 >
                   <X size={14} />
                 </button>
               </div>
 
-              <h4 className="text-sm font-bold text-base-secondary leading-snug break-words">
+              <h4 className="text-sm font-bold text-[#2B2B2B] leading-snug break-words">
                 {activePin.nome}
               </h4>
-              <p className="text-xs text-base-text-muted mt-1 leading-relaxed break-words">
+              <p className="text-xs text-[#555555] mt-1 leading-relaxed break-words">
                 {activePin.texto}
               </p>
             </div>

@@ -1,50 +1,70 @@
 import React from 'react';
 import { Star, ExternalLink } from 'lucide-react';
+import { track } from '../lib/track';
 
 export interface GoogleReviewItem {
   authorName: string;
-  authorPhotoUrl?: string;
   rating: number;
-  relativeTimeDescription?: string;
   text: string;
 }
 
-export interface GoogleReviewsSectionProps {
-  rating?: number;
-  userRatingCount?: number;
-  reviews?: GoogleReviewItem[];
-  googleMapsUri?: string;
-}
+export const REVIEWS_GOOGLE: GoogleReviewItem[] = [
+  {
+    authorName: "Rafis M.",
+    rating: 5,
+    text: "Tive uma experiência incrível no Base Hostel! Estive hospedado do dia 17 ao dia 20 de setembro, durante minha participação no Encontro Nacional da Global Shapers Community, e não poderia ter escolhido um lugar melhor. …"
+  },
+  {
+    authorName: "Jose L.",
+    rating: 5,
+    text: "Simplesmente incrível, primeira vez que me hospedei em um hostel e não poderia ter sido melhor. …"
+  },
+  {
+    authorName: "Anna L.",
+    rating: 5,
+    text: "Tive uma ótima experiência no hostel! Começando pelo atendimento e acolhimento... a equipe é sensacional! O ambiente está novinho, com estrutura aconchegante, com ar condicionado; é …"
+  },
+  {
+    authorName: "Lala S.",
+    rating: 5,
+    text: "Que experiência maravilhosa ficar hospedada no Base Hostel! Lugar aconhegante, limpo, organizado e super bem localizado na cidade, perto de tudoo. A equipe foi muito prestativa e receptiva, o dono do hostel, Jorge, foi muito cuidadoso, …"
+  },
+  {
+    authorName: "Ana Clara S.",
+    rating: 5,
+    text: "O hostel oferece um ambiente muito agradável, acolhedor e bem organizado. Todos os espaços são climatizados, o que torna a estadia ainda mais confortável. A recepção foi maravilhosa, assim como toda a equipe, que é muito atenciosa, educada …"
+  },
+  {
+    authorName: "Yas",
+    rating: 5,
+    text: "Hostel 5 estrelas! Tudo muito bem organizado, limpo, agradável e confortável. Um local seguro e de qualidade, super bem localizado! Proprietário muito agradável e gentil. …"
+  }
+];
 
-export const GoogleReviewsSection: React.FC<GoogleReviewsSectionProps> = ({
-  rating,
-  userRatingCount,
-  reviews = [],
-  googleMapsUri = "https://www.google.com/maps/search/?api=1&query=Rua+Gama+Abreu,+138+-+Batista+Campos,+Bel%C3%A9m+-+PA"
-}) => {
-  const hasDynamicReviews = reviews && reviews.length > 0;
+const AVATAR_COLORS = ['#C4FFD6', '#A8A1FF', '#F6FF72'];
 
+export const GoogleReviewsSection: React.FC = () => {
   return (
-    <section id="avaliacoes" className="py-20 sm:py-28 md:py-32 bg-white">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="avaliacoes" className="py-20 sm:py-28 md:py-32 bg-white overflow-hidden w-full">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-3 sm:space-y-4">
-          <span className="text-xs uppercase tracking-[0.3em] font-bold text-base-primary">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 space-y-3 sm:space-y-4">
+          <span className="inline-block bg-[#F6FF72] text-[#2B2B2B] text-xs font-semibold uppercase tracking-[0.2em] px-3.5 py-1 rounded-full mb-1">
             Prova Social
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-display uppercase tracking-tight text-base-secondary">
             Quem se hospeda recomenda
           </h2>
           <p className="text-xs sm:text-sm md:text-base text-base-text-muted font-light leading-relaxed">
-            Experiências de quem já passou pelo Base.
+            Experiências reais de viajantes que viveram Belém a partir do Base.
           </p>
         </div>
 
         {/* Reputation Highlight Card */}
-        <div className="max-w-4xl mx-auto bg-base-background rounded-2xl sm:rounded-[2.5rem] p-6 sm:p-8 md:p-12 border border-base-border shadow-sm">
+        <div className="max-w-4xl mx-auto bg-base-background rounded-2xl sm:rounded-[2.5rem] p-6 sm:p-8 md:p-10 border border-base-border shadow-sm mb-10 sm:mb-14">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6 md:gap-8 text-center md:text-left">
-            <div className="space-y-2.5 sm:space-y-3">
-              <div className="flex items-center justify-center md:justify-start gap-1.5 text-amber-400">
+            <div className="space-y-2">
+              <div className="flex items-center justify-center md:justify-start gap-1 text-amber-400">
                 {[...Array(5)].map((_, i) => (
                   <Star key={i} size={20} className="fill-amber-400 text-amber-400 sm:w-[22px] sm:h-[22px]" />
                 ))}
@@ -52,68 +72,71 @@ export const GoogleReviewsSection: React.FC<GoogleReviewsSectionProps> = ({
               <h3 className="text-xl sm:text-2xl font-display uppercase text-base-secondary">
                 Base Hostel no Google
               </h3>
-              <p className="text-xs sm:text-sm text-base-text-muted max-w-lg">
-                {rating !== undefined && userRatingCount !== undefined
-                  ? `${rating.toFixed(1)} no Google (${userRatingCount} avaliações oficiais)`
-                  : "Acompanhe as experiências reais e avaliações dos viajantes que se hospedaram conosco em Belém."}
+              <p className="text-xs sm:text-sm text-base-text-muted font-medium">
+                Nota 5,0 no Google · 32 avaliações (nov/2026)
               </p>
             </div>
 
             <a
-              href={googleMapsUri}
+              href="https://www.google.com/maps?cid=12094250260626824329"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-base-secondary hover:bg-base-secondary/90 text-white text-xs font-bold uppercase tracking-wider px-6 sm:px-7 py-3.5 sm:py-4 rounded-xl transition-all shadow-md shrink-0 active:scale-95"
+              onClick={() => track("click_avaliacoes_google", { local: "secao_avaliacoes" })}
+              data-track="avaliacoes-google"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-transparent border-2 border-[#2B2B2B] text-[#2B2B2B] hover:bg-[#C4FFD6] text-xs font-bold uppercase tracking-wider px-6 sm:px-7 py-3.5 sm:py-4 rounded-xl transition-all shadow-sm shrink-0 active:scale-95"
             >
-              Ver avaliações no Google <ExternalLink size={15} />
+              Ver todas as avaliações no Google <ExternalLink size={15} />
             </a>
           </div>
+        </div>
 
-          {/* Dynamic Reviews Grid (Prepared for Google Places API) */}
-          {hasDynamicReviews && (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 mt-8 sm:mt-10 pt-6 sm:pt-8 border-t border-base-border">
-              {reviews.slice(0, 3).map((review, idx) => (
-                <div
-                  key={idx}
-                  className="bg-white p-5 sm:p-6 rounded-2xl border border-base-border/70 flex flex-col justify-between space-y-4"
-                >
-                  <div className="space-y-2.5 sm:space-y-3">
+        {/* Reviews Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {REVIEWS_GOOGLE.map((review, idx) => {
+            const avatarBg = AVATAR_COLORS[idx % AVATAR_COLORS.length];
+            const initial = review.authorName.charAt(0).toUpperCase();
+
+            return (
+              <div
+                key={idx}
+                className="bg-white p-6 sm:p-7 rounded-2xl sm:rounded-3xl border border-base-border/80 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-3">
                     <div className="flex items-center gap-1 text-amber-400">
-                      {[...Array(review.rating || 5)].map((_, i) => (
-                        <Star key={i} size={14} className="fill-amber-400 text-amber-400" />
+                      {[...Array(review.rating)].map((_, i) => (
+                        <Star key={i} size={15} className="fill-amber-400 text-amber-400" />
                       ))}
                     </div>
-                    <p className="text-xs text-base-text-muted leading-relaxed line-clamp-4 italic">
-                      "{review.text}"
-                    </p>
+                    <span className="text-[10px] text-base-text-muted/70 font-medium tracking-wide">
+                      Avaliação no Google
+                    </span>
                   </div>
 
-                  <div className="flex items-center gap-3 pt-2">
-                    {review.authorPhotoUrl ? (
-                      <img
-                        src={review.authorPhotoUrl}
-                        alt={review.authorName}
-                        className="w-8 h-8 rounded-full object-cover"
-                      />
-                    ) : (
-                      <div className="w-8 h-8 rounded-full bg-base-background border border-base-border flex items-center justify-center text-xs font-bold text-base-secondary">
-                        {review.authorName.charAt(0)}
-                      </div>
-                    )}
-                    <div>
-                      <p className="text-xs font-bold text-base-secondary">{review.authorName}</p>
-                      {review.relativeTimeDescription && (
-                        <p className="text-[10px] text-base-text-muted">{review.relativeTimeDescription}</p>
-                      )}
-                    </div>
+                  <p className="text-xs sm:text-sm text-[#2B2B2B] leading-relaxed italic line-clamp-6">
+                    "{review.text}"
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-3 pt-5 mt-4 border-t border-base-border/50">
+                  <div
+                    className="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold text-[#2B2B2B] shrink-0 shadow-xs"
+                    style={{ backgroundColor: avatarBg }}
+                    aria-hidden="true"
+                  >
+                    {initial}
+                  </div>
+                  <div>
+                    <p className="text-xs sm:text-sm font-bold text-base-secondary leading-snug">
+                      {review.authorName}
+                    </p>
                   </div>
                 </div>
-              ))}
-            </div>
-          )}
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
   );
 };
-

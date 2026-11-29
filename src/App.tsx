@@ -22,6 +22,8 @@ import heroImg from './assets/images/hero_base_hostel_lobby_1790442673710.webp';
 import dormImg from './assets/images/shared_dorm_room_1790442683965.webp';
 import privateImg from './assets/images/private_room_hostel_1790442693541.webp';
 import kitchenImg from './assets/images/social_kitchen_area_1790442703990.webp';
+import logoGrafite from './assets/brand/logo-grafite.svg';
+import logoMenta from './assets/brand/logo-menta.svg';
 import { GoogleReviewsSection } from './components/GoogleReviewsSection.js';
 import { useReveal } from './hooks/useReveal';
 import { MapaDicas } from './components/MapaDicas';
@@ -59,18 +61,20 @@ const Header = () => {
       className={`fixed top-0 left-0 right-0 w-full z-50 transition-all duration-300 ${
         isScrolled 
           ? 'bg-white/95 backdrop-blur-md py-3 sm:py-4 shadow-sm border-b border-base-border' 
-          : 'bg-gradient-to-b from-black/70 via-black/40 to-transparent py-4 sm:py-6'
+          : 'bg-white/90 backdrop-blur-md py-4 sm:py-5 border-b border-base-border/50'
       }`}
     >
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
         {/* Zone 1: Brand */}
         <a 
           href="#" 
-          className={`text-xl sm:text-2xl font-display uppercase tracking-normal sm:tracking-tight whitespace-nowrap shrink-0 transition-colors ${
-            isScrolled ? 'text-base-secondary' : 'text-white'
-          }`}
+          className="flex items-center shrink-0 transition-opacity hover:opacity-90"
         >
-          Base Hostel
+          <img 
+            src={logoGrafite} 
+            alt="Base Hostel" 
+            className="h-7 sm:h-9 w-auto" 
+          />
         </a>
 
         {/* Zone 2: Navigation (Tablet / Desktop) */}
@@ -79,9 +83,7 @@ const Header = () => {
             <a 
               key={item} 
               href={`#${item.toLowerCase().replace(' ', '-')}`}
-              className={`text-xs lg:text-sm font-medium transition-colors hover:opacity-75 ${
-                isScrolled ? 'text-base-secondary' : 'text-white'
-              }`}
+              className="text-xs lg:text-sm font-medium transition-colors text-base-secondary hover:text-base-text-muted"
             >
               {item}
             </a>
@@ -96,19 +98,19 @@ const Header = () => {
             rel="noopener noreferrer"
             onClick={() => track("click_reservar", { local: "header" })}
             data-track="reservar-header"
-            className="hidden sm:inline-flex bg-base-primary hover:bg-base-primary-hover text-white px-5 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs font-bold transition-all shadow-md active:scale-95 whitespace-nowrap"
+            className="hidden sm:inline-flex bg-[#2B2B2B] text-white hover:bg-[#F6FF72] hover:text-[#2B2B2B] px-5 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs font-bold transition-all shadow-md active:scale-95 whitespace-nowrap"
           >
             RESERVAR
           </a>
           <button 
-            className="md:hidden p-2 rounded-lg text-current hover:bg-black/5 active:scale-95 transition-all flex items-center justify-center" 
+            className="md:hidden p-2 rounded-lg text-base-secondary hover:bg-black/5 active:scale-95 transition-all flex items-center justify-center" 
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label={mobileMenuOpen ? "Fechar menu" : "Abrir menu"}
           >
             {mobileMenuOpen ? (
-              <X className={isScrolled ? 'text-base-secondary' : 'text-white'} size={24} />
+              <X className="text-base-secondary" size={24} />
             ) : (
-              <Menu className={isScrolled ? 'text-base-secondary' : 'text-white'} size={24} />
+              <Menu className="text-base-secondary" size={24} />
             )}
           </button>
         </div>
@@ -144,7 +146,7 @@ const Header = () => {
                     setMobileMenuOpen(false);
                   }}
                   data-track="reservar-menu_mobile"
-                  className="bg-base-primary hover:bg-base-primary-hover text-white text-center py-3.5 rounded-xl font-bold text-sm shadow-md active:scale-95 transition-all"
+                  className="bg-[#2B2B2B] text-white hover:bg-[#F6FF72] hover:text-[#2B2B2B] text-center py-3.5 rounded-xl font-bold text-sm shadow-md active:scale-95 transition-all"
                 >
                   RESERVAR AGORA (HQBEDS)
                 </a>
@@ -176,27 +178,27 @@ const BookingBar = () => {
       <div className="bg-white rounded-2xl sm:rounded-3xl shadow-2xl p-4 sm:p-6 md:p-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 items-end border border-base-border">
         <div className="space-y-1.5 sm:space-y-2">
           <label className="text-[10px] uppercase tracking-widest font-bold text-base-text-muted flex items-center gap-2">
-            <Calendar size={13} className="text-base-primary" /> Check-in
+            <Calendar size={13} className="text-base-secondary" /> Check-in
           </label>
           <input 
             type="date" 
-            className="w-full bg-base-background border border-base-border/60 rounded-xl p-3 text-xs sm:text-sm text-base-secondary focus:ring-2 focus:ring-base-primary focus:border-transparent outline-none transition-all" 
+            className="w-full bg-base-background border border-base-border/60 rounded-xl p-3 text-xs sm:text-sm text-base-secondary focus:ring-2 focus:ring-base-secondary focus:border-transparent outline-none transition-all" 
           />
         </div>
         <div className="space-y-1.5 sm:space-y-2">
           <label className="text-[10px] uppercase tracking-widest font-bold text-base-text-muted flex items-center gap-2">
-            <Calendar size={13} className="text-base-primary" /> Check-out
+            <Calendar size={13} className="text-base-secondary" /> Check-out
           </label>
           <input 
             type="date" 
-            className="w-full bg-base-background border border-base-border/60 rounded-xl p-3 text-xs sm:text-sm text-base-secondary focus:ring-2 focus:ring-base-primary focus:border-transparent outline-none transition-all" 
+            className="w-full bg-base-background border border-base-border/60 rounded-xl p-3 text-xs sm:text-sm text-base-secondary focus:ring-2 focus:ring-base-secondary focus:border-transparent outline-none transition-all" 
           />
         </div>
         <div className="space-y-1.5 sm:space-y-2">
           <label className="text-[10px] uppercase tracking-widest font-bold text-base-text-muted flex items-center gap-2">
-            <Users size={13} className="text-base-primary" /> Hóspedes
+            <Users size={13} className="text-base-secondary" /> Hóspedes
           </label>
-          <select className="w-full bg-base-background border border-base-border/60 rounded-xl p-3 text-xs sm:text-sm text-base-secondary focus:ring-2 focus:ring-base-primary focus:border-transparent outline-none transition-all">
+          <select className="w-full bg-base-background border border-base-border/60 rounded-xl p-3 text-xs sm:text-sm text-base-secondary focus:ring-2 focus:ring-base-secondary focus:border-transparent outline-none transition-all">
             <option>1 Pessoa</option>
             <option>2 Pessoas</option>
             <option>3 Pessoas</option>
@@ -209,7 +211,7 @@ const BookingBar = () => {
             window.open(buildHqBedsUrl('https://booking.hqbeds.com.br/basehostel'), '_blank');
           }}
           data-track="reservar-booking_bar"
-          className="w-full bg-base-primary hover:bg-base-primary-hover text-white font-bold py-3.5 sm:py-4 rounded-xl transition-all shadow-lg shadow-base-primary/25 flex items-center justify-center gap-2 text-xs sm:text-sm uppercase tracking-wide active:scale-95"
+          className="w-full bg-[#2B2B2B] text-white hover:bg-[#F6FF72] hover:text-[#2B2B2B] font-bold py-3.5 sm:py-4 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 text-xs sm:text-sm uppercase tracking-wide active:scale-95"
         >
           Ver Disponibilidade <ArrowRight size={16} />
         </button>
@@ -262,7 +264,7 @@ const Hero = () => {
           className="text-sm sm:text-base md:text-xl lg:text-2xl font-light mb-8 sm:mb-12 max-w-2xl mx-auto text-balance leading-relaxed px-2"
         >
           Sinta-se em casa, viva como um local{' '}
-          <span className="inline-block relative text-left min-h-[44px] sm:min-h-0 min-w-[210px] sm:min-w-[280px] md:min-w-[340px] font-medium text-base-primary border-b border-base-primary/30 align-top sm:align-baseline">
+          <span className="inline-block relative text-left min-h-[44px] sm:min-h-0 min-w-[210px] sm:min-w-[280px] md:min-w-[340px] font-semibold text-[#F6FF72] border-b-2 border-[#F6FF72]/40 align-top sm:align-baseline">
             <AnimatePresence mode="wait">
               <motion.span
                 key={HERO_ROTATING_WORDS[wordIndex]}
@@ -293,7 +295,9 @@ const About = () => {
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           <div className="space-y-6 sm:space-y-8">
-            <span className="text-xs uppercase tracking-[0.3em] font-bold text-base-primary">O Espírito Base</span>
+            <span className="inline-block bg-[#F6FF72] text-[#2B2B2B] text-xs font-semibold uppercase tracking-[0.2em] px-3.5 py-1 rounded-full mb-1">
+              O Espírito Base
+            </span>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-display uppercase leading-[1.15] text-balance text-base-secondary">
               Mais que uma cama, um ponto de encontro em Belém.
             </h2>
@@ -308,9 +312,9 @@ const About = () => {
             <div className="flex gap-4 pt-2">
               <a 
                 href="#acomodações" 
-                className="text-xs sm:text-sm font-bold border-b-2 border-base-primary pb-1 flex items-center gap-2 hover:gap-3 transition-all text-base-secondary"
+                className="text-xs sm:text-sm font-bold border-b-2 border-base-secondary pb-1 flex items-center gap-2 hover:gap-3 transition-all text-base-secondary"
               >
-                Conheça nossas acomodações <ArrowRight size={14} className="text-base-primary" />
+                Conheça nossas acomodações <ArrowRight size={14} className="text-base-secondary" />
               </a>
             </div>
           </div>
@@ -325,7 +329,7 @@ const About = () => {
               />
             </div>
             <div className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 md:-bottom-6 md:-left-6 bg-white p-5 sm:p-6 md:p-8 rounded-2xl sm:rounded-3xl shadow-xl max-w-[180px] sm:max-w-[220px] border border-base-border">
-              <p className="text-2xl sm:text-3xl font-display text-base-primary mb-1">100%</p>
+              <p className="text-2xl sm:text-3xl font-display text-base-secondary mb-1">100%</p>
               <p className="text-[10px] sm:text-xs uppercase font-bold tracking-wider text-base-text-muted leading-tight">Casarão Histórico e Restaurado</p>
             </div>
           </div>
@@ -356,13 +360,13 @@ const RoomCard = ({ title, img, features, capacity, index = 0, isRevealed = true
         <div className="space-y-1.5">
           <h3 className="text-xl sm:text-2xl font-display uppercase text-base-secondary">{title}</h3>
           <p className="text-xs text-base-text-muted flex items-center gap-1.5">
-            <Users size={13} className="text-base-primary" /> Até {capacity} pessoas
+            <Users size={13} className="text-base-secondary" /> Até {capacity} pessoas
           </p>
         </div>
         <ul className="space-y-2.5">
           {features.map((f: string) => (
             <li key={f} className="text-xs sm:text-sm text-base-text-muted flex items-center gap-2.5">
-              <div className="w-1.5 h-1.5 rounded-full bg-base-primary shrink-0" /> {f}
+              <div className="w-1.5 h-1.5 rounded-full bg-base-secondary shrink-0" /> {f}
             </li>
           ))}
         </ul>
@@ -375,7 +379,7 @@ const RoomCard = ({ title, img, features, capacity, index = 0, isRevealed = true
           window.open(buildHqBedsUrl('https://booking.hqbeds.com.br/basehostel'), '_blank');
         }}
         data-track="reservar-cards_quartos"
-        className="w-full py-3.5 sm:py-4 rounded-xl border border-base-border font-bold text-xs uppercase tracking-widest hover:bg-base-secondary hover:text-white transition-all active:scale-95 text-base-secondary"
+        className="w-full py-3.5 sm:py-4 rounded-xl border-2 border-base-secondary font-bold text-xs uppercase tracking-widest bg-transparent text-base-secondary hover:bg-[#C4FFD6] transition-all active:scale-95"
       >
         Ver Disponibilidade
       </button>
@@ -417,7 +421,9 @@ const Accommodations = () => {
     <section id="acomodações" className="py-20 sm:py-28 md:py-32 overflow-hidden w-full">
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-14 sm:mb-20 space-y-3 sm:space-y-4">
-          <span className="text-xs uppercase tracking-[0.3em] font-bold text-base-primary">Onde você vai descansar</span>
+          <span className="inline-block bg-[#F6FF72] text-[#2B2B2B] text-xs font-semibold uppercase tracking-[0.2em] px-3.5 py-1 rounded-full mb-1">
+            Onde você vai descansar
+          </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-display uppercase text-base-secondary">Escolha sua Base</h2>
         </div>
         <div 
@@ -450,24 +456,24 @@ const Amenities = () => {
   ];
 
   return (
-    <section id="experiência" className="py-20 sm:py-28 md:py-32 bg-base-secondary text-white overflow-hidden w-full">
+    <section id="experiência" className="py-20 sm:py-28 md:py-32 bg-[#E8FFF0] text-[#2B2B2B] overflow-hidden w-full">
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div 
           ref={ref}
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 lg:gap-12 text-center"
         >
           {list.map((item, index) => (
-            <div key={item.title} className="space-y-3 sm:space-y-4 p-4 rounded-2xl bg-white/5 sm:bg-transparent">
+            <div key={item.title} className="space-y-3 sm:space-y-4 p-4 rounded-2xl bg-white/40 sm:bg-transparent">
               <div 
-                className={`w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 sm:mb-6 border-2 border-dashed border-base-primary/80 bg-white/10 shadow-sm transition-transform duration-300 ${
+                className={`w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 sm:mb-6 border-2 border-dashed border-[#2B2B2B] bg-[#F6FF72] shadow-sm transition-transform duration-300 ${
                   isReady ? 'stamp-badge-ready' : '-rotate-4'
                 } ${isRevealed ? 'is-stamped' : ''}`}
                 style={{ '--i': index } as React.CSSProperties}
               >
-                <item.icon size={28} className="text-base-primary sm:w-8 sm:h-8" />
+                <item.icon size={28} className="text-[#2B2B2B] sm:w-8 sm:h-8" />
               </div>
-              <h4 className="text-base sm:text-lg font-bold">{item.title}</h4>
-              <p className="text-xs sm:text-sm text-white/70 leading-relaxed max-w-xs mx-auto">{item.desc}</p>
+              <h4 className="text-base sm:text-lg font-bold text-[#2B2B2B]">{item.title}</h4>
+              <p className="text-xs sm:text-sm text-[#555555] leading-relaxed max-w-xs mx-auto">{item.desc}</p>
             </div>
           ))}
         </div>
@@ -515,7 +521,7 @@ const GallerySection = () => {
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center mb-10 sm:mb-16 space-y-2 sm:space-y-3">
-          <span className="text-xs uppercase tracking-[0.3em] font-bold text-base-primary">
+          <span className="inline-block bg-[#F6FF72] text-[#2B2B2B] text-xs font-semibold uppercase tracking-[0.2em] px-3.5 py-1 rounded-full mb-1">
             Nossos Espaços
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-display uppercase text-base-secondary">
@@ -689,7 +695,7 @@ const FAQ = () => {
                 className="w-full p-4 sm:p-6 flex justify-between items-center text-left gap-4"
               >
                 <span className="font-bold text-sm sm:text-base text-base-secondary">{item.q}</span>
-                <span className="shrink-0 text-base-primary">
+                <span className="shrink-0 text-base-secondary">
                   {open === idx ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
                 </span>
               </button>
@@ -774,7 +780,7 @@ const FloatingActions = () => {
           >
             <div className="bg-base-secondary p-4 sm:p-5 flex justify-between items-center shrink-0">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full bg-base-primary flex items-center justify-center text-white">
+                <div className="w-9 h-9 rounded-full bg-[#F6FF72] flex items-center justify-center text-[#2B2B2B]">
                   <MessageSquare size={17} />
                 </div>
                 <div>
@@ -802,7 +808,7 @@ const FloatingActions = () => {
               {messages.map((m, i) => (
                 <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                   <div className={`max-w-[85%] p-3.5 rounded-2xl text-xs sm:text-sm ${
-                    m.role === 'user' ? 'bg-base-primary text-white' : 'bg-base-background text-base-secondary border border-base-border/50'
+                    m.role === 'user' ? 'bg-[#2B2B2B] text-white' : 'bg-base-background text-base-secondary border border-base-border/50'
                   }`}>
                     <p className="leading-relaxed whitespace-pre-wrap">{m.parts[0].text}</p>
                     
@@ -816,7 +822,7 @@ const FloatingActions = () => {
                           className={`inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg transition-all shadow-sm ${
                             m.action.type === 'WHATSAPP' 
                               ? 'bg-[#25D366] hover:bg-[#20bd5a] text-white' 
-                              : 'bg-base-primary hover:bg-base-primary-hover text-white'
+                              : 'bg-[#2B2B2B] hover:bg-[#F6FF72] text-white hover:text-[#2B2B2B]'
                           }`}
                         >
                           {m.action.label} <ArrowRight size={12} />
@@ -829,9 +835,9 @@ const FloatingActions = () => {
               {isLoading && (
                 <div className="flex justify-start">
                   <div className="bg-base-background p-3 rounded-2xl flex gap-1.5 border border-base-border/50">
-                    <span className="w-1.5 h-1.5 bg-base-primary rounded-full animate-bounce" />
-                    <span className="w-1.5 h-1.5 bg-base-primary rounded-full animate-bounce [animation-delay:0.2s]" />
-                    <span className="w-1.5 h-1.5 bg-base-primary rounded-full animate-bounce [animation-delay:0.4s]" />
+                    <span className="w-1.5 h-1.5 bg-[#2B2B2B] rounded-full animate-bounce" />
+                    <span className="w-1.5 h-1.5 bg-[#2B2B2B] rounded-full animate-bounce [animation-delay:0.2s]" />
+                    <span className="w-1.5 h-1.5 bg-[#2B2B2B] rounded-full animate-bounce [animation-delay:0.4s]" />
                   </div>
                 </div>
               )}
@@ -843,7 +849,7 @@ const FloatingActions = () => {
                 onChange={e => setInput(e.target.value)}
                 onKeyPress={e => e.key === 'Enter' && sendMessage()}
                 placeholder="Dúvidas sobre o Base Hostel..." 
-                className="flex-1 bg-base-background rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:ring-1 focus:ring-base-primary outline-none text-base-secondary"
+                className="flex-1 bg-base-background rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:ring-1 focus:ring-base-secondary outline-none text-base-secondary"
               />
               <button 
                 onClick={sendMessage}
@@ -882,7 +888,7 @@ const FloatingActions = () => {
       <button 
         onClick={() => setIsChatOpen(!isChatOpen)}
         aria-label="Abrir Concierge Virtual"
-        className="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 bg-base-secondary text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-105 active:scale-95 transition-all"
+        className="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 bg-[#2B2B2B] text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-105 active:scale-95 transition-all"
       >
         <MessageSquare size={22} className="sm:w-6 sm:h-6" />
       </button>
@@ -912,13 +918,15 @@ export default function App() {
             <div className="bg-white rounded-2xl sm:rounded-[2.5rem] md:rounded-[3rem] p-6 sm:p-10 md:p-14 lg:p-16 shadow-xl border border-base-border grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               <div className="lg:col-span-6 space-y-6 sm:space-y-8">
                 <div className="space-y-2 sm:space-y-3">
-                  <span className="text-xs uppercase tracking-[0.3em] font-bold text-base-primary">Como chegar</span>
+                  <span className="inline-block bg-[#F6FF72] text-[#2B2B2B] text-xs font-semibold uppercase tracking-[0.2em] px-3.5 py-1 rounded-full mb-1">
+                    Como chegar
+                  </span>
                   <h2 className="text-3xl sm:text-4xl md:text-5xl font-display uppercase tracking-tight text-base-secondary">Perto de Tudo.</h2>
                 </div>
 
                 <div className="space-y-5 sm:space-y-6">
                   <div className="flex items-start gap-3.5 sm:gap-4">
-                    <div className="p-3 bg-base-primary/10 rounded-2xl text-base-primary shrink-0">
+                    <div className="p-3 bg-[#2B2B2B]/10 rounded-2xl text-[#2B2B2B] shrink-0">
                       <MapPin size={22} className="sm:w-6 sm:h-6" />
                     </div>
                     <div>
@@ -949,7 +957,7 @@ export default function App() {
                     href="https://www.google.com/maps/search/?api=1&query=Rua+Gama+Abreu,+138+-+Batista+Campos,+Bel%C3%A9m+-+PA"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2.5 sm:gap-3 bg-base-secondary hover:bg-base-secondary/90 text-white px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl font-bold text-xs sm:text-sm transition-all shadow-lg shadow-base-secondary/20 active:scale-95"
+                    className="inline-flex items-center gap-2.5 sm:gap-3 bg-[#2B2B2B] text-white hover:bg-[#F6FF72] hover:text-[#2B2B2B] px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl font-bold text-xs sm:text-sm transition-all shadow-lg active:scale-95"
                   >
                     ABRIR NO GOOGLE MAPS <ArrowRight size={18} />
                   </a>
@@ -982,9 +990,9 @@ export default function App() {
         <FAQ />
 
         {/* Final CTA */}
-        <section className="py-20 sm:py-28 md:py-32 overflow-hidden w-full">
+        <section className="py-20 sm:py-28 md:py-32 bg-[#E8FFF0] overflow-hidden w-full text-center">
           <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8 sm:space-y-10">
-            <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-display uppercase max-w-4xl mx-auto text-base-secondary">
+            <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-display uppercase max-w-4xl mx-auto text-[#2B2B2B]">
               Pronto para sua próxima aventura?
             </h2>
             <div className="flex flex-col sm:flex-row gap-3.5 sm:gap-4 justify-center items-center max-w-md sm:max-w-none mx-auto">
@@ -994,13 +1002,13 @@ export default function App() {
                 rel="noopener noreferrer"
                 onClick={() => track("click_reservar", { local: "cta_final" })}
                 data-track="reservar-cta_final"
-                className="w-full sm:w-auto bg-base-primary hover:bg-base-primary-hover text-white px-8 sm:px-12 py-4 sm:py-5 rounded-full font-bold text-base sm:text-lg hover:scale-105 transition-all shadow-xl shadow-base-primary/25 active:scale-95 text-center"
+                className="w-full sm:w-auto bg-[#2B2B2B] text-white hover:bg-[#F6FF72] hover:text-[#2B2B2B] px-8 sm:px-12 py-4 sm:py-5 rounded-full font-bold text-base sm:text-lg hover:scale-105 transition-all shadow-xl active:scale-95 text-center"
               >
                 RESERVAR AGORA
               </a>
               <a 
                 href="#localização"
-                className="w-full sm:w-auto bg-white border border-base-border px-8 sm:px-12 py-4 sm:py-5 rounded-full font-bold text-base sm:text-lg hover:bg-base-background transition-colors active:scale-95 text-center text-base-secondary"
+                className="w-full sm:w-auto bg-transparent border-2 border-[#2B2B2B] text-[#2B2B2B] px-8 sm:px-12 py-4 sm:py-5 rounded-full font-bold text-base sm:text-lg hover:bg-[#C4FFD6] transition-colors active:scale-95 text-center"
               >
                 COMO CHEGAR
               </a>
@@ -1009,41 +1017,41 @@ export default function App() {
         </section>
       </main>
 
-      <footer className="py-16 sm:py-20 bg-base-background border-t border-base-border overflow-hidden w-full">
+      <footer className="py-16 sm:py-20 bg-[#2B2B2B] text-white border-t border-white/10 overflow-hidden w-full">
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 lg:gap-12 mb-14 sm:mb-20">
             <div className="space-y-4 sm:space-y-6">
-              <span className="text-xl sm:text-2xl font-display uppercase text-base-secondary">Base Hostel</span>
-              <p className="text-xs sm:text-sm text-base-text-muted">Viva como um local, sinta-se em casa.</p>
-              <p className="text-xs text-base-text-muted">Casarão amplo e restaurado no coração de Belém.</p>
+              <img src={logoMenta} alt="Base Hostel" className="h-8 w-auto mb-3" />
+              <p className="text-xs sm:text-sm text-white/80">Viva como um local, sinta-se em casa.</p>
+              <p className="text-xs text-white/70">Casarão amplo e restaurado no coração de Belém.</p>
             </div>
             <div>
-              <h5 className="font-bold text-sm uppercase tracking-wider mb-4 sm:mb-6 text-base-secondary">Menu</h5>
-              <ul className="space-y-3 sm:space-y-4 text-xs sm:text-sm text-base-text-muted">
-                <li><a href="#o-base" className="hover:text-base-primary transition-colors">O Base</a></li>
-                <li><a href="#acomodações" className="hover:text-base-primary transition-colors">Acomodações</a></li>
-                <li><a href="#experiência" className="hover:text-base-primary transition-colors">Experiência</a></li>
-                <li><a href="#localização" className="hover:text-base-primary transition-colors">Localização</a></li>
+              <h5 className="font-bold text-sm uppercase tracking-wider mb-4 sm:mb-6 text-[#C4FFD6]">Menu</h5>
+              <ul className="space-y-3 sm:space-y-4 text-xs sm:text-sm text-white/80">
+                <li><a href="#o-base" className="hover:text-[#F6FF72] transition-colors">O Base</a></li>
+                <li><a href="#acomodações" className="hover:text-[#F6FF72] transition-colors">Acomodações</a></li>
+                <li><a href="#experiência" className="hover:text-[#F6FF72] transition-colors">Experiência</a></li>
+                <li><a href="#localização" className="hover:text-[#F6FF72] transition-colors">Localização</a></li>
               </ul>
             </div>
             <div>
-              <h5 className="font-bold text-sm uppercase tracking-wider mb-4 sm:mb-6 text-base-secondary">Políticas</h5>
-              <ul className="space-y-3 sm:space-y-4 text-xs sm:text-sm text-base-text-muted">
-                <li><a href="/termos.html" className="hover:text-base-primary transition-colors">Check-in / Check-out</a></li>
-                <li><a href="/privacidade.html" className="hover:text-base-primary transition-colors">Privacidade</a></li>
-                <li><a href="/termos.html" className="hover:text-base-primary transition-colors">Termos de Uso</a></li>
-                <li><a href="https://booking.hqbeds.com.br/basehostel" target="_blank" rel="noopener noreferrer" className="hover:text-base-primary transition-colors">Cancelamento via HQBeds</a></li>
+              <h5 className="font-bold text-sm uppercase tracking-wider mb-4 sm:mb-6 text-[#C4FFD6]">Políticas</h5>
+              <ul className="space-y-3 sm:space-y-4 text-xs sm:text-sm text-white/80">
+                <li><a href="/termos.html" className="hover:text-[#F6FF72] transition-colors">Check-in / Check-out</a></li>
+                <li><a href="/privacidade.html" className="hover:text-[#F6FF72] transition-colors">Privacidade</a></li>
+                <li><a href="/termos.html" className="hover:text-[#F6FF72] transition-colors">Termos de Uso</a></li>
+                <li><a href="https://booking.hqbeds.com.br/basehostel" target="_blank" rel="noopener noreferrer" className="hover:text-[#F6FF72] transition-colors">Cancelamento via HQBeds</a></li>
               </ul>
             </div>
             <div>
-              <h5 className="font-bold text-sm uppercase tracking-wider mb-4 sm:mb-6 text-base-secondary">Contato</h5>
-              <ul className="space-y-3 sm:space-y-4 text-xs sm:text-sm text-base-text-muted">
+              <h5 className="font-bold text-sm uppercase tracking-wider mb-4 sm:mb-6 text-[#C4FFD6]">Contato</h5>
+              <ul className="space-y-3 sm:space-y-4 text-xs sm:text-sm text-white/80">
                 <li className="flex flex-col">
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-base-text-muted">Endereço</span>
-                  <span className="text-base-secondary text-xs sm:text-sm">Rua Gama Abreu, 138 - Batista Campos, Belém - PA</span>
+                  <span className="text-[10px] uppercase font-bold tracking-wider text-[#C4FFD6]/80">Endereço</span>
+                  <span className="text-white/90 text-xs sm:text-sm">Rua Gama Abreu, 138 - Batista Campos, Belém - PA</span>
                 </li>
                 <li className="flex flex-col">
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-base-text-muted">WhatsApp Oficial</span>
+                  <span className="text-[10px] uppercase font-bold tracking-wider text-[#C4FFD6]/80">WhatsApp Oficial</span>
                   <a 
                     href={whatsappUrl}
                     target="_blank"
@@ -1056,18 +1064,18 @@ export default function App() {
                   </a>
                 </li>
                 <li className="flex flex-col">
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-base-text-muted">E-mail</span>
-                  <a href="mailto:jorgeneto.j@gmail.com" className="text-base-primary font-semibold hover:underline text-xs sm:text-sm">
+                  <span className="text-[10px] uppercase font-bold tracking-wider text-[#C4FFD6]/80">E-mail</span>
+                  <a href="mailto:jorgeneto.j@gmail.com" className="text-white/90 hover:text-[#F6FF72] font-semibold transition-colors text-xs sm:text-sm">
                     jorgeneto.j@gmail.com
                   </a>
                 </li>
               </ul>
             </div>
           </div>
-          <div className="flex flex-col sm:flex-row justify-between items-center gap-4 pt-8 sm:pt-12 border-t border-base-border text-[10px] sm:text-xs uppercase tracking-widest font-bold text-base-text-muted text-center sm:text-left">
+          <div className="flex flex-col sm:flex-row justify-between items-center gap-4 pt-8 sm:pt-12 border-t border-white/10 text-[10px] sm:text-xs uppercase tracking-widest font-bold text-white/60 text-center sm:text-left">
             <div>
               <p>&copy; 2026 Base Hostel. Todos os direitos reservados.</p>
-              <p className="font-normal text-[9px] sm:text-[10px] tracking-normal lowercase first-letter:uppercase text-base-text-muted/80 mt-1">
+              <p className="font-normal text-[9px] sm:text-[10px] tracking-normal lowercase first-letter:uppercase text-white/60 mt-1">
                 Base Hostel Casarao Figueiredo LTDA · CNPJ 62.329.382/0001-59
               </p>
             </div>
