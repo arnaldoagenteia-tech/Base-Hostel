@@ -719,6 +719,8 @@ const FAQ = () => {
   );
 };
 
+const CONCIERGE_ENABLED = import.meta.env.VITE_CONCIERGE_ENABLED === "true";
+
 interface ChatMessage {
   role: 'user' | 'model';
   parts: { text: string }[];
@@ -729,7 +731,7 @@ interface ChatMessage {
   };
 }
 
-const FloatingActions = () => {
+const ConciergeChat = () => {
   const [isChatOpen, setIsChatOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState('');
@@ -765,10 +767,8 @@ const FloatingActions = () => {
     }
   };
 
-  const whatsappUrl = "https://wa.me/5591985507873?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20o%20Base%20Hostel%20em%20Bel%C3%A9m.";
-
   return (
-    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[100] flex flex-col items-end gap-3 max-w-[calc(100vw-2rem)]">
+    <>
       {/* Concierge Modal */}
       <AnimatePresence>
         {isChatOpen && (
@@ -864,6 +864,23 @@ const FloatingActions = () => {
         )}
       </AnimatePresence>
 
+      {/* Concierge Button */}
+      <button 
+        onClick={() => setIsChatOpen(!isChatOpen)}
+        aria-label="Abrir Concierge Virtual"
+        className="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 bg-[#2B2B2B] text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-105 active:scale-95 transition-all"
+      >
+        <MessageSquare size={22} className="sm:w-6 sm:h-6" />
+      </button>
+    </>
+  );
+};
+
+const FloatingActions = () => {
+  const whatsappUrl = "https://wa.me/5591985507873?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20o%20Base%20Hostel%20em%20Bel%C3%A9m.";
+
+  return (
+    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[100] flex flex-col items-end gap-3 max-w-[calc(100vw-2rem)]">
       {/* WhatsApp Floating Button */}
       <a
         href={whatsappUrl}
@@ -884,14 +901,8 @@ const FloatingActions = () => {
         <span className="hidden md:inline font-bold text-xs tracking-wider uppercase">WhatsApp</span>
       </a>
 
-      {/* Concierge Button */}
-      <button 
-        onClick={() => setIsChatOpen(!isChatOpen)}
-        aria-label="Abrir Concierge Virtual"
-        className="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 bg-[#2B2B2B] text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-105 active:scale-95 transition-all"
-      >
-        <MessageSquare size={22} className="sm:w-6 sm:h-6" />
-      </button>
+      {/* Concierge Virtual (se habilitado) */}
+      {CONCIERGE_ENABLED && <ConciergeChat />}
     </div>
   );
 };
