@@ -76,3 +76,114 @@
   background: rgba(29, 53, 87, 0.4);
 }
 
+/* ==========================================================================
+   FASE 2: ANIMAÇÕES E TRANSIÇÕES LEVES
+   ========================================================================== */
+
+/* 1. Hero Background Slow Zoom */
+@keyframes heroZoom {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+.hero-bg-zoom {
+  animation: heroZoom 12s ease-in-out infinite alternate;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+/* 2. Cards em Cascata */
+.reveal-cascade-ready {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1), transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--i, 0) * 90ms);
+  will-change: opacity, transform;
+}
+
+.reveal-cascade-ready.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card-hover-elevation {
+  transition: transform 300ms ease, box-shadow 300ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-hover-elevation:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 25px -5px rgba(29, 53, 87, 0.08), 0 8px 10px -6px rgba(29, 53, 87, 0.04);
+  }
+}
+
+/* 3. Carimbo de Passaporte */
+@keyframes stampIn {
+  0% {
+    opacity: 0;
+    transform: scale(1.4) rotate(-12deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(0.95) rotate(-2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-4deg);
+  }
+}
+
+.stamp-badge-ready {
+  opacity: 0;
+  transform: scale(1.4) rotate(-12deg);
+  will-change: opacity, transform;
+}
+
+.stamp-badge-ready.is-stamped {
+  animation: stampIn 450ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(var(--i, 0) * 120ms);
+}
+
+/* 4. Mapa: Pulso Suave dos Pins */
+@keyframes pinPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.pin-pulse-ring {
+  animation: pinPulse 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+/* Acessibilidade: prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg-zoom,
+  .pin-pulse-ring,
+  .stamp-badge-ready.is-stamped {
+    animation: none !important;
+  }
+
+  .reveal-cascade-ready {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .stamp-badge-ready {
+    opacity: 1 !important;
+    transform: rotate(-4deg) !important;
+  }
+}
+
+

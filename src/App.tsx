@@ -23,6 +23,15 @@ import dormImg from './assets/images/shared_dorm_room_1790442683965.jpg';
 import privateImg from './assets/images/private_room_hostel_1790442693541.jpg';
 import kitchenImg from './assets/images/social_kitchen_area_1790442703990.jpg';
 import { GoogleReviewsSection } from './components/GoogleReviewsSection.js';
+import { useReveal } from './hooks/useReveal';
+import { MapaDicas } from './components/MapaDicas';
+
+const HERO_ROTATING_WORDS = [
+  "ao lado da Praça da República",
+  "a passos do Theatro da Paz",
+  "no centro cultural de Belém",
+  "perto de tudo em Belém"
+];
 
 // --- Assets ---
 const IMAGES = {
@@ -195,13 +204,27 @@ const BookingBar = () => {
 };
 
 const Hero = () => {
+  const [wordIndex, setWordIndex] = useState(0);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
+    const interval = setInterval(() => {
+      setWordIndex((prev) => (prev + 1) % HERO_ROTATING_WORDS.length);
+    }, 2500);
+
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <section className="relative min-h-[92vh] sm:min-h-screen flex items-center justify-center overflow-hidden w-full">
-      <div className="absolute inset-0 z-0">
+      <div className="absolute inset-0 z-0 overflow-hidden">
         <img 
           src={IMAGES.hero} 
           alt="Base Hostel Lobby" 
-          className="w-full h-full object-cover object-center"
+          className="w-full h-full object-cover object-center hero-bg-zoom"
         />
         <div className="absolute inset-0 bg-black/45 md:bg-black/40" />
       </div>
@@ -220,7 +243,22 @@ const Hero = () => {
           transition={{ delay: 0.1 }}
           className="text-sm sm:text-base md:text-xl lg:text-2xl font-light mb-8 sm:mb-12 max-w-2xl mx-auto text-balance leading-relaxed px-2"
         >
-          Sinta-se em casa, viva como um local. Um casarão amplo e acolhedor no coração de Belém.
+          Sinta-se em casa, viva como um local{' '}
+          <span className="inline-block relative text-left min-h-[44px] sm:min-h-0 min-w-[210px] sm:min-w-[280px] md:min-w-[340px] font-medium text-base-primary border-b border-base-primary/30 align-top sm:align-baseline">
+            <AnimatePresence mode="wait">
+              <motion.span
+                key={HERO_ROTATING_WORDS[wordIndex]}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.4, ease: "easeOut" }}
+                className="inline-block"
+              >
+                {HERO_ROTATING_WORDS[wordIndex]}
+              </motion.span>
+            </AnimatePresence>
+          </span>
+          . Um casarão amplo e acolhedor no coração de Belém.
         </motion.p>
       </div>
       
@@ -273,8 +311,13 @@ const About = () => {
   );
 };
 
-const RoomCard = ({ title, img, features, capacity }: any) => (
-  <div className="group bg-white rounded-2xl sm:rounded-[2rem] overflow-hidden border border-base-border hover:shadow-2xl transition-all duration-500 flex flex-col justify-between w-full">
+const RoomCard = ({ title, img, features, capacity, index = 0, isRevealed = true, isReady = false }: any) => (
+  <div 
+    className={`group bg-white rounded-2xl sm:rounded-[2rem] overflow-hidden border border-base-border transition-all duration-500 flex flex-col justify-between w-full card-hover-elevation ${
+      isReady ? 'reveal-cascade-ready' : ''
+    } ${isRevealed ? 'is-revealed' : ''}`}
+    style={{ '--i': index } as React.CSSProperties}
+  >
     <div>
       <div className="aspect-[4/3] overflow-hidden w-full">
         <img src={img} alt={title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
@@ -307,6 +350,8 @@ const RoomCard = ({ title, img, features, capacity }: any) => (
 );
 
 const Accommodations = () => {
+  const { ref, isRevealed, isReady } = useReveal<HTMLDivElement>({ threshold: 0.15 });
+
   const rooms = [
     {
       title: "Dormitório Misto",
@@ -341,8 +386,19 @@ const Accommodations = () => {
           <span className="text-xs uppercase tracking-[0.3em] font-bold text-base-primary">Onde você vai descansar</span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-display uppercase text-base-secondary">Escolha sua Base</h2>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 sm:gap-8">
-          {rooms.map(room => <RoomCard key={room.title} {...room} />)}
+        <div 
+          ref={ref}
+          className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 sm:gap-8"
+        >
+          {rooms.map((room, index) => (
+            <RoomCard 
+              key={room.title} 
+              {...room} 
+              index={index}
+              isRevealed={isRevealed}
+              isReady={isReady}
+            />
+          ))}
         </div>
       </div>
     </section>
@@ -350,6 +406,8 @@ const Accommodations = () => {
 };
 
 const Amenities = () => {
+  const { ref, isRevealed, isReady } = useReveal<HTMLDivElement>({ threshold: 0.15 });
+
   const list = [
     { icon: Wifi, title: "Wi-Fi Gratuito", desc: "Conexão rápida em todas as áreas" },
     { icon: Coffee, title: "Café da Manhã", desc: "Incluso para começar bem o dia" },
@@ -360,10 +418,18 @@ const Amenities = () => {
   return (
     <section id="experiência" className="py-20 sm:py-28 md:py-32 bg-base-secondary text-white overflow-hidden w-full">
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 lg:gap-12 text-center">
-          {list.map(item => (
+        <div 
+          ref={ref}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 lg:gap-12 text-center"
+        >
+          {list.map((item, index) => (
             <div key={item.title} className="space-y-3 sm:space-y-4 p-4 rounded-2xl bg-white/5 sm:bg-transparent">
-              <div className="w-14 h-14 sm:w-16 sm:h-16 bg-white/10 rounded-2xl flex items-center justify-center mx-auto mb-4 sm:mb-6">
+              <div 
+                className={`w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 sm:mb-6 border-2 border-dashed border-base-primary/80 bg-white/10 shadow-sm transition-transform duration-300 ${
+                  isReady ? 'stamp-badge-ready' : '-rotate-4'
+                } ${isRevealed ? 'is-stamped' : ''}`}
+                style={{ '--i': index } as React.CSSProperties}
+              >
                 <item.icon size={28} className="text-base-primary sm:w-8 sm:h-8" />
               </div>
               <h4 className="text-base sm:text-lg font-bold">{item.title}</h4>
@@ -842,6 +908,9 @@ export default function App() {
                 />
               </div>
             </div>
+
+            {/* Mapa de Dicas Locais com Pins Interativos */}
+            <MapaDicas />
           </div>
         </section>
 
