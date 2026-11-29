@@ -1065,7 +1065,12 @@ export default function App() {
             </div>
           </div>
           <div className="flex flex-col sm:flex-row justify-between items-center gap-4 pt-8 sm:pt-12 border-t border-base-border text-[10px] sm:text-xs uppercase tracking-widest font-bold text-base-text-muted text-center sm:text-left">
-            <p>&copy; 2026 Base Hostel. Todos os direitos reservados.</p>
+            <div>
+              <p>&copy; 2026 Base Hostel. Todos os direitos reservados.</p>
+              <p className="font-normal text-[9px] sm:text-[10px] tracking-normal lowercase first-letter:uppercase text-base-text-muted/80 mt-1">
+                Base Hostel Casarao Figueiredo LTDA · CNPJ 62.329.382/0001-59
+              </p>
+            </div>
             <p>Rua Gama Abreu, 138 - Batista Campos, Belém - PA</p>
           </div>
         </div>
