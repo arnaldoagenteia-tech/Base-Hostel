@@ -8,6 +8,8 @@ Documento oficial de versionamento e registro de mudanças (*Changelog*) do proj
 
 | Versão | Data | Commit | Descrição Principal |
 |---|---|---|---|
+| **v1.7.0** | 29/11/2026 | `7118629` | Páginas Legais Completas (Termos de Uso, Regras da Casa, Cancelamento, LGPD e Dados CNPJ) |
+| **v1.6.0** | 29/11/2026 | `19b77d3` | Animações de Identidade Visual (Hero Rotativo, Cards em Cascata, Carimbos e Mapa de Dicas Interativo) |
 | **v1.5.0** | 26/09/2026 | `1f9d714` | Carrossel Móvel Interativo, Anti-Jitter Layout & Responsividade Full |
 | **v1.4.0** | 26/09/2026 | `8ee6429` | Seção visual de Prova Social Google ("Quem se hospeda recomenda") |
 | **v1.3.0** | 26/09/2026 | `1a97829` | Motor Concierge RAG Determinístico, Gemini Econômico & Handoff WhatsApp |
@@ -19,6 +21,40 @@ Documento oficial de versionamento e registro de mudanças (*Changelog*) do proj
 ---
 
 ## 🚀 Detalhamento por Versão
+
+### [v1.7.0] — 2026-11-29
+#### ⚖️ Compliance Legal, Conversões & Performance de Anúncios (Fases 1, 1.1, 1.2, 1.3 e 1.4)
+- **Otimização de Mídia (WebP & LCP):**
+  - Todas as 4 fotos do hostel convertidas de JPEG para WebP (redução de 3.6 MB para 550 KB, -85% de peso de imagem).
+  - LCP Prioritário no Hero (`fetchPriority="high"`, `loading="eager"`, `decoding="async"`).
+  - Lazy loading assíncrono em todas as demais imagens (`loading="lazy"`, `decoding="async"`).
+  - Script permanente e automatizado `scripts/converter-imagens.mjs` com comando `npm run imagens` via lib `sharp`.
+- **Rastreamento de Conversões & Encaminhamento UTM (`src/lib/track.ts`):**
+  - Mapeamento determinístico de cliques em motor de reservas (`click_reservar`) e WhatsApp (`click_whatsapp`) enviado com segurança ao `window.dataLayer`.
+  - Atributos `data-track` em todos os 5 links HQBeds e 3 links WhatsApp.
+  - Utilitário `buildHqBedsUrl()` que captura parâmetros de campanha (`utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`, `gclid`, `fbclid`) da URL atual e os anexa ao link de reservas sem duplicação.
+- **Páginas Legais Estáticas:**
+  - `public/privacidade.html`: Política de Privacidade de acordo com a LGPD (Lei nº 13.709/2018), com direitos do titular (Art. 18), bases legais, dados de atendimento e e-mail oficial do encarregado (`jorgeneto.j@gmail.com`).
+  - `public/termos.html`: Termos de Uso e Condições Gerais de Estadia detalhando horários de check-in (14h) e check-out (12h), taxas de chegada antecipada, regras de silêncio (22h às 7h), política de não fumantes, regras para crianças, pets sob autorização prévia e política de cancelamento transparente com link direto para HQBeds.
+  - `public/robots.txt`: Arquivo padrão de indexação para buscadores (`User-agent: *\nAllow: /`).
+- **Rodapé & Dados Cadastrais Oficiais:**
+  - Inclusão dos dados corporativos completos no rodapé e páginas legais: `Base Hostel Casarao Figueiredo LTDA · CNPJ 62.329.382/0001-59`.
+  - Links do rodapé ativados com destinos reais e funcionais (Menu interno, Check-in/Check-out, Termos, Privacidade, Cancelamento HQBeds, WhatsApp e E-mail).
+  - Responsividade rigorosa em 375px sem overflow ou scroll horizontal.
+
+---
+
+### [v1.6.0] — 2026-11-29
+#### 🎨 Identidade Visual & Animações Interativas (Fases 2, 3, 4 e 5)
+- **Hero Dinâmico:** Animação com texto rotativo destacando proximidades culturais ("ao lado da Praça da República", "a passos do Theatro da Paz", "no centro cultural de Belém", "perto de tudo em Belém") com largura reservada anti-CLS.
+- **Cards de Acomodação em Cascata:** Transições escalonadas na rolagem com hook customizado `useReveal`.
+- **Carimbos de Comodidades:** Efeito visual de carimbo de passaporte nos selos de Wi-Fi, Café da Manhã, Cozinha Social e Batista Campos.
+- **Mapa de Dicas Locais Interativo (`MapaDicas.tsx`):**
+  - Mapa ilustrativo em SVG reproduzindo o traçado urbano real do centro de Belém (Av. Nazaré, Av. Presidente Vargas, Rua Gama Abreu, Tv. Padre Eutíquio).
+  - 6 Pins interativos com balões de dicas culturais e gastronômicas: Theatro da Paz, Café Tiquin, Estação das Docas, Mercado Ver-o-Peso, Shopping Pátio Belém e Basílica Santuário de Nazaré.
+  - Suporte nativo a acessibilidade com respeito a `prefers-reduced-motion`.
+
+---
 
 ### [v1.5.0] — 2026-09-26
 #### 📱 Responsividade & UI Mobile
