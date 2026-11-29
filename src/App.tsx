@@ -18,13 +18,14 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
-import heroImg from './assets/images/hero_base_hostel_lobby_1790442673710.jpg';
-import dormImg from './assets/images/shared_dorm_room_1790442683965.jpg';
-import privateImg from './assets/images/private_room_hostel_1790442693541.jpg';
-import kitchenImg from './assets/images/social_kitchen_area_1790442703990.jpg';
+import heroImg from './assets/images/hero_base_hostel_lobby_1790442673710.webp';
+import dormImg from './assets/images/shared_dorm_room_1790442683965.webp';
+import privateImg from './assets/images/private_room_hostel_1790442693541.webp';
+import kitchenImg from './assets/images/social_kitchen_area_1790442703990.webp';
 import { GoogleReviewsSection } from './components/GoogleReviewsSection.js';
 import { useReveal } from './hooks/useReveal';
 import { MapaDicas } from './components/MapaDicas';
+import { track, buildHqBedsUrl } from './lib/track';
 
 const HERO_ROTATING_WORDS = [
   "ao lado da Praça da República",
@@ -90,9 +91,11 @@ const Header = () => {
         {/* Zone 3: Actions */}
         <div className="flex items-center gap-3 sm:gap-4 shrink-0">
           <a 
-            href="https://booking.hqbeds.com.br/basehostel"
+            href={buildHqBedsUrl("https://booking.hqbeds.com.br/basehostel")}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => track("click_reservar", { local: "header" })}
+            data-track="reservar-header"
             className="hidden sm:inline-flex bg-base-primary hover:bg-base-primary-hover text-white px-5 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs font-bold transition-all shadow-md active:scale-95 whitespace-nowrap"
           >
             RESERVAR
@@ -133,11 +136,15 @@ const Header = () => {
               ))}
               <div className="pt-2 flex flex-col gap-3">
                 <a 
-                  href="https://booking.hqbeds.com.br/basehostel"
+                  href={buildHqBedsUrl("https://booking.hqbeds.com.br/basehostel")}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => {
+                    track("click_reservar", { local: "menu_mobile" });
+                    setMobileMenuOpen(false);
+                  }}
+                  data-track="reservar-menu_mobile"
                   className="bg-base-primary hover:bg-base-primary-hover text-white text-center py-3.5 rounded-xl font-bold text-sm shadow-md active:scale-95 transition-all"
-                  onClick={() => setMobileMenuOpen(false)}
                 >
                   RESERVAR AGORA (HQBEDS)
                 </a>
@@ -145,8 +152,12 @@ const Header = () => {
                   href="https://wa.me/5591985507873?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20o%20Base%20Hostel%20em%20Bel%C3%A9m."
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => {
+                    track("click_whatsapp", { local: "menu_mobile" });
+                    setMobileMenuOpen(false);
+                  }}
+                  data-track="whatsapp-menu_mobile"
                   className="bg-[#25D366] hover:bg-[#20bd5a] text-white text-center py-3.5 rounded-xl font-bold text-sm shadow-md active:scale-95 transition-all"
-                  onClick={() => setMobileMenuOpen(false)}
                 >
                   FALAR NO WHATSAPP
                 </a>
@@ -193,7 +204,11 @@ const BookingBar = () => {
           </select>
         </div>
         <button 
-          onClick={() => window.open('https://booking.hqbeds.com.br/basehostel', '_blank')}
+          onClick={() => {
+            track("click_reservar", { local: "booking_bar" });
+            window.open(buildHqBedsUrl('https://booking.hqbeds.com.br/basehostel'), '_blank');
+          }}
+          data-track="reservar-booking_bar"
           className="w-full bg-base-primary hover:bg-base-primary-hover text-white font-bold py-3.5 sm:py-4 rounded-xl transition-all shadow-lg shadow-base-primary/25 flex items-center justify-center gap-2 text-xs sm:text-sm uppercase tracking-wide active:scale-95"
         >
           Ver Disponibilidade <ArrowRight size={16} />
@@ -224,6 +239,9 @@ const Hero = () => {
         <img 
           src={IMAGES.hero} 
           alt="Base Hostel Lobby" 
+          fetchPriority="high"
+          loading="eager"
+          decoding="async"
           className="w-full h-full object-cover object-center hero-bg-zoom"
         />
         <div className="absolute inset-0 bg-black/45 md:bg-black/40" />
@@ -298,7 +316,13 @@ const About = () => {
           </div>
           <div className="relative w-full">
             <div className="aspect-[4/5] rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl w-full">
-              <img src={IMAGES.kitchen} alt="Social Area" className="w-full h-full object-cover" />
+              <img 
+                src={IMAGES.kitchen} 
+                alt="Social Area" 
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover" 
+              />
             </div>
             <div className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 md:-bottom-6 md:-left-6 bg-white p-5 sm:p-6 md:p-8 rounded-2xl sm:rounded-3xl shadow-xl max-w-[180px] sm:max-w-[220px] border border-base-border">
               <p className="text-2xl sm:text-3xl font-display text-base-primary mb-1">100%</p>
@@ -320,7 +344,13 @@ const RoomCard = ({ title, img, features, capacity, index = 0, isRevealed = true
   >
     <div>
       <div className="aspect-[4/3] overflow-hidden w-full">
-        <img src={img} alt={title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+        <img 
+          src={img} 
+          alt={title} 
+          loading="lazy"
+          decoding="async"
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
+        />
       </div>
       <div className="p-5 sm:p-7 space-y-4 sm:space-y-6">
         <div className="space-y-1.5">
@@ -340,7 +370,11 @@ const RoomCard = ({ title, img, features, capacity, index = 0, isRevealed = true
     </div>
     <div className="p-5 sm:p-7 pt-0">
       <button 
-        onClick={() => window.open('https://booking.hqbeds.com.br/basehostel', '_blank')}
+        onClick={() => {
+          track("click_reservar", { local: "cards_quartos" });
+          window.open(buildHqBedsUrl('https://booking.hqbeds.com.br/basehostel'), '_blank');
+        }}
+        data-track="reservar-cards_quartos"
         className="w-full py-3.5 sm:py-4 rounded-xl border border-base-border font-bold text-xs uppercase tracking-widest hover:bg-base-secondary hover:text-white transition-all active:scale-95 text-base-secondary"
       >
         Ver Disponibilidade
@@ -507,6 +541,8 @@ const GallerySection = () => {
                 <img 
                   src={galleryItems[currentSlide].img} 
                   alt={galleryItems[currentSlide].title} 
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
@@ -561,7 +597,13 @@ const GallerySection = () => {
         {/* Desktop Bento Grid View */}
         <div className="hidden md:grid md:grid-cols-4 gap-4 auto-rows-[280px] lg:auto-rows-[300px]">
           <div className="md:col-span-2 md:row-span-2 rounded-[2rem] overflow-hidden shadow-md group relative">
-            <img src={IMAGES.hero} alt="Base Hostel Lobby" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <img 
+              src={IMAGES.hero} 
+              alt="Base Hostel Lobby" 
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
+            />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6 text-white">
               <div>
                 <p className="font-display uppercase text-lg font-bold">Recepção & Convivência</p>
@@ -570,19 +612,37 @@ const GallerySection = () => {
             </div>
           </div>
           <div className="rounded-[2rem] overflow-hidden shadow-md group relative">
-            <img src={IMAGES.kitchen} alt="Social Kitchen" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <img 
+              src={IMAGES.kitchen} 
+              alt="Social Kitchen" 
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
+            />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-5 text-white">
               <p className="font-display uppercase text-sm font-bold">Cozinha Social</p>
             </div>
           </div>
           <div className="rounded-[2rem] overflow-hidden shadow-md group relative">
-            <img src={IMAGES.dorm} alt="Shared Dorm" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <img 
+              src={IMAGES.dorm} 
+              alt="Shared Dorm" 
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
+            />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-5 text-white">
               <p className="font-display uppercase text-sm font-bold">Dormitórios Climatizados</p>
             </div>
           </div>
           <div className="md:col-span-2 rounded-[2rem] overflow-hidden shadow-md group relative">
-            <img src={IMAGES.private} alt="Private Room" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+            <img 
+              src={IMAGES.private} 
+              alt="Private Room" 
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
+            />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6 text-white">
               <div>
                 <p className="font-display uppercase text-base font-bold">Quartos Privativos</p>
@@ -803,6 +863,8 @@ const FloatingActions = () => {
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={() => track("click_whatsapp", { local: "flutuante" })}
+        data-track="whatsapp-flutuante"
         aria-label="Falar no WhatsApp"
         className="group flex items-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white p-3.5 sm:p-4 md:px-5 md:py-3.5 rounded-full shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95"
       >
@@ -927,9 +989,11 @@ export default function App() {
             </h2>
             <div className="flex flex-col sm:flex-row gap-3.5 sm:gap-4 justify-center items-center max-w-md sm:max-w-none mx-auto">
               <a 
-                href="https://booking.hqbeds.com.br/basehostel"
+                href={buildHqBedsUrl("https://booking.hqbeds.com.br/basehostel")}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => track("click_reservar", { local: "cta_final" })}
+                data-track="reservar-cta_final"
                 className="w-full sm:w-auto bg-base-primary hover:bg-base-primary-hover text-white px-8 sm:px-12 py-4 sm:py-5 rounded-full font-bold text-base sm:text-lg hover:scale-105 transition-all shadow-xl shadow-base-primary/25 active:scale-95 text-center"
               >
                 RESERVAR AGORA
@@ -966,7 +1030,7 @@ export default function App() {
               <h5 className="font-bold text-sm uppercase tracking-wider mb-4 sm:mb-6 text-base-secondary">Políticas</h5>
               <ul className="space-y-3 sm:space-y-4 text-xs sm:text-sm text-base-text-muted">
                 <li>Check-in / Check-out</li>
-                <li>Privacidade</li>
+                <li><a href="/privacidade.html" className="hover:text-base-primary transition-colors">Privacidade</a></li>
                 <li>Termos de Uso</li>
                 <li>Cancelamento via HQBeds</li>
               </ul>
@@ -984,6 +1048,8 @@ export default function App() {
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => track("click_whatsapp", { local: "rodape" })}
+                    data-track="whatsapp-rodape"
                     className="text-[#25D366] font-bold hover:underline inline-flex items-center gap-1.5 text-xs sm:text-sm"
                   >
                     (91) 98550-7873
