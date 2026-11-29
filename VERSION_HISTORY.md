@@ -8,6 +8,8 @@ Documento oficial de versionamento e registro de mudanças (*Changelog*) do proj
 
 | Versão | Data | Commit | Descrição Principal |
 |---|---|---|---|
+| **v1.9.0** | 29/11/2026 | `391a76b` | Preparação Cloudflare Pages, Site 100% Estático (Flag Concierge, Headers de Segurança, Node 22) |
+| **v1.8.0** | 29/11/2026 | `46439e9` | Identidade Visual Oficial (Manual de Marca v1.0, Poppins, Paleta Grafite/Menta/Amarelo/Lilás, Avaliações Google) |
 | **v1.7.0** | 29/11/2026 | `7118629` | Páginas Legais Completas (Termos de Uso, Regras da Casa, Cancelamento, LGPD e Dados CNPJ) |
 | **v1.6.0** | 29/11/2026 | `19b77d3` | Animações de Identidade Visual (Hero Rotativo, Cards em Cascata, Carimbos e Mapa de Dicas Interativo) |
 | **v1.5.0** | 26/09/2026 | `1f9d714` | Carrossel Móvel Interativo, Anti-Jitter Layout & Responsividade Full |
@@ -21,6 +23,43 @@ Documento oficial de versionamento e registro de mudanças (*Changelog*) do proj
 ---
 
 ## 🚀 Detalhamento por Versão
+
+### [v1.9.0] — 2026-11-29
+#### ⚡ Preparação Cloudflare Pages & Arquitetura 100% Estática (Fases M0 e M1)
+- **Desativação Temporária do Concierge por Feature Flag:**
+  - Criação da flag `const CONCIERGE_ENABLED = import.meta.env.VITE_CONCIERGE_ENABLED === "true";` em `src/App.tsx`.
+  - Com a flag desligada por padrão, o botão flutuante e o modal do chat não são montados, eliminando chamadas a `/api/chat` e reduzindo o bundle JavaScript em -4.66 kB (124.65 kB gzip).
+  - O código do concierge foi preservado intacto no subcomponente `ConciergeChat` para reativação futura ou transição para a plataforma Zaya.
+  - Botão flutuante do WhatsApp preservado exatamente na mesma posição e tracking (`fixed bottom-4 right-4 sm:bottom-6 sm:right-6`), sem espaçamentos vazios ou sobreposição tanto no desktop quanto no mobile (375px).
+- **Preparação e Otimização para Cloudflare Pages:**
+  - Remoção de `public/_redirects` (evita avisos de loop no Cloudflare Pages; roteamento SPA nativo servindo `index.html` em rotas inexistentes).
+  - Criação de `public/_headers` com políticas modernas de segurança HTTP (`X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: SAMEORIGIN`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`) e cabeçalho de cache imutável de 1 ano para `/assets/*`.
+  - Criação de `.node-version` fixando Node 22 para padronização de build no Cloudflare Pages.
+  - Validação via build de produção e preview local (páginas estáticas `/privacidade.html`, `/termos.html`, `/robots.txt` e fallback SPA em `/teste`).
+
+---
+
+### [v1.8.0] — 2026-11-29
+#### 🎨 Identidade Visual Oficial (Manual de Marca v1.0) & Prova Social Google (Fases 6 e 6.1)
+- **Tipografia Oficial Poppins:**
+  - Migração de fontes externas do Google Fonts para pacote local `@fontsource/poppins` (pesos 300 Light, 400 Regular, 500 Medium e 600 SemiBold).
+  - Configuração de hierarquia tipográfica: 600 para títulos/botões, 500 para subtítulos/etiquetas e 300/400 para textos corridos.
+- **Paleta de Cores Oficial:**
+  - Tokens Tailwind v4 em `src/index.css` atualizados com a paleta oficial: Grafite (`#2B2B2B`), Menta (`#C4FFD6`), Amarelo (`#F6FF72`), Lilás (`#A8A1FF`), Branco (`#FFFFFF`) e Menta Suave (`#E8FFF0`).
+  - Rigor de contraste WCAG AA/AAA: cores de destaque (amarelo, menta, lilás) usadas apenas em fundos, selos, etiquetas e bordas, sempre com texto grafite por cima. Texto branco exclusivo sobre fundo grafite.
+  - Indicador de foco acessível `:focus-visible` com anel lilás de 2px e offset.
+- **Logo e Favicon Oficiais:**
+  - `src/assets/brand/base-hostel-logo.svg`: logo vetorial oficial.
+  - Variações `logo-grafite.svg` (para fundos claros/header) e `logo-menta.svg` (para fundo grafite do rodapé).
+  - Favicons atualizados em `public/`: `favicon.svg` vetorial, `favicon-32x32.png` e `apple-touch-icon.png` (180x180) gerados via sharp.
+- **Seção de Prova Social Google (`src/components/GoogleReviewsSection.tsx`):**
+  - Substituição de mocks por 6 avaliações reais e autênticas com nota 5/5 (Rafis M., Jose L., Anna L., Lala S., Ana Clara S., Yas).
+  - Avatares com iniciais em círculos coloridos alternando nas cores da marca (menta, lilás, amarelo) com letras em grafite.
+  - Resumo oficial: "Nota 5,0 no Google · 32 avaliações (nov/2026)".
+  - Botão de ação secundário para ver todas as avaliações no Google Maps (CID `12094250260626824329`) com telemetria `data-track="avaliacoes-google"`.
+  - Remoção do rótulo indevido "Hóspede Verificado", mantendo "Avaliação no Google".
+
+---
 
 ### [v1.7.0] — 2026-11-29
 #### ⚖️ Compliance Legal, Conversões & Performance de Anúncios (Fases 1, 1.1, 1.2, 1.3 e 1.4)
