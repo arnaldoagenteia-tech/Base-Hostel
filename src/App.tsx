@@ -1029,10 +1029,10 @@ export default function App() {
             <div>
               <h5 className="font-bold text-sm uppercase tracking-wider mb-4 sm:mb-6 text-base-secondary">Políticas</h5>
               <ul className="space-y-3 sm:space-y-4 text-xs sm:text-sm text-base-text-muted">
-                <li>Check-in / Check-out</li>
+                <li><a href="/termos.html" className="hover:text-base-primary transition-colors">Check-in / Check-out</a></li>
                 <li><a href="/privacidade.html" className="hover:text-base-primary transition-colors">Privacidade</a></li>
-                <li>Termos de Uso</li>
-                <li>Cancelamento via HQBeds</li>
+                <li><a href="/termos.html" className="hover:text-base-primary transition-colors">Termos de Uso</a></li>
+                <li><a href="https://booking.hqbeds.com.br/basehostel" target="_blank" rel="noopener noreferrer" className="hover:text-base-primary transition-colors">Cancelamento via HQBeds</a></li>
               </ul>
             </div>
             <div>
