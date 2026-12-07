@@ -66,6 +66,8 @@ export const GuiaCard: React.FC<GuiaCardProps> = ({ item }) => {
           <img
             src={item.foto_url}
             alt={item.titulo}
+            width={1600}
+            height={1000}
             loading="lazy"
             className="w-full h-full object-cover"
           />

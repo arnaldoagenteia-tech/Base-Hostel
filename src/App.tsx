@@ -18,16 +18,7 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
-import heroFachadaImg from './assets/images/reais/hero-fachada.webp';
-import patioImg from './assets/images/reais/patio.webp';
-import quartoColetivoImg from './assets/images/reais/quarto-coletivo.webp';
-import quartoColetivo2Img from './assets/images/reais/quarto-coletivo-2.webp';
-import camaDetalheImg from './assets/images/reais/cama-detalhe.webp';
-import quartoCamasFerroImg from './assets/images/reais/quarto-camas-ferro.webp';
-import salaDeEstarImg from './assets/images/reais/sala-de-estar.webp';
-import cozinhaImg from './assets/images/reais/cozinha.webp';
-import quartoColetivo3Img from './assets/images/reais/quarto-coletivo-3.webp';
-import patioLuzesImg from './assets/images/reais/patio-luzes.webp';
+import { RESPONSIVE_IMAGES } from './lib/responsiveImages';
 import logoGrafite from './assets/brand/logo-grafite.svg';
 import logoMenta from './assets/brand/logo-menta.svg';
 import { GoogleReviewsSection } from './components/GoogleReviewsSection.js';
@@ -43,18 +34,7 @@ const HERO_ROTATING_WORDS = [
 ];
 
 // --- Assets ---
-const IMAGES = {
-  hero: heroFachadaImg,
-  patio: patioImg,
-  quartoColetivo: quartoColetivoImg,
-  quartoColetivo2: quartoColetivo2Img,
-  camaDetalhe: camaDetalheImg,
-  quartoCamasFerro: quartoCamasFerroImg,
-  salaDeEstar: salaDeEstarImg,
-  cozinha: cozinhaImg,
-  quartoColetivo3: quartoColetivo3Img,
-  patioLuzes: patioLuzesImg,
-};
+const IMAGES = RESPONSIVE_IMAGES;
 
 // --- Components ---
 
@@ -268,7 +248,11 @@ const Hero = () => {
     <section className="relative min-h-[92vh] sm:min-h-screen flex items-center justify-center overflow-hidden w-full">
       <div className="absolute inset-0 z-0 overflow-hidden">
         <img 
-          src={IMAGES.hero} 
+          src={IMAGES.hero.src} 
+          srcSet={IMAGES.hero.srcSet}
+          sizes="100vw"
+          width={IMAGES.hero.width}
+          height={IMAGES.hero.height}
           alt="Fachada do casarão histórico do Base Hostel em Belém" 
           fetchPriority="high"
           loading="eager"
@@ -350,7 +334,11 @@ const About = () => {
           <div className="relative w-full">
             <div className="aspect-[4/5] rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl w-full">
               <img 
-                src={IMAGES.patio} 
+                src={IMAGES.patio.src} 
+                srcSet={IMAGES.patio.srcSet}
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                width={IMAGES.patio.width}
+                height={IMAGES.patio.height}
                 alt="Pátio interno arborizado do Base Hostel em Belém" 
                 loading="lazy"
                 decoding="async"
@@ -378,7 +366,11 @@ const RoomCard = ({ title, img, alt, features, capacity, index = 0, isRevealed =
     <div>
       <div className="aspect-[4/3] overflow-hidden w-full">
         <img 
-          src={img} 
+          src={img.src} 
+          srcSet={img.srcSet}
+          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+          width={img.width}
+          height={img.height}
           alt={alt || title} 
           loading="lazy"
           decoding="async"
@@ -580,7 +572,11 @@ const GallerySection = () => {
                 className="relative w-full h-full"
               >
                 <img 
-                  src={galleryItems[currentSlide].img} 
+                  src={galleryItems[currentSlide].img.src} 
+                  srcSet={galleryItems[currentSlide].img.srcSet}
+                  sizes="100vw"
+                  width={galleryItems[currentSlide].img.width}
+                  height={galleryItems[currentSlide].img.height}
                   alt={galleryItems[currentSlide].title} 
                   loading="lazy"
                   decoding="async"
@@ -639,7 +635,11 @@ const GallerySection = () => {
         <div className="hidden md:grid md:grid-cols-4 gap-4 auto-rows-[280px] lg:auto-rows-[300px]">
           <div className="md:col-span-2 md:row-span-2 rounded-[2rem] overflow-hidden shadow-md group relative">
             <img 
-              src={IMAGES.salaDeEstar} 
+              src={IMAGES.salaDeEstar.src} 
+              srcSet={IMAGES.salaDeEstar.srcSet}
+              sizes="(min-width: 768px) 50vw, 100vw"
+              width={IMAGES.salaDeEstar.width}
+              height={IMAGES.salaDeEstar.height}
               alt="Sala de estar e convivência do Base Hostel" 
               loading="lazy"
               decoding="async"
@@ -654,7 +654,11 @@ const GallerySection = () => {
           </div>
           <div className="rounded-[2rem] overflow-hidden shadow-md group relative">
             <img 
-              src={IMAGES.cozinha} 
+              src={IMAGES.cozinha.src} 
+              srcSet={IMAGES.cozinha.srcSet}
+              sizes="(min-width: 768px) 25vw, 100vw"
+              width={IMAGES.cozinha.width}
+              height={IMAGES.cozinha.height}
               alt="Cozinha social equipada do Base Hostel" 
               loading="lazy"
               decoding="async"
@@ -666,7 +670,11 @@ const GallerySection = () => {
           </div>
           <div className="rounded-[2rem] overflow-hidden shadow-md group relative">
             <img 
-              src={IMAGES.quartoColetivo3} 
+              src={IMAGES.quartoColetivo3.src} 
+              srcSet={IMAGES.quartoColetivo3.srcSet}
+              sizes="(min-width: 768px) 25vw, 100vw"
+              width={IMAGES.quartoColetivo3.width}
+              height={IMAGES.quartoColetivo3.height}
               alt="Dormitório climatizado com beliches no Base Hostel" 
               loading="lazy"
               decoding="async"
@@ -678,7 +686,11 @@ const GallerySection = () => {
           </div>
           <div className="md:col-span-2 rounded-[2rem] overflow-hidden shadow-md group relative">
             <img 
-              src={IMAGES.patioLuzes} 
+              src={IMAGES.patioLuzes.src} 
+              srcSet={IMAGES.patioLuzes.srcSet}
+              sizes="(min-width: 768px) 50vw, 100vw"
+              width={IMAGES.patioLuzes.width}
+              height={IMAGES.patioLuzes.height}
               alt="Pátio iluminado e área externa de convivência do Base Hostel" 
               loading="lazy"
               decoding="async"
