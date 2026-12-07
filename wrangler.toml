@@ -13,6 +13,6 @@ binding = "FOTOS"
 id = "f0e37d23e31e4b0fb9daea3377bcc050"
 
 [vars]
-ACCESS_TEAM_DOMAIN = "https://holy-cloud-4dfd.cloudflareaccess.com"
+ACCESS_TEAM_DOMAIN = "https://basehostel.cloudflareaccess.com"
 ACCESS_AUD = "e8b799b83a80b42a002e690e8d4811ea2e7558ba5bf871eb8c50e3a501ed90d6"
 ADMIN_EMAILS = "arnaldo.agenteia@gmail.com,jorgeneto.j@gmail.com"
