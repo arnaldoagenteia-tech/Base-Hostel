@@ -1,0 +1,13 @@
+name = "base-hostel"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "basehostel-guia"
+database_id = "09d8a841-b1bc-41b1-97a4-9704c7556a85"
+migrations_dir = "migrations"
+
+[[kv_namespaces]]
+binding = "FOTOS"
+id = "f0e37d23e31e4b0fb9daea3377bcc050"
