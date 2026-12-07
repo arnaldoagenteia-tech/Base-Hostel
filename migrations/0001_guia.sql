@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS categorias (id INTEGER PRIMARY KEY AUTOINCREMENT, nome TEXT NOT NULL, slug TEXT NOT NULL UNIQUE, ordem INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS subcategorias (id INTEGER PRIMARY KEY AUTOINCREMENT, categoria_id INTEGER NOT NULL REFERENCES categorias(id), nome TEXT NOT NULL, slug TEXT NOT NULL, ordem INTEGER NOT NULL DEFAULT 0, UNIQUE(categoria_id, slug));
+CREATE TABLE IF NOT EXISTS itens (id INTEGER PRIMARY KEY AUTOINCREMENT, tipo TEXT NOT NULL CHECK (tipo IN ('lugar','evento','passeio')), titulo TEXT NOT NULL, descricao TEXT, categoria_id INTEGER NOT NULL REFERENCES categorias(id), subcategoria_id INTEGER REFERENCES subcategorias(id), endereco TEXT, maps_url TEXT, lat REAL, lng REAL, inicio TEXT, fim TEXT, preco TEXT, link_externo TEXT, foto_key TEXT, status TEXT NOT NULL DEFAULT 'rascunho' CHECK (status IN ('rascunho','publicado','arquivado')), criado_em TEXT NOT NULL DEFAULT (datetime('now')), atualizado_em TEXT NOT NULL DEFAULT (datetime('now')));
+CREATE INDEX IF NOT EXISTS idx_itens_status_inicio ON itens(status, inicio);
+CREATE INDEX IF NOT EXISTS idx_itens_categoria ON itens(categoria_id);
