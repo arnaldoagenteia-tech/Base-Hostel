@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { MapPin, X, Coffee, Theater, Sunset, Fish, Castle, ShoppingBag, Sparkles } from 'lucide-react';
+import { track } from '../lib/track';
 
 export interface DicaLocal {
   id: string;
@@ -391,6 +392,16 @@ export const MapaDicas: React.FC = () => {
         <div className="absolute bottom-2.5 right-3 z-10 pointer-events-none bg-white/80 backdrop-blur-xs px-2.5 py-1 rounded-md text-[9px] sm:text-[10px] text-base-text-muted border border-base-border/40 shadow-xs">
           Mapa ilustrativo — distâncias aproximadas
         </div>
+      </div>
+
+      <div className="mt-4 flex justify-end">
+        <a
+          href="/o-que-fazer"
+          onClick={() => track("click_guia_link", { origem: "mapa" })}
+          className="inline-flex items-center justify-center px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-base-border bg-[#E8FFF0] text-[#2B2B2B] hover:bg-[#C4FFD6] transition-colors"
+        >
+          Ver a agenda da semana
+        </a>
       </div>
     </div>
   );

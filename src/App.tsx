@@ -88,6 +88,13 @@ const Header = () => {
               {item}
             </a>
           ))}
+          <a
+            href="/o-que-fazer"
+            onClick={() => track("click_guia_link", { origem: "menu" })}
+            className="text-xs lg:text-sm font-medium transition-colors text-base-secondary hover:text-base-text-muted"
+          >
+            O que fazer
+          </a>
         </nav>
 
         {/* Zone 3: Actions */}
@@ -136,6 +143,16 @@ const Header = () => {
                   {item}
                 </a>
               ))}
+              <a
+                href="/o-que-fazer"
+                className="text-base font-semibold text-base-secondary py-2 border-b border-base-border/50 hover:text-base-primary transition-colors"
+                onClick={() => {
+                  track("click_guia_link", { origem: "menu_mobile" });
+                  setMobileMenuOpen(false);
+                }}
+              >
+                O que fazer
+              </a>
               <div className="pt-2 flex flex-col gap-3">
                 <a 
                   href={buildHqBedsUrl("https://booking.hqbeds.com.br/basehostel")}
@@ -1043,6 +1060,15 @@ export default function App() {
                 <li><a href="#acomodações" className="hover:text-[#F6FF72] transition-colors">Acomodações</a></li>
                 <li><a href="#experiência" className="hover:text-[#F6FF72] transition-colors">Experiência</a></li>
                 <li><a href="#localização" className="hover:text-[#F6FF72] transition-colors">Localização</a></li>
+                <li>
+                  <a
+                    href="/o-que-fazer"
+                    onClick={() => track("click_guia_link", { origem: "rodape" })}
+                    className="hover:text-[#F6FF72] transition-colors"
+                  >
+                    O que fazer em Belém
+                  </a>
+                </li>
               </ul>
             </div>
             <div>
