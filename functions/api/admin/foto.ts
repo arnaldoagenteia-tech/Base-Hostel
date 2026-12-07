@@ -18,9 +18,17 @@ function hasWebpSignature(bytes: Uint8Array): boolean {
   );
 }
 
+function hasJpegSignature(bytes: Uint8Array): boolean {
+  if (bytes.byteLength < 3) return false;
+  return bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
+}
+
 export const onRequestPost = async (context: AdminContext): Promise<Response> => {
   const contentType = context.request.headers.get('content-type')?.toLowerCase() ?? '';
-  if (!contentType.startsWith('image/webp')) {
+  const isWebp = contentType.startsWith('image/webp');
+  const isJpeg = contentType.startsWith('image/jpeg');
+
+  if (!isWebp && !isJpeg) {
     return errorResponse('tipo_arquivo_nao_suportado', 415);
   }
 
@@ -45,14 +53,19 @@ export const onRequestPost = async (context: AdminContext): Promise<Response> =>
   }
 
   const bytes = new Uint8Array(buffer);
-  if (!hasWebpSignature(bytes)) {
+  if (isWebp && !hasWebpSignature(bytes)) {
     return errorResponse('assinatura_webp_invalida', 415);
+  }
+  if (isJpeg && !hasJpegSignature(bytes)) {
+    return errorResponse('assinatura_jpeg_invalida', 415);
   }
 
   try {
-    const key = `${crypto.randomUUID().toLowerCase()}.webp`;
+    const ext = isJpeg ? 'jpg' : 'webp';
+    const mime = isJpeg ? 'image/jpeg' : 'image/webp';
+    const key = `${crypto.randomUUID().toLowerCase()}.${ext}`;
     await context.env.FOTOS.put(key, buffer, {
-      httpMetadata: { contentType: 'image/webp' },
+      httpMetadata: { contentType: mime },
     });
 
     return jsonResponse(

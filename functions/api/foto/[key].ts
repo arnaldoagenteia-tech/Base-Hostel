@@ -6,7 +6,7 @@ interface Env {
   FOTOS: KVNamespace;
 }
 
-const KEY_REGEX = /^[a-z0-9-]{8,64}\.webp$/;
+const KEY_REGEX = /^[a-z0-9-]{8,64}\.(webp|jpg)$/;
 
 export const onRequestGet = async (context: {
   params: { key?: string | string[] };
@@ -25,10 +25,12 @@ export const onRequestGet = async (context: {
       return new Response('Not Found', { status: 404 });
     }
 
+    const contentType = key.endsWith('.jpg') ? 'image/jpeg' : 'image/webp';
+
     return new Response(data, {
       status: 200,
       headers: {
-        'Content-Type': 'image/webp',
+        'Content-Type': contentType,
         'Cache-Control': 'public, max-age=31536000, immutable',
         'X-Content-Type-Options': 'nosniff',
       },

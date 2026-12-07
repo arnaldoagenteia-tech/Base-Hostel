@@ -16,6 +16,7 @@ export default defineConfig(() => {
         input: {
           main: path.resolve(import.meta.dirname, 'index.html'),
           'o-que-fazer': path.resolve(import.meta.dirname, 'o-que-fazer.html'),
+          admin: path.resolve(import.meta.dirname, 'admin/index.html'),
         },
       },
     },

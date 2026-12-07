@@ -1,6 +1,6 @@
 import type { AdminEnv } from './types';
 
-export const FOTO_KEY_REGEX = /^[a-z0-9-]{8,64}\.webp$/;
+export const FOTO_KEY_REGEX = /^[a-z0-9-]{8,64}\.(webp|jpg)$/;
 const ISO_OFFSET_REGEX = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})$/;
 const VALID_TIPOS = new Set(['lugar', 'evento', 'passeio']);
 const VALID_STATUS = new Set(['rascunho', 'publicado', 'arquivado']);
