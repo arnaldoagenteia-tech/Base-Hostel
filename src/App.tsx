@@ -18,10 +18,16 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
-import heroImg from './assets/images/hero_base_hostel_lobby_1790442673710.webp';
-import dormImg from './assets/images/shared_dorm_room_1790442683965.webp';
-import privateImg from './assets/images/private_room_hostel_1790442693541.webp';
-import kitchenImg from './assets/images/social_kitchen_area_1790442703990.webp';
+import heroFachadaImg from './assets/images/reais/hero-fachada.webp';
+import patioImg from './assets/images/reais/patio.webp';
+import quartoColetivoImg from './assets/images/reais/quarto-coletivo.webp';
+import quartoColetivo2Img from './assets/images/reais/quarto-coletivo-2.webp';
+import camaDetalheImg from './assets/images/reais/cama-detalhe.webp';
+import quartoCamasFerroImg from './assets/images/reais/quarto-camas-ferro.webp';
+import salaDeEstarImg from './assets/images/reais/sala-de-estar.webp';
+import cozinhaImg from './assets/images/reais/cozinha.webp';
+import quartoColetivo3Img from './assets/images/reais/quarto-coletivo-3.webp';
+import patioLuzesImg from './assets/images/reais/patio-luzes.webp';
 import logoGrafite from './assets/brand/logo-grafite.svg';
 import logoMenta from './assets/brand/logo-menta.svg';
 import { GoogleReviewsSection } from './components/GoogleReviewsSection.js';
@@ -38,10 +44,16 @@ const HERO_ROTATING_WORDS = [
 
 // --- Assets ---
 const IMAGES = {
-  hero: heroImg,
-  dorm: dormImg,
-  private: privateImg,
-  kitchen: kitchenImg,
+  hero: heroFachadaImg,
+  patio: patioImg,
+  quartoColetivo: quartoColetivoImg,
+  quartoColetivo2: quartoColetivo2Img,
+  camaDetalhe: camaDetalheImg,
+  quartoCamasFerro: quartoCamasFerroImg,
+  salaDeEstar: salaDeEstarImg,
+  cozinha: cozinhaImg,
+  quartoColetivo3: quartoColetivo3Img,
+  patioLuzes: patioLuzesImg,
 };
 
 // --- Components ---
@@ -257,11 +269,11 @@ const Hero = () => {
       <div className="absolute inset-0 z-0 overflow-hidden">
         <img 
           src={IMAGES.hero} 
-          alt="Base Hostel Lobby" 
+          alt="Fachada do casarão histórico do Base Hostel em Belém" 
           fetchPriority="high"
           loading="eager"
           decoding="async"
-          className="w-full h-full object-cover object-center hero-bg-zoom"
+          className="w-full h-full object-cover object-[center_60%] hero-bg-zoom"
         />
         <div className="absolute inset-0 bg-black/45 md:bg-black/40" />
       </div>
@@ -338,8 +350,8 @@ const About = () => {
           <div className="relative w-full">
             <div className="aspect-[4/5] rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl w-full">
               <img 
-                src={IMAGES.kitchen} 
-                alt="Social Area" 
+                src={IMAGES.patio} 
+                alt="Pátio interno arborizado do Base Hostel em Belém" 
                 loading="lazy"
                 decoding="async"
                 className="w-full h-full object-cover" 
@@ -356,7 +368,7 @@ const About = () => {
   );
 };
 
-const RoomCard = ({ title, img, features, capacity, index = 0, isRevealed = true, isReady = false }: any) => (
+const RoomCard = ({ title, img, alt, features, capacity, index = 0, isRevealed = true, isReady = false }: any) => (
   <div 
     className={`group bg-white rounded-2xl sm:rounded-[2rem] overflow-hidden border border-base-border transition-all duration-500 flex flex-col justify-between w-full card-hover-elevation ${
       isReady ? 'reveal-cascade-ready' : ''
@@ -367,7 +379,7 @@ const RoomCard = ({ title, img, features, capacity, index = 0, isRevealed = true
       <div className="aspect-[4/3] overflow-hidden w-full">
         <img 
           src={img} 
-          alt={title} 
+          alt={alt || title} 
           loading="lazy"
           decoding="async"
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
@@ -410,25 +422,31 @@ const Accommodations = () => {
   const rooms = [
     {
       title: "Dormitório Misto",
-      img: IMAGES.dorm,
+      img: IMAGES.quartoColetivo,
+      alt: "Quarto coletivo com beliches de madeira no Base Hostel",
       capacity: "8",
       features: ["Ar-condicionado", "Locker individual", "Wi-Fi Gratuito", "Café da Manhã"]
     },
     {
       title: "Dormitório Feminino",
-      img: IMAGES.dorm,
+      img: IMAGES.quartoColetivo2,
+      alt: "Dormitório compartilhado climatizado no Base Hostel",
       capacity: "6",
       features: ["Exclusivo para mulheres", "Ar-condicionado", "Locker individual", "Wi-Fi Gratuito"]
     },
     {
+      // TODO: trocar por foto real do quarto privativo/familiar quando o Jorge enviar
       title: "Quarto Privativo",
-      img: IMAGES.private,
+      img: IMAGES.camaDetalhe,
+      alt: "Roupa de cama do Base Hostel",
       capacity: "2",
       features: ["Privacidade total", "Cama de Casal", "Ar-condicionado", "Café da Manhã"]
     },
     {
+      // TODO: trocar por foto real do quarto privativo/familiar quando o Jorge enviar
       title: "Quarto Familiar",
-      img: IMAGES.private,
+      img: IMAGES.quartoCamasFerro,
+      alt: "Beliches com estrutura de ferro no Base Hostel",
       capacity: "4",
       features: ["Espaço para famílias", "Ar-condicionado", "Wi-Fi Gratuito", "Café da Manhã"]
     }
@@ -504,23 +522,23 @@ const GallerySection = () => {
 
   const galleryItems = [
     {
-      img: IMAGES.hero,
+      img: IMAGES.salaDeEstar,
       title: "Recepção & Convivência",
       subtitle: "Ambiente amplo e acolhedor no casarão"
     },
     {
-      img: IMAGES.kitchen,
+      img: IMAGES.cozinha,
       title: "Cozinha Social",
       subtitle: "Área compartilhada para troca de experiências"
     },
     {
-      img: IMAGES.dorm,
+      img: IMAGES.quartoColetivo3,
       title: "Dormitórios Climatizados",
       subtitle: "Conforto, lockers e tomadas individuais"
     },
     {
-      img: IMAGES.private,
-      title: "Quartos Privativos",
+      img: IMAGES.patioLuzes,
+      title: "Pátio & Área Externa",
       subtitle: "Privacidade e descanso no coração de Belém"
     }
   ];
@@ -621,8 +639,8 @@ const GallerySection = () => {
         <div className="hidden md:grid md:grid-cols-4 gap-4 auto-rows-[280px] lg:auto-rows-[300px]">
           <div className="md:col-span-2 md:row-span-2 rounded-[2rem] overflow-hidden shadow-md group relative">
             <img 
-              src={IMAGES.hero} 
-              alt="Base Hostel Lobby" 
+              src={IMAGES.salaDeEstar} 
+              alt="Sala de estar e convivência do Base Hostel" 
               loading="lazy"
               decoding="async"
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
@@ -636,8 +654,8 @@ const GallerySection = () => {
           </div>
           <div className="rounded-[2rem] overflow-hidden shadow-md group relative">
             <img 
-              src={IMAGES.kitchen} 
-              alt="Social Kitchen" 
+              src={IMAGES.cozinha} 
+              alt="Cozinha social equipada do Base Hostel" 
               loading="lazy"
               decoding="async"
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
@@ -648,8 +666,8 @@ const GallerySection = () => {
           </div>
           <div className="rounded-[2rem] overflow-hidden shadow-md group relative">
             <img 
-              src={IMAGES.dorm} 
-              alt="Shared Dorm" 
+              src={IMAGES.quartoColetivo3} 
+              alt="Dormitório climatizado com beliches no Base Hostel" 
               loading="lazy"
               decoding="async"
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
@@ -660,15 +678,15 @@ const GallerySection = () => {
           </div>
           <div className="md:col-span-2 rounded-[2rem] overflow-hidden shadow-md group relative">
             <img 
-              src={IMAGES.private} 
-              alt="Private Room" 
+              src={IMAGES.patioLuzes} 
+              alt="Pátio iluminado e área externa de convivência do Base Hostel" 
               loading="lazy"
               decoding="async"
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6 text-white">
               <div>
-                <p className="font-display uppercase text-base font-bold">Quartos Privativos</p>
+                <p className="font-display uppercase text-base font-bold">Pátio & Área Externa</p>
                 <p className="text-xs text-white/80">Privacidade e descanso</p>
               </div>
             </div>
