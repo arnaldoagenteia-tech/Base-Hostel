@@ -9,3 +9,6 @@
 
 /admin/*
   X-Robots-Tag: noindex
+
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
