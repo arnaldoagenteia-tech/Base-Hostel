@@ -276,7 +276,7 @@ const Hero = () => {
           transition={{ delay: 0.1 }}
           className="text-sm sm:text-base md:text-xl lg:text-2xl font-light mb-8 sm:mb-12 max-w-2xl mx-auto text-balance leading-relaxed px-2"
         >
-          Sinta-se em casa, viva como um local{' '}
+          Sinta-se em casa e viva essa experiência{' '}
           <span className="inline-block relative text-left min-h-[44px] sm:min-h-0 min-w-[210px] sm:min-w-[280px] md:min-w-[340px] font-semibold text-[#F6FF72] border-b-2 border-[#F6FF72]/40 align-top sm:align-baseline">
             <AnimatePresence mode="wait">
               <motion.span
@@ -288,10 +288,11 @@ const Hero = () => {
                 className="inline-block"
               >
                 {HERO_ROTATING_WORDS[wordIndex]}
+                <span className="text-white font-light">.</span>
               </motion.span>
             </AnimatePresence>
-          </span>
-          . Um casarão amplo e acolhedor no coração de Belém.
+          </span>{' '}
+          Um casarão amplo e acolhedor no coração de Belém.
         </motion.p>
       </div>
       
