@@ -66,7 +66,7 @@ const HOSTEL_PIN = {
   id: 'pin-hostel',
   nome: "Base Hostel",
   tipo: "Sua Base",
-  texto: "Rua Gama Abreu, 138 — ponto de partida para viver como um local.",
+  texto: "Rua Gama Abreu, 138 — seu ponto de partida para explorar Belém.",
   x: 62,
   y: 55,
 };

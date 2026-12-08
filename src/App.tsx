@@ -1081,7 +1081,7 @@ export default function App() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 lg:gap-12 mb-14 sm:mb-20">
             <div className="space-y-4 sm:space-y-6">
               <img src={logoMenta} alt="Base Hostel" className="h-8 w-auto mb-3" />
-              <p className="text-xs sm:text-sm text-white/80">Viva como um local, sinta-se em casa.</p>
+              <p className="text-xs sm:text-sm text-white/80">Sinta-se em casa no coração de Belém.</p>
               <p className="text-xs text-white/70">Casarão amplo e restaurado no coração de Belém.</p>
             </div>
             <div>
