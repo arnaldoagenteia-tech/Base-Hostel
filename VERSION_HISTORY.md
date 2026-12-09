@@ -8,6 +8,12 @@ Documento oficial de versionamento e registro de mudanças (*Changelog*) do proj
 
 | Versão | Data | Commit | Descrição Principal |
 |---|---|---|---|
+| **v2.4.0** | 09/12/2026 | `02465e7` | Fase 10-G — SEO do Guia "O que fazer" (páginas SSR por dica e categoria, JSON-LD `Event`/`TouristAttraction`/`BreadcrumbList`/`ItemList`, sitemap dinâmico `/sitemap-guia.xml`, categoria Temporada, evento anual e novos campos no `/admin`) |
+| **v2.3.1** | 09/12/2026 | `f9f981e` | Ajustes de copy no Hero/rodapé/meta (`fda0f0f`, `63a1fa4`) e cards de comodidades (Lavanderia, Ar-condicionado em grid 3×2 e Café da Manhã sem "incluso") |
+| **v2.3.0** | 08/12/2026 | `a065e04` | Fase 9 — SEO Técnico (`404.html`, canonical, Open Graph/Twitter Card, imagem OG 1200×630, `sitemap.xml`, `robots.txt`, JSON-LD `Hostel` e proteção `pages.dev`) |
+| **v2.2.0** | 07/12/2026 | `884ab70` | Fase 8 — Performance Mobile (Fotos responsivas `srcSet`/`sizes`, preload do Hero, `width`/`height`; Lighthouse 88 → 95) |
+| **v2.1.0** | 07/12/2026 | `8ff52cf` | Fase 7 — Fotos Reais do Hostel (10 posições atualizadas com fotos reais otimizadas em WebP) |
+| **v2.0.0** | 07/12/2026 | `e19df40` | Guia "O que fazer em Belém" + Painel `/admin` (Fases G1–G4: D1, KV, Cloudflare Access JWT, `/o-que-fazer` e `/admin`) |
 | **v1.9.0** | 29/11/2026 | `391a76b` | Preparação Cloudflare Pages, Site 100% Estático (Flag Concierge, Headers de Segurança, Node 22) |
 | **v1.8.0** | 29/11/2026 | `46439e9` | Identidade Visual Oficial (Manual de Marca v1.0, Poppins, Paleta Grafite/Menta/Amarelo/Lilás, Avaliações Google) |
 | **v1.7.0** | 29/11/2026 | `7118629` | Páginas Legais Completas (Termos de Uso, Regras da Casa, Cancelamento, LGPD e Dados CNPJ) |
@@ -23,6 +29,88 @@ Documento oficial de versionamento e registro de mudanças (*Changelog*) do proj
 ---
 
 ## 🚀 Detalhamento por Versão
+
+### [v2.4.0] — 2026-12-09
+#### 🗺️ Fase 10-G — SEO do Guia "O que fazer" (`cb1c377`, `c1395e5`, `a56e433`, `562ac45`, `02465e7`)
+- **Banco D1 (`migrations/0003_guia_seo.sql` e `0004_temporada.sql`):**
+  - Novos campos em `itens`: `slug` (índice único parcial), `texto_longo`, `local_nome` e `evento_anual` (`0`/`1`), além da categoria `Temporada` (`temporada`) e script reutilizável `scripts/backfill-slugs.mjs`.
+- **Painel `/admin` e APIs:**
+  - Campos de endereço da página (gerado automaticamente em item novo, editável com aviso em item existente), `local_nome`, `texto_longo` (até 5.000 caracteres) e caixa `Evento anual (acontece todo ano)` para eventos/passeios.
+  - Validação de unicidade de `slug`, bloqueio de colisão com `categorias.slug`, `MAX_JSON_BYTES = 32 KB` e exposição de `slug`/`evento_anual` em `/api/guia`.
+- **Páginas SSR (`/o-que-fazer/[slug]` e `/o-que-fazer/`):**
+  - HTML pronto no servidor via Cloudflare Pages Functions (`functions/o-que-fazer/[slug].ts` e `functions/_lib/guiaHtml.ts`) com logo `/logo-grafite.svg`, fonte Poppins local (`public/fonts/`), `escapeHtml()`, meta tags/canonical/Open Graph, faixa compacta para itens sem foto e bloco fixo **"Fique perto: reserve no Base Hostel"**.
+  - Regras de ciclo de vida: rascunho/inexistente → `404` (`404.html`); arquivado → `410 Gone` (`noindex`); evento comum expirado → `200` (`noindex, follow` + aviso); evento anual passado → `200` indexável com aviso `"Próxima edição: em breve. Acompanhe por aqui."` e sem JSON-LD `Event`; categoria vazia → `200` (`noindex, follow`); `/o-que-fazer/` → `301` para `/o-que-fazer`.
+- **Dados Estruturados e Sitemap Dinâmico:**
+  - JSON-LD com dados reais (`Event`, `TouristAttraction`, `BreadcrumbList` e `ItemList`).
+  - Sitemap dinâmico `/sitemap-guia.xml` (somente categorias com itens ativos e itens publicados ativos/anuais), `public/sitemap-pages.xml` e `public/sitemap.xml` convertido em `<sitemapindex>`, além de links internos nos cards de `/o-que-fazer`.
+
+### [v2.3.1] — 2026-12-09
+#### ✨ Ajustes de Copy e Comodidades (`fda0f0f`, `63a1fa4`, `f9f981e`)
+- **Hero, rodapé e metadados:** atualização de copy ("viva essa experiência"), ajuste do pin do mapa e metadados em `index.html`.
+- **Cards de Comodidades (`src/App.tsx`):**
+  - Subtítulo de **Café da Manhã** alterado para `"Para começar bem o dia"` (removido `"incluso"`).
+  - Adicionados cards **Lavanderia** (`WashingMachine`) e **Ar-condicionado** (`AirVent`) com grid equilibrado `grid-cols-1 sm:grid-cols-2 lg:grid-cols-3` (6 cards).
+
+### [v2.3.0] — 2026-12-08
+#### 🔎 SEO Técnico (Fase 9)
+- **Página 404 própria (`public/404.html`):**
+  - Página leve em `pt-BR` com identidade visual do Base Hostel, `<meta name="robots" content="noindex">`, favicon, `theme-color` e botão "Voltar ao início".
+  - URLs inexistentes agora retornam HTTP `404` real no Cloudflare Pages (confirmado que não há rotas internas de SPA).
+- **Canonical, Open Graph & Twitter Card:**
+  - Tags `<link rel="canonical">` absolutas, Open Graph completo (`og:title`, `og:description`, `og:url`, `og:type`, `og:locale`, `og:site_name`, `og:image`), `twitter:card` (`summary_large_image`), `theme-color` e favicons conferidos em todas as páginas públicas (`index.html`, `o-que-fazer.html`, `public/privacidade.html` e `public/termos.html`).
+  - Imagem OG `public/og/base-hostel-og.jpg` (1200×630, ~99 KB) gerada a partir de `hero-fachada.webp`.
+  - `/o-que-fazer`: `<title>` atualizado para `"O que fazer em Belém — agenda e dicas | Base Hostel"`, meta description de 130 caracteres e conteúdo inicial (`<h1>` + parágrafo introdutório) no HTML antes do JavaScript.
+- **Indexação (`sitemap.xml`, `robots.txt` e `_headers`):**
+  - Criação de `public/sitemap.xml` com apenas URLs públicas canônicas (`/`, `/o-que-fazer`, `/privacidade`, `/termos`).
+  - Atualização de `public/robots.txt` com `Disallow: /admin`, `Disallow: /api/` e `Sitemap: https://basehostel.com.br/sitemap.xml`.
+  - Regra `https://:project.pages.dev/*` com `X-Robots-Tag: noindex` adicionada em `public/_headers`.
+- **Dados Estruturados (JSON-LD):**
+  - Bloco `application/ld+json` (`@type: "Hostel"`) adicionado em `index.html` usando somente dados reais do projeto (`name`, `legalName`, `url`, `image`, `telephone`, `email`, `address`, `checkinTime`, `checkoutTime` e `identifier` com CNPJ). Pendentes para inclusão futura: `geo`, `priceRange` e `sameAs`.
+- **Validação:**
+  - Lighthouse mobile SEO: **100**; Performance mantida equivalente à `main` (mediana de 3 execuções: `main` 90 vs `seo` 89, CLS `0.000`).
+
+---
+
+### [v2.2.0] — 2026-12-07
+#### ⚡ Performance Mobile (Fase 8)
+- **Fotos Responsivas (`srcSet` / `sizes`):**
+  - Criação do script reutilizável `scripts/gerar-variantes.mjs` (via `sharp`) gerando variantes `640w`, `1024w` e `1600w` em `src/assets/images/reais/variantes/` para as 10 fotos usadas no site (originais preservados).
+  - Mapa centralizado em `src/lib/responsiveImages.ts` com `sizes` específico por posição (Hero `100vw`, Sobre `50vw/100vw`, Cards de quarto `25vw/50vw/100vw`, Galeria `50vw`/`25vw`).
+- **Preload do Hero:**
+  - Plugin Vite `heroPreloadPlugin()` em `vite.config.ts` injetando `<link rel="preload" as="image" fetchpriority="high">` com `imagesrcset` e `imagesizes` idênticos ao `<img>` do Hero **somente** em `index.html` (evitando download duplicado).
+- **Estabilidade de Layout (`width`/`height`):**
+  - Atributos `width` e `height` explícitos adicionados em todas as `<img>` da Home (`src/App.tsx`) e de `/o-que-fazer` (`src/guia/GuiaCard.tsx`).
+  - Peso `300` (`@fontsource/poppins/300.css`) mantido por estar em uso via `font-light`.
+- **Resultados Lighthouse Mobile (mediana de 3 execuções):**
+  - Home (`/`): Score **88 → 95**, LCP **3.80 s → 2.80 s** (`-1.00 s`), TBT **30 ms → 15 ms**, CLS **0.000**, peso transferido **1.100 KiB → 683 KiB** (`-38%`).
+  - `/o-que-fazer`: Score **98**, LCP **1.98 s**, TBT **0 ms**.
+
+---
+
+### [v2.1.0] — 2026-12-07
+#### 📸 Fotos Reais do Hostel (Fase 7)
+- Inclusão das 18 fotos reais otimizadas em WebP (sem EXIF/GPS) em `src/assets/images/reais/`.
+- Substituição das 10 posições fotográficas em `src/App.tsx` (Hero `hero-fachada.webp` com `object-[center_60%]` e `fetchPriority="high"`, Sobre `patio.webp`, Dormitórios `quarto-coletivo.webp` / `quarto-coletivo-2.webp`, Privativo/Familiar `cama-detalhe.webp` / `quarto-camas-ferro.webp` com `TODO` aguardando fotos definitivas, Galeria `sala-de-estar.webp`, `cozinha.webp`, `quarto-coletivo-3.webp` e `patio-luzes.webp` com legenda "Pátio & Área Externa").
+- Textos `alt` descritivos e honestos em pt-BR; `loading="lazy"` em todas as imagens abaixo da dobra; imagens antigas de IA deixadas sem import (não removidas).
+
+---
+
+### [v2.0.0] — 2026-12-07
+#### 🗺️ Guia "O que fazer em Belém" + Painel `/admin` (Fases G1–G4)
+- **Banco D1 & KV de Fotos (G1):**
+  - Configuração de `wrangler.toml` com D1 (`basehostel-guia`, binding `DB`) e KV (`FOTOS`), migrations `0001_guia.sql` e `0002_seed_categorias.sql` (6 categorias iniciais).
+  - Endpoints públicos `GET /api/guia` (filtros `tipo`, `categoria`, `periodo`, fuso `America/Belem`, prepared statements, cache 60s) e `GET /api/foto/[key]` (validação por regex, `immutable`, `nosniff`).
+  - Página pública `/o-que-fazer` (`o-que-fazer.html` + `src/guia/*`) com chips de período/categoria, cards responsivos, ações "Como chegar", "Quero participar" (WhatsApp) e "Mais informações" com tracking `click_guia`.
+- **API Administrativa Protegida (G2):**
+  - Middleware `functions/api/admin/_middleware.ts` validando JWT RS256 do Cloudflare Access via `jose` (`aud`, `iss`, `exp`, `email` em `ADMIN_EMAILS`), proteção CSRF por `Origin` e bypass estritamente local via `.dev.vars` (ignorado no git).
+  - CRUD completo em `/api/admin/me`, `/api/admin/categorias`, `/api/admin/subcategorias`, `/api/admin/itens` e upload binário `POST /api/admin/foto` (limite 1,5 MB, validação de assinatura WebP/JPEG, limpeza automática de fotos antigas no KV).
+- **Painel Mobile `/admin` (G3):**
+  - Interface mobile-first em `admin/index.html` + `src/admin/*` (lista com abas Publicados/Rascunhos/Arquivados, formulário com compressão de foto no navegador via Canvas para WebP/JPEG sem EXIF, conversão fixa para `-03:00` e gestão de categorias/subcategorias).
+  - Proteção de indexação em `public/robots.txt` (`Disallow: /admin`) e `public/_headers` (`/admin/*` com `X-Robots-Tag: noindex`).
+- **Integração no Site Principal (G4):**
+  - Links para `/o-que-fazer` adicionados no menu desktop, menu mobile, rodapé e seção `MapaDicas` com rastreamento `click_guia_link`.
+
+---
 
 ### [v1.9.0] — 2026-11-29
 #### ⚡ Preparação Cloudflare Pages & Arquitetura 100% Estática (Fases M0 e M1)
