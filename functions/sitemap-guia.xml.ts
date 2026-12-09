@@ -44,7 +44,22 @@ export const onRequestGet = async (context: { env: Env }): Promise<Response> => 
     const nowIso = getBelemIsoNow();
 
     const [{ results: categorias }, { results: itens }] = await Promise.all([
-      context.env.DB.prepare('SELECT slug FROM categorias ORDER BY ordem ASC, id ASC').all<CatRow>(),
+      context.env.DB.prepare(
+        `SELECT c.slug
+         FROM categorias c
+         WHERE EXISTS (
+           SELECT 1
+           FROM itens i
+           WHERE i.categoria_id = c.id
+             AND i.status = 'publicado'
+             AND i.slug IS NOT NULL
+             AND TRIM(i.slug) != ''
+             AND (i.tipo = 'lugar' OR COALESCE(NULLIF(i.fim, ''), i.inicio) >= ?)
+         )
+         ORDER BY c.ordem ASC, c.id ASC`
+      )
+        .bind(nowIso)
+        .all<CatRow>(),
       context.env.DB.prepare(
         `SELECT slug, atualizado_em
          FROM itens

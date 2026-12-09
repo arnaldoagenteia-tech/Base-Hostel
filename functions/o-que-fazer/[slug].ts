@@ -98,13 +98,18 @@ export const onRequestGet = async (context: PagesContext): Promise<Response> => 
           .all<SsrCategoria>(),
       ]);
 
-      const html = renderCategoryPage(categoria, itens ?? [], todasCategorias ?? []);
+      const activeItens = itens ?? [];
+      const html = renderCategoryPage(categoria, activeItens, todasCategorias ?? []);
+      const headers: Record<string, string> = {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Cache-Control': 'public, max-age=60, stale-while-revalidate=300',
+      };
+      if (activeItens.length === 0) {
+        headers['X-Robots-Tag'] = 'noindex, follow';
+      }
       return new Response(html, {
         status: 200,
-        headers: {
-          'Content-Type': 'text/html; charset=utf-8',
-          'Cache-Control': 'public, max-age=60, stale-while-revalidate=300',
-        },
+        headers,
       });
     }
 

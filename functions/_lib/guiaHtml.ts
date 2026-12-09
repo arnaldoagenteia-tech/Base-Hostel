@@ -773,7 +773,7 @@ export function renderCategoryPage(
           .join('')}</div>`
       : `
         <div class="empty-box">
-          <p style="margin-bottom: 1rem;">Ainda não há itens publicados em <strong>${escapeHtml(categoria.nome)}</strong> no momento.</p>
+          <p style="margin-bottom: 1rem;">Em breve novas dicas de <strong>${escapeHtml(categoria.nome)}</strong>.</p>
           <a class="btn btn-primary" href="/o-que-fazer">Ver todas as dicas de Belém</a>
         </div>
       `;
@@ -806,6 +806,7 @@ export function renderCategoryPage(
     canonical,
     ogType: 'website',
     ogImage: DEFAULT_OG_IMAGE,
+    robots: itens.length === 0 ? 'noindex, follow' : undefined,
     jsonLdScripts: [breadcrumbLd, itemListLd],
     body,
   });
