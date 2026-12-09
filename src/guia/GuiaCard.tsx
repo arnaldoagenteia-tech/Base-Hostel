@@ -57,12 +57,36 @@ export const GuiaCard: React.FC<GuiaCardProps> = ({ item }) => {
   const dataFormatada = formatDataPtBr(item.inicio);
   const mapsHref = getMapsHref(item);
   const inicialCategoria = (item.categoria.nome?.trim().charAt(0) || 'B').toUpperCase();
+  const itemHref = item.slug ? `/o-que-fazer/${item.slug}` : null;
+  const categoriaHref = `/o-que-fazer/${item.categoria.slug}`;
 
   return (
     <article className="bg-white rounded-2xl border border-base-border overflow-hidden flex flex-col card-hover-elevation">
       {/* Foto ou placeholder menta */}
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#C4FFD6]">
-        {item.foto_url ? (
+        {itemHref ? (
+          <a href={itemHref} className="block w-full h-full" aria-label={item.titulo}>
+            {item.foto_url ? (
+              <img
+                src={item.foto_url}
+                alt={item.titulo}
+                width={1600}
+                height={1000}
+                loading="lazy"
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <div
+                className="w-full h-full flex items-center justify-center bg-[#C4FFD6] select-none"
+                aria-hidden="true"
+              >
+                <span className="font-display text-5xl font-semibold text-[#2B2B2B]/80">
+                  {inicialCategoria}
+                </span>
+              </div>
+            )}
+          </a>
+        ) : item.foto_url ? (
           <img
             src={item.foto_url}
             alt={item.titulo}
@@ -83,9 +107,12 @@ export const GuiaCard: React.FC<GuiaCardProps> = ({ item }) => {
         )}
 
         <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
-          <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-[#2B2B2B] text-white">
+          <a
+            href={categoriaHref}
+            className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-[#2B2B2B] text-white hover:text-[#F6FF72] transition-colors"
+          >
             {item.categoria.nome}
-          </span>
+          </a>
           {item.subcategoria && (
             <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-white/95 text-[#2B2B2B]">
               {item.subcategoria}
@@ -98,7 +125,13 @@ export const GuiaCard: React.FC<GuiaCardProps> = ({ item }) => {
       <div className="p-4 sm:p-5 flex-1 flex flex-col gap-3">
         <div>
           <h2 className="font-display text-base sm:text-lg font-semibold text-[#2B2B2B] leading-snug break-words">
-            {item.titulo}
+            {itemHref ? (
+              <a href={itemHref} className="hover:underline underline-offset-2">
+                {item.titulo}
+              </a>
+            ) : (
+              item.titulo
+            )}
           </h2>
           {item.descricao && (
             <p className="mt-1.5 text-sm text-base-text-muted leading-relaxed line-clamp-3">

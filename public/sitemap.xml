@@ -1,15 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://basehostel.com.br/</loc>
-  </url>
-  <url>
-    <loc>https://basehostel.com.br/o-que-fazer</loc>
-  </url>
-  <url>
-    <loc>https://basehostel.com.br/privacidade</loc>
-  </url>
-  <url>
-    <loc>https://basehostel.com.br/termos</loc>
-  </url>
-</urlset>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap>
+    <loc>https://basehostel.com.br/sitemap-pages.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://basehostel.com.br/sitemap-guia.xml</loc>
+  </sitemap>
+</sitemapindex>

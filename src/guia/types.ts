@@ -2,6 +2,7 @@ export interface GuiaItem {
   id: number;
   tipo: 'lugar' | 'evento' | 'passeio';
   titulo: string;
+  slug: string | null;
   descricao: string | null;
   categoria: {
     nome: string;
