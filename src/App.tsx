@@ -7,6 +7,8 @@ import {
   Coffee, 
   Utensils, 
   MapPin, 
+  WashingMachine,
+  AirVent,
   ChevronDown, 
   ChevronUp, 
   ChevronLeft,
@@ -478,9 +480,11 @@ const Amenities = () => {
 
   const list = [
     { icon: Wifi, title: "Wi-Fi Gratuito", desc: "Conexão rápida em todas as áreas" },
-    { icon: Coffee, title: "Café da Manhã", desc: "Incluso para começar bem o dia" },
+    { icon: Coffee, title: "Café da Manhã", desc: "Para começar bem o dia" },
     { icon: Utensils, title: "Cozinha & Áreas Comuns", desc: "Espaço amplo em casarão restaurado" },
     { icon: MapPin, title: "Batista Campos", desc: "Coração cultural e histórico de Belém" },
+    { icon: WashingMachine, title: "Lavanderia", desc: "Para lavar suas roupas durante a estadia" },
+    { icon: AirVent, title: "Ar-condicionado", desc: "Quartos climatizados para o calor de Belém" },
   ];
 
   return (
@@ -488,7 +492,7 @@ const Amenities = () => {
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div 
           ref={ref}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 lg:gap-12 text-center"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 lg:gap-12 text-center"
         >
           {list.map((item, index) => (
             <div key={item.title} className="space-y-3 sm:space-y-4 p-4 rounded-2xl bg-white/40 sm:bg-transparent">
