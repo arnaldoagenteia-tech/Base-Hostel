@@ -79,6 +79,7 @@ export interface ValidatedItemPayload {
   link_externo: string | null;
   foto_key: string | null;
   status: 'rascunho' | 'publicado' | 'arquivado';
+  evento_anual: number;
 }
 
 function isValidIsoWithOffset(value: string): boolean {
@@ -355,6 +356,28 @@ export async function validateItemPayload(
     }
   }
 
+  // evento_anual (0 ou 1; sempre 0 para lugar)
+  let eventoAnual = 0;
+  if (raw.evento_anual !== undefined && raw.evento_anual !== null && raw.evento_anual !== '') {
+    if (
+      raw.evento_anual === true ||
+      raw.evento_anual === 1 ||
+      raw.evento_anual === '1' ||
+      raw.evento_anual === 'true'
+    ) {
+      eventoAnual = tipoRaw === 'lugar' ? 0 : 1;
+    } else if (
+      raw.evento_anual === false ||
+      raw.evento_anual === 0 ||
+      raw.evento_anual === '0' ||
+      raw.evento_anual === 'false'
+    ) {
+      eventoAnual = 0;
+    } else {
+      campos.evento_anual = 'Valor inválido para evento anual.';
+    }
+  }
+
   if (Object.keys(campos).length > 0) {
     return { ok: false, campos };
   }
@@ -380,6 +403,7 @@ export async function validateItemPayload(
       link_externo: linkExterno,
       foto_key: fotoKey,
       status: statusRaw as 'rascunho' | 'publicado' | 'arquivado',
+      evento_anual: eventoAnual,
     },
   };
 }

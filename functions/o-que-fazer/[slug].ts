@@ -78,14 +78,14 @@ export const onRequestGet = async (context: PagesContext): Promise<Response> => 
             c.nome AS categoria_nome, c.slug AS categoria_slug,
             s.nome AS subcategoria_nome,
             i.local_nome, i.endereco, i.maps_url, i.lat, i.lng,
-            i.inicio, i.fim, i.preco, i.link_externo, i.foto_key, i.atualizado_em
+            i.inicio, i.fim, i.preco, i.link_externo, i.foto_key, i.evento_anual, i.atualizado_em
           FROM itens i
           INNER JOIN categorias c ON c.id = i.categoria_id
           LEFT JOIN subcategorias s ON s.id = i.subcategoria_id
           WHERE i.status = 'publicado'
             AND i.slug IS NOT NULL
             AND c.id = ?
-            AND (i.tipo = 'lugar' OR COALESCE(NULLIF(i.fim, ''), i.inicio) >= ?)
+            AND (i.tipo = 'lugar' OR i.evento_anual = 1 OR COALESCE(NULLIF(i.fim, ''), i.inicio) >= ?)
           ORDER BY
             CASE WHEN i.tipo = 'lugar' THEN 1 ELSE 0 END ASC,
             CASE WHEN i.tipo = 'lugar' THEN NULL ELSE i.inicio END ASC,
@@ -99,7 +99,7 @@ export const onRequestGet = async (context: PagesContext): Promise<Response> => 
       ]);
 
       const activeItens = itens ?? [];
-      const html = renderCategoryPage(categoria, activeItens, todasCategorias ?? []);
+      const html = renderCategoryPage(categoria, activeItens, todasCategorias ?? [], nowIso);
       const headers: Record<string, string> = {
         'Content-Type': 'text/html; charset=utf-8',
         'Cache-Control': 'public, max-age=60, stale-while-revalidate=300',
@@ -121,7 +121,7 @@ export const onRequestGet = async (context: PagesContext): Promise<Response> => 
         s.nome AS subcategoria_nome,
         i.local_nome, i.endereco, i.maps_url, i.lat, i.lng,
         i.inicio, i.fim, i.preco, i.link_externo, i.foto_key,
-        i.status, i.atualizado_em
+        i.status, i.evento_anual, i.atualizado_em
       FROM itens i
       INNER JOIN categorias c ON c.id = i.categoria_id
       LEFT JOIN subcategorias s ON s.id = i.subcategoria_id
@@ -148,13 +148,14 @@ export const onRequestGet = async (context: PagesContext): Promise<Response> => 
 
     const endRef = item.fim && item.fim.trim() ? item.fim : item.inicio;
     const isExpired = item.tipo !== 'lugar' && Boolean(endRef && endRef < nowIso);
+    const isAnnual = Boolean(item.evento_anual);
 
     const html = renderItemPage(item, isExpired);
     const headers: Record<string, string> = {
       'Content-Type': 'text/html; charset=utf-8',
       'Cache-Control': 'public, max-age=60, stale-while-revalidate=300',
     };
-    if (isExpired) {
+    if (isExpired && !isAnnual) {
       headers['X-Robots-Tag'] = 'noindex, follow';
     }
 

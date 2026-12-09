@@ -21,6 +21,7 @@ interface AdminItemRow {
   link_externo: string | null;
   foto_key: string | null;
   status: string;
+  evento_anual: number;
   criado_em: string;
   atualizado_em: string;
 }
@@ -66,7 +67,7 @@ export const onRequestGet = async (context: AdminContext): Promise<Response> => 
       SELECT
         id, tipo, titulo, slug, descricao, texto_longo, categoria_id, subcategoria_id,
         local_nome, endereco, maps_url, lat, lng, inicio, fim, preco, link_externo,
-        foto_key, status, criado_em, atualizado_em
+        foto_key, status, evento_anual, criado_em, atualizado_em
       FROM itens
       ${whereClause}
       ORDER BY atualizado_em DESC, id DESC
@@ -101,8 +102,8 @@ export const onRequestPost = async (context: AdminContext): Promise<Response> =>
       `INSERT INTO itens (
         tipo, titulo, slug, descricao, texto_longo, categoria_id, subcategoria_id,
         local_nome, endereco, maps_url, lat, lng, inicio, fim, preco,
-        link_externo, foto_key, status
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+        link_externo, foto_key, status, evento_anual
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     )
       .bind(
         v.tipo,
@@ -122,7 +123,8 @@ export const onRequestPost = async (context: AdminContext): Promise<Response> =>
         v.preco,
         v.link_externo,
         v.foto_key,
-        v.status
+        v.status,
+        v.evento_anual
       )
       .run();
 
@@ -131,7 +133,7 @@ export const onRequestPost = async (context: AdminContext): Promise<Response> =>
       `SELECT
         id, tipo, titulo, slug, descricao, texto_longo, categoria_id, subcategoria_id,
         local_nome, endereco, maps_url, lat, lng, inicio, fim, preco, link_externo,
-        foto_key, status, criado_em, atualizado_em
+        foto_key, status, evento_anual, criado_em, atualizado_em
       FROM itens WHERE id = ?`
     )
       .bind(id)

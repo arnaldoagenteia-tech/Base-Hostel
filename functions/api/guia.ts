@@ -27,6 +27,7 @@ interface GuiaRow {
   preco: string | null;
   link_externo: string | null;
   foto_key: string | null;
+  evento_anual: number;
 }
 
 const VALID_TIPOS = new Set(['lugar', 'evento', 'passeio']);
@@ -38,6 +39,7 @@ const VALID_CATEGORIAS = new Set([
   'lazer',
   'academico',
   'passeios',
+  'temporada',
 ]);
 
 function pad2(n: number): string {
@@ -174,7 +176,8 @@ export const onRequestGet = async (context: {
         i.fim,
         i.preco,
         i.link_externo,
-        i.foto_key
+        i.foto_key,
+        i.evento_anual
       FROM itens i
       INNER JOIN categorias c ON c.id = i.categoria_id
       LEFT JOIN subcategorias s ON s.id = i.subcategoria_id
@@ -208,6 +211,7 @@ export const onRequestGet = async (context: {
       preco: row.preco ?? null,
       link_externo: row.link_externo ?? null,
       foto_url: row.foto_key ? `/api/foto/${row.foto_key}` : null,
+      evento_anual: Boolean(row.evento_anual),
     }));
 
     return new Response(JSON.stringify({ items }), {

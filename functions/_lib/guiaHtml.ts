@@ -29,6 +29,7 @@ export interface SsrItem {
   preco: string | null;
   link_externo: string | null;
   foto_key: string | null;
+  evento_anual: number;
   atualizado_em: string;
 }
 
@@ -106,6 +107,27 @@ function getMapsHref(item: SsrItem): string | null {
 }
 
 const SHARED_STYLES = `
+  @font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/fonts/poppins-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('/fonts/poppins-latin-600-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('/fonts/poppins-latin-700-normal.woff2') format('woff2');
+  }
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     background-color: #E8FFF0;
@@ -129,10 +151,14 @@ const SHARED_STYLES = `
     gap: 1rem;
   }
   .brand {
-    font-weight: 700;
-    font-size: 1.05rem;
+    display: inline-flex;
+    align-items: center;
     text-decoration: none;
-    letter-spacing: -0.02em;
+  }
+  .brand img {
+    height: 36px;
+    width: auto;
+    display: block;
   }
   .header-nav {
     display: flex;
@@ -189,10 +215,44 @@ const SHARED_STYLES = `
     object-fit: cover;
     display: block;
   }
-  .hero-initial {
-    font-size: 4rem;
+  .hero-media-compact {
+    width: 100%;
+    height: 112px;
+    max-height: 120px;
+    background: #C4FFD6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0 1.25rem;
+    color: #2B2B2B;
     font-weight: 700;
-    color: rgba(43, 43, 43, 0.75);
+    font-size: 1.05rem;
+    letter-spacing: -0.01em;
+  }
+  @media (min-width: 640px) {
+    .hero-media-compact {
+      height: 148px;
+      max-height: 160px;
+      font-size: 1.2rem;
+    }
+  }
+  .hero-media-compact svg {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+  .badge-annual {
+    display: inline-block;
+    background: #F6FF72;
+    color: #2B2B2B;
+    border: 1px solid rgba(43, 43, 43, 0.18);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.2rem 0.65rem;
+    border-radius: 9999px;
+    margin-bottom: 0.35rem;
+    width: fit-content;
   }
   .article-body {
     padding: 1.75rem 1.5rem 2rem;
@@ -446,7 +506,7 @@ function renderHostelCtaBlock(): string {
       <span class="eyebrow">Base Hostel Belém</span>
       <h2 id="cta-hostel-title">Fique perto: reserve no Base Hostel</h2>
       <p>
-        Hospede-se em um casarão restaurado em Batista Campos, no coração cultural de Belém, com Wi-Fi gratuito, café da manhã, cozinha compartilhada, lavanderia e quartos climatizados.
+        Hospede-se em um casarão restaurado em Batista Campos, no coração cultural de Belém, com Wi-Fi gratuito, cozinha compartilhada, lavanderia e quartos climatizados.
       </p>
       <div class="actions">
         <a class="btn btn-cta-main" href="/">Conhecer o Base Hostel</a>
@@ -502,7 +562,9 @@ function renderLayout(opts: {
   <body>
     <header class="site-header">
       <div class="header-inner">
-        <a class="brand" href="/">Base Hostel Belém</a>
+        <a class="brand" href="/" aria-label="Base Hostel Belém">
+          <img src="/logo-grafite.svg" alt="Base Hostel Belém" width="140" height="36" />
+        </a>
         <nav class="header-nav" aria-label="Navegação principal">
           <a href="/o-que-fazer">O que fazer</a>
           <a class="nav-cta" href="/">Reservar</a>
@@ -602,7 +664,8 @@ export function renderItemPage(item: SsrItem, isExpired: boolean): string {
   const dataInicio = formatDataPtBr(item.inicio);
   const dataFim = formatDataPtBr(item.fim);
   const mapsHref = getMapsHref(item);
-  const inicialCategoria = (item.categoria_nome?.trim().charAt(0) || 'B').toUpperCase();
+  const isAnnual = Boolean(item.evento_anual);
+  const isAnnualPast = isAnnual && isExpired;
 
   const breadcrumbLd = safeJsonLd({
     '@context': 'https://schema.org',
@@ -620,7 +683,10 @@ export function renderItemPage(item: SsrItem, isExpired: boolean): string {
     ],
   });
 
-  const itemLd = buildItemJsonLd(item, canonical, ogImage);
+  // Evento anual com data passada: NÃO emitir JSON-LD Event (manter só BreadcrumbList)
+  const jsonLdScripts = isAnnualPast
+    ? [breadcrumbLd]
+    : [breadcrumbLd, buildItemJsonLd(item, canonical, ogImage)];
 
   const metaItems: string[] = [];
   if (dataInicio) {
@@ -655,18 +721,27 @@ export function renderItemPage(item: SsrItem, isExpired: boolean): string {
     );
   }
 
-  const expiredHtml = isExpired
+  const expiredHtml = isAnnualPast
     ? `
       <div class="expired-banner" role="status">
-        <strong>Este evento já aconteceu</strong>
-        Confira a agenda atualizada em <a href="/o-que-fazer/${escapeHtml(item.categoria_slug)}">${escapeHtml(item.categoria_nome)}</a> ou veja <a href="/o-que-fazer">tudo o que fazer em Belém</a>.
+        <strong>Próxima edição: em breve. Acompanhe por aqui.</strong>
+        Veja também outras dicas em <a href="/o-que-fazer/${escapeHtml(item.categoria_slug)}">${escapeHtml(item.categoria_nome)}</a> ou <a href="/o-que-fazer">tudo o que fazer em Belém</a>.
       </div>
     `
-    : '';
+    : isExpired
+      ? `
+        <div class="expired-banner" role="status">
+          <strong>Este evento já aconteceu</strong>
+          Confira a agenda atualizada em <a href="/o-que-fazer/${escapeHtml(item.categoria_slug)}">${escapeHtml(item.categoria_nome)}</a> ou veja <a href="/o-que-fazer">tudo o que fazer em Belém</a>.
+        </div>
+      `
+      : '';
 
-  const mediaHtml = item.foto_key
-    ? `<img src="/api/foto/${escapeHtml(item.foto_key)}" alt="${escapeHtml(item.titulo)}" width="1600" height="1000" />`
-    : `<span class="hero-initial" aria-hidden="true">${escapeHtml(inicialCategoria)}</span>`;
+  const categoryIconSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`;
+
+  const mediaBlock = item.foto_key
+    ? `<div class="hero-media"><img src="/api/foto/${escapeHtml(item.foto_key)}" alt="${escapeHtml(item.titulo)}" width="1600" height="1000" /></div>`
+    : `<div class="hero-media-compact" aria-hidden="true">${categoryIconSvg}<span>${escapeHtml(item.categoria_nome)}</span></div>`;
 
   const body = `
     <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -682,7 +757,7 @@ export function renderItemPage(item: SsrItem, isExpired: boolean): string {
     ${expiredHtml}
 
     <article class="card-surface">
-      <div class="hero-media">${mediaHtml}</div>
+      ${mediaBlock}
       <div class="article-body">
         <div class="badges">
           <a class="badge-dark" href="/o-que-fazer/${escapeHtml(item.categoria_slug)}">${escapeHtml(item.categoria_nome)}</a>
@@ -705,8 +780,8 @@ export function renderItemPage(item: SsrItem, isExpired: boolean): string {
     canonical,
     ogType: 'article',
     ogImage,
-    robots: isExpired ? 'noindex, follow' : undefined,
-    jsonLdScripts: [breadcrumbLd, itemLd],
+    robots: isExpired && !isAnnual ? 'noindex, follow' : undefined,
+    jsonLdScripts,
     body,
   });
 }
@@ -714,7 +789,8 @@ export function renderItemPage(item: SsrItem, isExpired: boolean): string {
 export function renderCategoryPage(
   categoria: SsrCategoria,
   itens: SsrItem[],
-  todasCategorias: SsrCategoria[]
+  todasCategorias: SsrCategoria[],
+  nowIso: string
 ): string {
   const canonical = `${SITE_ORIGIN}/o-que-fazer/${categoria.slug}`;
   const title = `${categoria.nome} em Belém: o que fazer | Base Hostel`;
@@ -749,20 +825,24 @@ export function renderCategoryPage(
     })
     .join('');
 
+  const categoryIconSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`;
+
   const cardsHtml =
     itens.length > 0
       ? `<div class="grid-cards">${itens
           .map((it) => {
             const dataFmt = formatDataPtBr(it.inicio);
-            const inicial = (categoria.nome.trim().charAt(0) || 'B').toUpperCase();
-            const img = it.foto_key
-              ? `<img src="/api/foto/${escapeHtml(it.foto_key)}" alt="${escapeHtml(it.titulo)}" width="1600" height="1000" loading="lazy" />`
-              : `<span class="hero-initial" aria-hidden="true">${escapeHtml(inicial)}</span>`;
-            const metaLine = dataFmt || it.local_nome || it.endereco || '';
+            const endRef = it.fim && it.fim.trim() ? it.fim : it.inicio;
+            const isAnnualPast = Boolean(it.evento_anual) && it.tipo !== 'lugar' && Boolean(endRef && endRef < nowIso);
+            const media = it.foto_key
+              ? `<div class="hero-media"><img src="/api/foto/${escapeHtml(it.foto_key)}" alt="${escapeHtml(it.titulo)}" width="1600" height="1000" loading="lazy" /></div>`
+              : `<div class="hero-media-compact" aria-hidden="true">${categoryIconSvg}<span>${escapeHtml(categoria.nome)}</span></div>`;
+            const metaLine = isAnnualPast ? '' : (dataFmt || it.local_nome || it.endereco || '');
             return `
               <a class="guia-card" href="/o-que-fazer/${escapeHtml(it.slug)}">
-                <div class="hero-media">${img}</div>
+                ${media}
                 <div class="guia-card-body">
+                  ${isAnnualPast ? '<span class="badge-annual">Próxima edição em breve</span>' : ''}
                   <h2>${escapeHtml(it.titulo)}</h2>
                   ${it.descricao ? `<p>${escapeHtml(truncateText(it.descricao, 130))}</p>` : ''}
                   ${metaLine ? `<div class="meta-small">${escapeHtml(metaLine)}</div>` : ''}

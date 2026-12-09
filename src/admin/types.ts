@@ -38,6 +38,7 @@ export interface AdminItem {
   foto_key: string | null;
   foto_url: string | null;
   status: ItemStatus;
+  evento_anual: number;
   criado_em: string;
   atualizado_em: string;
 }
@@ -59,4 +60,5 @@ export interface ItemPayload {
   link_externo: string | null;
   foto_key: string | null;
   status: ItemStatus;
+  evento_anual: number;
 }

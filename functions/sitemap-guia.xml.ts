@@ -54,7 +54,7 @@ export const onRequestGet = async (context: { env: Env }): Promise<Response> => 
              AND i.status = 'publicado'
              AND i.slug IS NOT NULL
              AND TRIM(i.slug) != ''
-             AND (i.tipo = 'lugar' OR COALESCE(NULLIF(i.fim, ''), i.inicio) >= ?)
+             AND (i.tipo = 'lugar' OR i.evento_anual = 1 OR COALESCE(NULLIF(i.fim, ''), i.inicio) >= ?)
          )
          ORDER BY c.ordem ASC, c.id ASC`
       )
@@ -66,7 +66,7 @@ export const onRequestGet = async (context: { env: Env }): Promise<Response> => 
          WHERE status = 'publicado'
            AND slug IS NOT NULL
            AND TRIM(slug) != ''
-           AND (tipo = 'lugar' OR COALESCE(NULLIF(fim, ''), inicio) >= ?)
+           AND (tipo = 'lugar' OR evento_anual = 1 OR COALESCE(NULLIF(fim, ''), inicio) >= ?)
          ORDER BY atualizado_em DESC, id DESC
          LIMIT 500`
       )

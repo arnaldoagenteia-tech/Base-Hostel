@@ -60,6 +60,7 @@ export const ItemForm: React.FC<ItemFormProps> = ({
   const [linkExterno, setLinkExterno] = useState(item?.link_externo ?? '');
   const [inicio, setInicio] = useState(belemIsoToLocalInput(item?.inicio ?? null));
   const [fim, setFim] = useState(belemIsoToLocalInput(item?.fim ?? null));
+  const [eventoAnual, setEventoAnual] = useState<boolean>(Boolean(item?.evento_anual));
   const [fotoKey, setFotoKey] = useState<string | null>(item?.foto_key ?? null);
   const [fotoUrl, setFotoUrl] = useState<string | null>(item?.foto_url ?? null);
 
@@ -177,6 +178,7 @@ export const ItemForm: React.FC<ItemFormProps> = ({
       link_externo: linkExterno.trim() || null,
       foto_key: fotoKey,
       status: targetStatus,
+      evento_anual: tipo === 'lugar' ? 0 : eventoAnual ? 1 : 0,
     };
 
     try {
@@ -532,6 +534,32 @@ export const ItemForm: React.FC<ItemFormProps> = ({
                 className="w-full min-h-[44px] px-3 rounded-xl border border-base-border text-sm bg-white"
               />
               {fieldErrors.fim && <p className="mt-1.5 text-xs text-red-600">{fieldErrors.fim}</p>}
+            </div>
+
+            <div className="sm:col-span-2">
+              <label className="flex items-start gap-3 p-3.5 rounded-xl border border-base-border bg-[#E8FFF0]/50 cursor-pointer">
+                <input
+                  id="admin-evento-anual"
+                  type="checkbox"
+                  checked={eventoAnual}
+                  onChange={(e) => {
+                    setEventoAnual(e.target.checked);
+                    markDirty();
+                  }}
+                  className="mt-0.5 w-5 h-5 accent-[#2B2B2B] rounded cursor-pointer"
+                />
+                <span>
+                  <span className="block text-sm font-semibold text-[#2B2B2B]">
+                    Evento anual (acontece todo ano)
+                  </span>
+                  <span className="block text-xs text-base-text-muted mt-0.5">
+                    Depois da data, a página continua no Google. No próximo ano, é só atualizar a data.
+                  </span>
+                </span>
+              </label>
+              {fieldErrors.evento_anual && (
+                <p className="mt-1.5 text-xs text-red-600">{fieldErrors.evento_anual}</p>
+              )}
             </div>
           </div>
         )}
