@@ -4,7 +4,8 @@ export const FOTO_KEY_REGEX = /^[a-z0-9-]{8,64}\.(webp|jpg)$/;
 const ISO_OFFSET_REGEX = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})$/;
 const VALID_TIPOS = new Set(['lugar', 'evento', 'passeio']);
 const VALID_STATUS = new Set(['rascunho', 'publicado', 'arquivado']);
-const MAX_JSON_BYTES = 20 * 1024;
+const SLUG_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const MAX_JSON_BYTES = 32 * 1024;
 
 export function slugify(input: string): string {
   return input
@@ -62,9 +63,12 @@ export async function readJsonBody(
 export interface ValidatedItemPayload {
   tipo: 'lugar' | 'evento' | 'passeio';
   titulo: string;
+  slug: string;
   descricao: string | null;
+  texto_longo: string | null;
   categoria_id: number;
   subcategoria_id: number | null;
+  local_nome: string | null;
   endereco: string | null;
   maps_url: string | null;
   lat: number | null;
@@ -101,7 +105,8 @@ function optionalTrimmedString(value: unknown): string | null {
 
 export async function validateItemPayload(
   raw: Record<string, unknown>,
-  env: AdminEnv
+  env: AdminEnv,
+  options?: { excludeId?: number }
 ): Promise<{ ok: boolean; value?: ValidatedItemPayload; campos?: Record<string, string> }> {
   const campos: Record<string, string> = {};
 
@@ -128,6 +133,46 @@ export async function validateItemPayload(
     campos.titulo = 'Título é obrigatório e deve ter entre 3 e 120 caracteres.';
   }
 
+  // slug (auto-gerado do título se omitido)
+  let slug = '';
+  if (raw.slug !== undefined && raw.slug !== null && raw.slug !== '') {
+    if (typeof raw.slug !== 'string') {
+      campos.slug = 'Slug deve ser um texto.';
+    } else {
+      slug = raw.slug.trim().toLowerCase();
+      if (slug.length < 3 || slug.length > 80 || !SLUG_REGEX.test(slug)) {
+        campos.slug = 'Slug deve ter entre 3 e 80 caracteres (apenas letras minúsculas, números e hífens).';
+      }
+    }
+  } else if (titulo.length >= 3) {
+    slug = slugify(titulo).slice(0, 80).replace(/-+$/, '');
+    if (slug.length < 3 || !SLUG_REGEX.test(slug)) {
+      campos.slug = 'Não foi possível gerar um slug válido a partir do título. Informe um slug manualmente.';
+    }
+  } else {
+    campos.slug = 'Slug é obrigatório.';
+  }
+
+  if (slug && !campos.slug) {
+    const catCollision = await env.DB.prepare('SELECT id FROM categorias WHERE slug = ?')
+      .bind(slug)
+      .first<{ id: number }>();
+    if (catCollision) {
+      campos.slug = 'Este slug já é usado por uma categoria. Escolha outro endereço.';
+    } else {
+      const existingSlug = options?.excludeId
+        ? await env.DB.prepare('SELECT id FROM itens WHERE slug = ? AND id != ?')
+            .bind(slug, options.excludeId)
+            .first<{ id: number }>()
+        : await env.DB.prepare('SELECT id FROM itens WHERE slug = ?')
+            .bind(slug)
+            .first<{ id: number }>();
+      if (existingSlug) {
+        campos.slug = 'Já existe outro item com este slug. Escolha outro endereço.';
+      }
+    }
+  }
+
   // descricao
   let descricao: string | null = null;
   if (raw.descricao !== undefined && raw.descricao !== null && raw.descricao !== '') {
@@ -139,6 +184,36 @@ export async function validateItemPayload(
         campos.descricao = 'Descrição deve ter no máximo 1000 caracteres.';
       } else if (trimmed.length > 0) {
         descricao = trimmed;
+      }
+    }
+  }
+
+  // texto_longo
+  let textoLongo: string | null = null;
+  if (raw.texto_longo !== undefined && raw.texto_longo !== null && raw.texto_longo !== '') {
+    if (typeof raw.texto_longo !== 'string') {
+      campos.texto_longo = 'Texto longo deve ser um texto.';
+    } else {
+      const trimmed = raw.texto_longo.trim();
+      if (trimmed.length > 5000) {
+        campos.texto_longo = 'Texto longo deve ter no máximo 5000 caracteres.';
+      } else if (trimmed.length > 0) {
+        textoLongo = trimmed;
+      }
+    }
+  }
+
+  // local_nome
+  let localNome: string | null = null;
+  if (raw.local_nome !== undefined && raw.local_nome !== null && raw.local_nome !== '') {
+    if (typeof raw.local_nome !== 'string') {
+      campos.local_nome = 'Nome do local deve ser um texto.';
+    } else {
+      const trimmed = raw.local_nome.trim();
+      if (trimmed.length > 120) {
+        campos.local_nome = 'Nome do local deve ter no máximo 120 caracteres.';
+      } else if (trimmed.length > 0) {
+        localNome = trimmed;
       }
     }
   }
@@ -289,9 +364,12 @@ export async function validateItemPayload(
     value: {
       tipo: tipoRaw as 'lugar' | 'evento' | 'passeio',
       titulo,
+      slug,
       descricao,
+      texto_longo: textoLongo,
       categoria_id: categoriaId!,
       subcategoria_id: subcategoriaId,
+      local_nome: localNome,
       endereco,
       maps_url: mapsUrl,
       lat,

@@ -1,0 +1,4 @@
+ALTER TABLE itens ADD COLUMN slug TEXT;
+ALTER TABLE itens ADD COLUMN texto_longo TEXT;
+ALTER TABLE itens ADD COLUMN local_nome TEXT;
+CREATE UNIQUE INDEX IF NOT EXISTS idx_itens_slug ON itens(slug) WHERE slug IS NOT NULL;

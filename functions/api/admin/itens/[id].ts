@@ -5,9 +5,12 @@ interface AdminItemRow {
   id: number;
   tipo: string;
   titulo: string;
+  slug: string | null;
   descricao: string | null;
+  texto_longo: string | null;
   categoria_id: number;
   subcategoria_id: number | null;
+  local_nome: string | null;
   endereco: string | null;
   maps_url: string | null;
   lat: number | null;
@@ -38,8 +41,8 @@ export const onRequestGet = async (context: AdminContext): Promise<Response> => 
   try {
     const row = await context.env.DB.prepare(
       `SELECT
-        id, tipo, titulo, descricao, categoria_id, subcategoria_id,
-        endereco, maps_url, lat, lng, inicio, fim, preco, link_externo,
+        id, tipo, titulo, slug, descricao, texto_longo, categoria_id, subcategoria_id,
+        local_nome, endereco, maps_url, lat, lng, inicio, fim, preco, link_externo,
         foto_key, status, criado_em, atualizado_em
       FROM itens WHERE id = ?`
     )
@@ -78,7 +81,7 @@ export const onRequestPut = async (context: AdminContext): Promise<Response> => 
       return errorResponse('nao_encontrado', 404);
     }
 
-    const validated = await validateItemPayload(body.data, context.env);
+    const validated = await validateItemPayload(body.data, context.env, { excludeId: id });
     if (!validated.ok) {
       return errorResponse('validacao', 400, { campos: validated.campos });
     }
@@ -88,9 +91,12 @@ export const onRequestPut = async (context: AdminContext): Promise<Response> => 
       `UPDATE itens SET
         tipo = ?,
         titulo = ?,
+        slug = ?,
         descricao = ?,
+        texto_longo = ?,
         categoria_id = ?,
         subcategoria_id = ?,
+        local_nome = ?,
         endereco = ?,
         maps_url = ?,
         lat = ?,
@@ -107,9 +113,12 @@ export const onRequestPut = async (context: AdminContext): Promise<Response> => 
       .bind(
         v.tipo,
         v.titulo,
+        v.slug,
         v.descricao,
+        v.texto_longo,
         v.categoria_id,
         v.subcategoria_id,
+        v.local_nome,
         v.endereco,
         v.maps_url,
         v.lat,
@@ -131,8 +140,8 @@ export const onRequestPut = async (context: AdminContext): Promise<Response> => 
 
     const updated = await context.env.DB.prepare(
       `SELECT
-        id, tipo, titulo, descricao, categoria_id, subcategoria_id,
-        endereco, maps_url, lat, lng, inicio, fim, preco, link_externo,
+        id, tipo, titulo, slug, descricao, texto_longo, categoria_id, subcategoria_id,
+        local_nome, endereco, maps_url, lat, lng, inicio, fim, preco, link_externo,
         foto_key, status, criado_em, atualizado_em
       FROM itens WHERE id = ?`
     )

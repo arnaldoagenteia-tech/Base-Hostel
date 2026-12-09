@@ -15,6 +15,7 @@ interface GuiaRow {
   id: number;
   tipo: 'lugar' | 'evento' | 'passeio';
   titulo: string;
+  slug: string | null;
   descricao: string | null;
   categoria_nome: string;
   categoria_slug: string;
@@ -162,6 +163,7 @@ export const onRequestGet = async (context: {
         i.id,
         i.tipo,
         i.titulo,
+        i.slug,
         i.descricao,
         c.nome AS categoria_nome,
         c.slug AS categoria_slug,
@@ -192,6 +194,7 @@ export const onRequestGet = async (context: {
       id: row.id,
       tipo: row.tipo,
       titulo: row.titulo,
+      slug: row.slug ?? null,
       descricao: row.descricao ?? null,
       categoria: {
         nome: row.categoria_nome,

@@ -20,6 +20,18 @@ const TIPOS: { id: ItemTipo; label: string }[] = [
   { id: 'passeio', label: 'Passeio' },
 ];
 
+function slugify(input: string): string {
+  return input
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 80)
+    .replace(/-+$/, '');
+}
+
 export const ItemForm: React.FC<ItemFormProps> = ({
   item,
   categorias,
@@ -31,13 +43,17 @@ export const ItemForm: React.FC<ItemFormProps> = ({
   const isEditing = Boolean(item);
   const [tipo, setTipo] = useState<ItemTipo>(item?.tipo ?? 'lugar');
   const [titulo, setTitulo] = useState(item?.titulo ?? '');
+  const [slug, setSlug] = useState(item?.slug ?? '');
+  const [slugManual, setSlugManual] = useState(Boolean(item?.slug));
   const [descricao, setDescricao] = useState(item?.descricao ?? '');
+  const [textoLongo, setTextoLongo] = useState(item?.texto_longo ?? '');
   const [categoriaId, setCategoriaId] = useState<string>(
     item?.categoria_id ? String(item.categoria_id) : categorias[0]?.id ? String(categorias[0].id) : ''
   );
   const [subcategoriaId, setSubcategoriaId] = useState<string>(
     item?.subcategoria_id ? String(item.subcategoria_id) : ''
   );
+  const [localNome, setLocalNome] = useState(item?.local_nome ?? '');
   const [endereco, setEndereco] = useState(item?.endereco ?? '');
   const [mapsUrl, setMapsUrl] = useState(item?.maps_url ?? '');
   const [preco, setPreco] = useState(item?.preco ?? '');
@@ -147,9 +163,12 @@ export const ItemForm: React.FC<ItemFormProps> = ({
     const payload: ItemPayload = {
       tipo,
       titulo: titulo.trim(),
+      slug: slug.trim().toLowerCase(),
       descricao: descricao.trim() || null,
+      texto_longo: textoLongo.trim() || null,
       categoria_id: Number(categoriaId),
       subcategoria_id: subcategoriaId ? Number(subcategoriaId) : null,
+      local_nome: localNome.trim() || null,
       endereco: endereco.trim() || null,
       maps_url: mapsUrl.trim() || null,
       inicio: tipo === 'lugar' ? null : localInputToBelemIso(inicio),
@@ -283,13 +302,46 @@ export const ItemForm: React.FC<ItemFormProps> = ({
             value={titulo}
             maxLength={120}
             onChange={(e) => {
-              setTitulo(e.target.value);
+              const nextTitulo = e.target.value;
+              setTitulo(nextTitulo);
+              if (!slugManual) {
+                setSlug(slugify(nextTitulo));
+              }
               markDirty();
             }}
             placeholder="Ex.: Roda de Carimbó na Cidade Velha"
             className="w-full min-h-[44px] px-3.5 rounded-xl border border-base-border text-sm bg-white"
           />
           {fieldErrors.titulo && <p className="mt-1.5 text-xs text-red-600">{fieldErrors.titulo}</p>}
+        </div>
+
+        {/* Slug (URL da página) */}
+        <div>
+          <label htmlFor="admin-slug" className="block text-sm font-semibold text-[#2B2B2B] mb-1">
+            Slug (endereço da página) *
+          </label>
+          <p className="text-xs text-base-text-muted mb-1.5 break-all">
+            URL: <span className="font-mono text-[#2B2B2B]">basehostel.com.br/o-que-fazer/{slug || 'seu-slug'}</span>
+          </p>
+          <input
+            id="admin-slug"
+            type="text"
+            value={slug}
+            maxLength={80}
+            onChange={(e) => {
+              setSlugManual(true);
+              setSlug(e.target.value.toLowerCase());
+              markDirty();
+            }}
+            placeholder="ex: mangal-das-garcas"
+            className="w-full min-h-[44px] px-3.5 rounded-xl border border-base-border text-sm font-mono bg-white"
+          />
+          {isEditing && item?.slug && (
+            <p className="mt-1 text-xs text-base-text-muted">
+              Atenção: alterar o slug de um item já salvo muda a URL pública da página.
+            </p>
+          )}
+          {fieldErrors.slug && <p className="mt-1.5 text-xs text-red-600">{fieldErrors.slug}</p>}
         </div>
 
         {/* Descrição */}
@@ -314,6 +366,34 @@ export const ItemForm: React.FC<ItemFormProps> = ({
           />
           {fieldErrors.descricao && (
             <p className="mt-1.5 text-xs text-red-600">{fieldErrors.descricao}</p>
+          )}
+        </div>
+
+        {/* Texto longo (página do item) */}
+        <div>
+          <div className="flex items-center justify-between mb-1.5">
+            <label htmlFor="admin-texto-longo" className="text-sm font-semibold text-[#2B2B2B]">
+              Texto completo da página (opcional)
+            </label>
+            <span
+              className={`text-xs ${textoLongo.length > 5000 ? 'text-red-600 font-semibold' : 'text-base-text-muted'}`}
+            >
+              {textoLongo.length}/5000
+            </span>
+          </div>
+          <textarea
+            id="admin-texto-longo"
+            rows={5}
+            value={textoLongo}
+            onChange={(e) => {
+              setTextoLongo(e.target.value);
+              markDirty();
+            }}
+            placeholder="Dicas extras, como chegar saindo do Base Hostel, melhores horários e o que esperar..."
+            className="w-full p-3.5 rounded-xl border border-base-border text-sm bg-white resize-y"
+          />
+          {fieldErrors.texto_longo && (
+            <p className="mt-1.5 text-xs text-red-600">{fieldErrors.texto_longo}</p>
           )}
         </div>
 
@@ -455,6 +535,28 @@ export const ItemForm: React.FC<ItemFormProps> = ({
             </div>
           </div>
         )}
+
+        {/* Nome do local */}
+        <div>
+          <label htmlFor="admin-local-nome" className="block text-sm font-semibold text-[#2B2B2B] mb-1.5">
+            Nome do local / espaço (opcional)
+          </label>
+          <input
+            id="admin-local-nome"
+            type="text"
+            maxLength={120}
+            value={localNome}
+            onChange={(e) => {
+              setLocalNome(e.target.value);
+              markDirty();
+            }}
+            placeholder="Ex.: Theatro da Paz, Estação das Docas"
+            className="w-full min-h-[44px] px-3.5 rounded-xl border border-base-border text-sm bg-white"
+          />
+          {fieldErrors.local_nome && (
+            <p className="mt-1.5 text-xs text-red-600">{fieldErrors.local_nome}</p>
+          )}
+        </div>
 
         {/* Endereço e Preço */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

@@ -5,9 +5,12 @@ interface AdminItemRow {
   id: number;
   tipo: string;
   titulo: string;
+  slug: string | null;
   descricao: string | null;
+  texto_longo: string | null;
   categoria_id: number;
   subcategoria_id: number | null;
+  local_nome: string | null;
   endereco: string | null;
   maps_url: string | null;
   lat: number | null;
@@ -61,8 +64,8 @@ export const onRequestGet = async (context: AdminContext): Promise<Response> => 
     const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
     const sql = `
       SELECT
-        id, tipo, titulo, descricao, categoria_id, subcategoria_id,
-        endereco, maps_url, lat, lng, inicio, fim, preco, link_externo,
+        id, tipo, titulo, slug, descricao, texto_longo, categoria_id, subcategoria_id,
+        local_nome, endereco, maps_url, lat, lng, inicio, fim, preco, link_externo,
         foto_key, status, criado_em, atualizado_em
       FROM itens
       ${whereClause}
@@ -96,17 +99,20 @@ export const onRequestPost = async (context: AdminContext): Promise<Response> =>
     const v = validated.value;
     const result = await context.env.DB.prepare(
       `INSERT INTO itens (
-        tipo, titulo, descricao, categoria_id, subcategoria_id,
-        endereco, maps_url, lat, lng, inicio, fim, preco,
+        tipo, titulo, slug, descricao, texto_longo, categoria_id, subcategoria_id,
+        local_nome, endereco, maps_url, lat, lng, inicio, fim, preco,
         link_externo, foto_key, status
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     )
       .bind(
         v.tipo,
         v.titulo,
+        v.slug,
         v.descricao,
+        v.texto_longo,
         v.categoria_id,
         v.subcategoria_id,
+        v.local_nome,
         v.endereco,
         v.maps_url,
         v.lat,
@@ -123,8 +129,8 @@ export const onRequestPost = async (context: AdminContext): Promise<Response> =>
     const id = result.meta?.last_row_id;
     const created = await context.env.DB.prepare(
       `SELECT
-        id, tipo, titulo, descricao, categoria_id, subcategoria_id,
-        endereco, maps_url, lat, lng, inicio, fim, preco, link_externo,
+        id, tipo, titulo, slug, descricao, texto_longo, categoria_id, subcategoria_id,
+        local_nome, endereco, maps_url, lat, lng, inicio, fim, preco, link_externo,
         foto_key, status, criado_em, atualizado_em
       FROM itens WHERE id = ?`
     )

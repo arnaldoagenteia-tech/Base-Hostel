@@ -21,9 +21,12 @@ export interface AdminItem {
   id: number;
   tipo: ItemTipo;
   titulo: string;
+  slug: string | null;
   descricao: string | null;
+  texto_longo: string | null;
   categoria_id: number;
   subcategoria_id: number | null;
+  local_nome: string | null;
   endereco: string | null;
   maps_url: string | null;
   lat: number | null;
@@ -42,9 +45,12 @@ export interface AdminItem {
 export interface ItemPayload {
   tipo: ItemTipo;
   titulo: string;
+  slug: string;
   descricao: string | null;
+  texto_longo: string | null;
   categoria_id: number;
   subcategoria_id: number | null;
+  local_nome: string | null;
   endereco: string | null;
   maps_url: string | null;
   inicio: string | null;
