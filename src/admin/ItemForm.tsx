@@ -318,7 +318,7 @@ export const ItemForm: React.FC<ItemFormProps> = ({
         {/* Slug (URL da página) */}
         <div>
           <label htmlFor="admin-slug" className="block text-sm font-semibold text-[#2B2B2B] mb-1">
-            Slug (endereço da página) *
+            Endereço da página (gerado automaticamente) *
           </label>
           <p className="text-xs text-base-text-muted mb-1.5 break-all">
             URL: <span className="font-mono text-[#2B2B2B]">basehostel.com.br/o-que-fazer/{slug || 'seu-slug'}</span>
