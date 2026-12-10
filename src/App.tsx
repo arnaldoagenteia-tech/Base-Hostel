@@ -480,10 +480,10 @@ const Amenities = () => {
 
   const list = [
     { icon: Wifi, title: "Wi-Fi Gratuito", desc: "Conexão rápida em todas as áreas" },
-    { icon: Coffee, title: "Café da Manhã", desc: "Para começar bem o dia" },
+    { icon: Coffee, title: "Café da manhã", desc: "Servido das 7h às 10h · à parte" },
     { icon: Utensils, title: "Cozinha & Áreas Comuns", desc: "Espaço amplo em casarão restaurado" },
     { icon: MapPin, title: "Batista Campos", desc: "Coração cultural e histórico de Belém" },
-    { icon: WashingMachine, title: "Lavanderia", desc: "Para lavar suas roupas durante a estadia" },
+    { icon: WashingMachine, title: "Lavanderia paga", desc: "Para lavar suas roupas durante a estadia" },
     { icon: AirVent, title: "Ar-condicionado", desc: "Quartos climatizados para o calor de Belém" },
   ];
 

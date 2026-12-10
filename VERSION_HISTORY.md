@@ -8,6 +8,7 @@ Documento oficial de versionamento e registro de mudanças (*Changelog*) do proj
 
 | Versão | Data | Commit | Descrição Principal |
 |---|---|---|---|
+| **v2.4.1** | 09/12/2026 | `fase-11` | Fase 11 (Parte A) — Informações confirmadas pelo cliente: cards Café da manhã (`7h às 10h · à parte`) e Lavanderia paga, horário de recepção (`7h às 19h`) em `termos.html` e `priceRange` no JSON-LD `Hostel` |
 | **v2.4.0** | 09/12/2026 | `02465e7` | Fase 10-G — SEO do Guia "O que fazer" (páginas SSR por dica e categoria, JSON-LD `Event`/`TouristAttraction`/`BreadcrumbList`/`ItemList`, sitemap dinâmico `/sitemap-guia.xml`, categoria Temporada, evento anual e novos campos no `/admin`) |
 | **v2.3.1** | 09/12/2026 | `f9f981e` | Ajustes de copy no Hero/rodapé/meta (`fda0f0f`, `63a1fa4`) e cards de comodidades (Lavanderia, Ar-condicionado em grid 3×2 e Café da Manhã sem "incluso") |
 | **v2.3.0** | 08/12/2026 | `a065e04` | Fase 9 — SEO Técnico (`404.html`, canonical, Open Graph/Twitter Card, imagem OG 1200×630, `sitemap.xml`, `robots.txt`, JSON-LD `Hostel` e proteção `pages.dev`) |
@@ -29,6 +30,16 @@ Documento oficial de versionamento e registro de mudanças (*Changelog*) do proj
 ---
 
 ## 🚀 Detalhamento por Versão
+
+### [v2.4.1] — 2026-12-09
+#### ✅ Fase 11 (Parte A) — Informações confirmadas pelo cliente
+- **Cards de Comodidades (`src/App.tsx`):**
+  - **Café da manhã:** atualizado para `"Servido das 7h às 10h · à parte"` (ícone `Coffee`, sem valores).
+  - **Lavanderia paga:** título ajustado sem valores, mantendo o grid 3×2 alinhado (6 cards).
+- **Horário de Recepção (`public/termos.html`):**
+  - Adicionado na seção `3. Horários de Check-in e Check-out`: `"Recepção das 7h às 19h. Chegadas fora desse horário: combine antes com a equipe pelo WhatsApp."`
+- **Dados Estruturados (`index.html`):**
+  - Adicionado `"priceRange": "R$ 95 – R$ 150"` no JSON-LD `Hostel` (validado).
 
 ### [v2.4.0] — 2026-12-09
 #### 🗺️ Fase 10-G — SEO do Guia "O que fazer" (`cb1c377`, `c1395e5`, `a56e433`, `562ac45`, `02465e7`)
