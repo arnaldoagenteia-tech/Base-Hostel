@@ -8,7 +8,8 @@ Documento oficial de versionamento e registro de mudanças (*Changelog*) do proj
 
 | Versão | Data | Commit | Descrição Principal |
 |---|---|---|---|
-| **v2.4.1** | 09/12/2026 | `fase-11` | Fase 11 (Parte A) — Informações confirmadas pelo cliente: cards Café da manhã (`7h às 10h · à parte`) e Lavanderia paga, horário de recepção (`7h às 19h`) em `termos.html` e `priceRange` no JSON-LD `Hostel` |
+| **v2.4.2** | 09/12/2026 | `avaliacoes-visual` | Nova apresentação da seção de avaliações do Google (dados em `src/data/avaliacoes.ts`, nota 5,0 em destaque, selo "AVALIAÇÕES NO GOOGLE", carrossel por toque no celular, CTAs "Avaliar no Google" e "Ver todas no Google") + pergunta de check-in/recepção no FAQ |
+| **v2.4.1** | 09/12/2026 | `c3b2e33` | Fase 11 (Parte A) — Informações confirmadas pelo cliente: cards Café da manhã (`7h às 10h · à parte`) e Lavanderia paga, horário de recepção (`7h às 19h`) em `termos.html` e `priceRange` no JSON-LD `Hostel` |
 | **v2.4.0** | 09/12/2026 | `02465e7` | Fase 10-G — SEO do Guia "O que fazer" (páginas SSR por dica e categoria, JSON-LD `Event`/`TouristAttraction`/`BreadcrumbList`/`ItemList`, sitemap dinâmico `/sitemap-guia.xml`, categoria Temporada, evento anual e novos campos no `/admin`) |
 | **v2.3.1** | 09/12/2026 | `f9f981e` | Ajustes de copy no Hero/rodapé/meta (`fda0f0f`, `63a1fa4`) e cards de comodidades (Lavanderia, Ar-condicionado em grid 3×2 e Café da Manhã sem "incluso") |
 | **v2.3.0** | 08/12/2026 | `a065e04` | Fase 9 — SEO Técnico (`404.html`, canonical, Open Graph/Twitter Card, imagem OG 1200×630, `sitemap.xml`, `robots.txt`, JSON-LD `Hostel` e proteção `pages.dev`) |
@@ -30,6 +31,17 @@ Documento oficial de versionamento e registro de mudanças (*Changelog*) do proj
 ---
 
 ## 🚀 Detalhamento por Versão
+
+### [v2.4.2] — 2026-12-09
+#### ⭐ Avaliações do Google (Visual) + FAQ de Recepção
+- **Dados centralizados (`src/data/avaliacoes.ts`):**
+  - Extraídos nota (`5,0`), total (`32`), data de referência (`nov/2026`), links do Google e lista `REVIEWS_GOOGLE` para facilitar futuras atualizações.
+- **Seção de Avaliações (`src/components/GoogleReviewsSection.tsx`):**
+  - Selo atualizado para **"AVALIAÇÕES NO GOOGLE"**; topo com nota **5,0** em destaque, 5 estrelas, selo/ícone SVG inline do Google e **"32 avaliações no Google"**.
+  - Dois CTAs acessíveis: **"Avaliar no Google"** (`click_avaliar_google`) e **"Ver todas no Google"** (`click_avaliacoes_google`).
+  - Comentários em carrossel horizontal com `scroll-snap` no celular e grid responsivo no desktop, sem bibliotecas ou scripts de terceiros.
+- **FAQ da Home (`src/App.tsx`):**
+  - Adicionada a pergunta `"Qual o horário de check-in e da recepção?"` com horários de check-in (14h), check-out (12h) e recepção (7h às 19h, com orientação via WhatsApp fora desse horário).
 
 ### [v2.4.1] — 2026-12-09
 #### ✅ Fase 11 (Parte A) — Informações confirmadas pelo cliente

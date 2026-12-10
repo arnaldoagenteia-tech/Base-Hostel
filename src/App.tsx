@@ -729,6 +729,10 @@ const FAQ = () => {
       q: "Quais tipos de quartos estão disponíveis?", 
       a: "Temos dormitórios compartilhados femininos e mistos, além de quartos privativos e quartos para famílias." 
     },
+    {
+      q: "Qual o horário de check-in e da recepção?",
+      a: "Check-in a partir das 14h e check-out até 12h. A recepção funciona das 7h às 19h; se for chegar fora desse horário, combine antes com a equipe pelo WhatsApp."
+    },
     { 
       q: "Como faço para consultar valores e reservar?", 
       a: "Clique no botão 'RESERVAR' ou 'VER DISPONIBILIDADE' para ser direcionado ao nosso motor oficial de reservas HQBeds com disponibilidade e tarifas em tempo real." 
