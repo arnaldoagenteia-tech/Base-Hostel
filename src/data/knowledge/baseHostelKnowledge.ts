@@ -49,7 +49,7 @@ export const BASE_HOSTEL_KNOWLEDGE: KnowledgeChunk[] = [
     id: "comodidades-001",
     category: "COMODIDADES",
     title: "Comodidades e Estrutura",
-    content: "O hostel oferece: ar-condicionado em todas as acomodações, Wi-Fi gratuito de alta velocidade em todas as áreas, café da manhã opcional (pago à parte, R$ 25 por pessoa/dia, servido das 7h às 10h, não incluso na diária), cozinha compartilhada totalmente equipada para preparar refeições, amplas áreas comuns e de convivência, e lockers individuais nos dormitórios compartilhados.",
+    content: "O hostel oferece: ar-condicionado em todas as acomodações, Wi-Fi gratuito de alta velocidade em todas as áreas, café da manhã opcional (pago à parte, R$ 25 por pessoa/dia, servido das 7h30 às 10h, não incluso na diária), cozinha compartilhada totalmente equipada para preparar refeições, amplas áreas comuns e de convivência, e lockers individuais nos dormitórios compartilhados.",
     keywords: ["comodidades", "servicos", "serviços", "cafe", "café", "cafe da manha", "café da manhã", "ar condicionado", "ar-condicionado", "climatizado", "wifi", "wi-fi", "internet", "cozinha", "cozinha compartilhada", "geladeira", "locker", "lockers", "armario", "armário"]
   },
   {
@@ -84,7 +84,7 @@ export const BASE_HOSTEL_KNOWLEDGE: KnowledgeChunk[] = [
     id: "faq-001",
     category: "FAQ",
     title: "Perguntas Frequentes",
-    content: "O Base Hostel aceita viajantes individuais, grupos e famílias. Possui ambientes seguros e preparados com Wi-Fi, ar-condicionado e café da manhã opcional (pago à parte, R$ 25 por pessoa/dia, servido das 7h às 10h) no coração de Belém.",
+    content: "O Base Hostel aceita viajantes individuais, grupos e famílias. Possui ambientes seguros e preparados com Wi-Fi, ar-condicionado e café da manhã opcional (pago à parte, R$ 25 por pessoa/dia, servido das 7h30 às 10h) no coração de Belém.",
     keywords: ["faq", "perguntas", "duvidas frequentes", "dúvidas frequentes", "grupo", "grupos", "individual", "sozinho", "mochileiro"]
   }
 ];

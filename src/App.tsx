@@ -322,7 +322,7 @@ const About = () => {
                 O Base Hostel está localizado no coração de Belém, em um casarão amplo e restaurado, pensado para oferecer o equilíbrio perfeito entre convivência, história e descanso.
               </p>
               <p>
-                Oferecemos dormitórios compartilhados femininos e mistos, além de quartos privativos e familiar. Conte com ar-condicionado, Wi-Fi gratuito, café da manhã opcional (pago à parte, das 7h às 10h) e áreas comuns feitas para trocar experiências com viajantes do mundo todo.
+                Oferecemos dormitórios compartilhados femininos e mistos, além de quartos privativos e familiar. Conte com ar-condicionado, Wi-Fi gratuito, café da manhã opcional (pago à parte, das 7h30 às 10h) e áreas comuns feitas para trocar experiências com viajantes do mundo todo.
               </p>
             </div>
             <div className="flex gap-4 pt-2">
@@ -480,7 +480,7 @@ const Amenities = () => {
 
   const list = [
     { icon: Wifi, title: "Wi-Fi Gratuito", desc: "Conexão rápida em todas as áreas" },
-    { icon: Coffee, title: "Café da manhã", desc: "R$ 25 por pessoa/dia · servido das 7h às 10h · não incluso na diária" },
+    { icon: Coffee, title: "Café da manhã", desc: "R$ 25 por pessoa/dia · servido das 7h30 às 10h · não incluso na diária" },
     { icon: Utensils, title: "Cozinha & Áreas Comuns", desc: "Espaço amplo em casarão restaurado" },
     { icon: MapPin, title: "Batista Campos", desc: "Coração cultural e histórico de Belém" },
     { icon: WashingMachine, title: "Lavanderia paga", desc: "Para lavar suas roupas durante a estadia" },
@@ -723,7 +723,7 @@ const FAQ = () => {
     },
     { 
       q: "O café da manhã está incluso na diária?", 
-      a: "Não. O café da manhã é opcional e custa R$ 25 por pessoa/dia, servido das 7h às 10h. É só avisar na recepção." 
+      a: "Não. O café da manhã é opcional e custa R$ 25 por pessoa/dia, servido das 7h30 às 10h. É só avisar na recepção." 
     },
     { 
       q: "O hostel tem ar-condicionado e Wi-Fi?", 

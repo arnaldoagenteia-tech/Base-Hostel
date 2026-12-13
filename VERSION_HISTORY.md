@@ -8,7 +8,8 @@ Documento oficial de versionamento e registro de mudanças (*Changelog*) do proj
 
 | Versão | Data | Commit | Descrição Principal |
 |---|---|---|---|
-| **v2.4.3** | 13/12/2026 | `fix-cafe` | Correção urgente do café da manhã: explicitado como opcional e pago à parte (`R$ 25 por pessoa/dia`, `7h às 10h`, não incluso na diária) no card de comodidades, texto de apresentação, FAQ e `baseHostelKnowledge.ts`; removido dos cards de acomodações |
+| **v2.4.4** | 13/12/2026 | `cafe-horario` | Atualização do horário do café da manhã de `7h às 10h` para `7h30 às 10h` em `src/App.tsx` (apresentação, comodidades e FAQ) e `src/data/knowledge/baseHostelKnowledge.ts` |
+| **v2.4.3** | 13/12/2026 | `2a169e2` | Correção urgente do café da manhã: explicitado como opcional e pago à parte (`R$ 25 por pessoa/dia`, `7h às 10h`, não incluso na diária) no card de comodidades, texto de apresentação, FAQ e `baseHostelKnowledge.ts`; removido dos cards de acomodações |
 | **v2.4.2** | 09/12/2026 | `6157ea8` | Nova apresentação da seção de avaliações do Google (dados em `src/data/avaliacoes.ts`, nota 5,0 em destaque, selo "AVALIAÇÕES NO GOOGLE", carrossel por toque no celular, CTAs "Avaliar no Google" e "Ver todas no Google") + pergunta de check-in/recepção no FAQ |
 | **v2.4.1** | 09/12/2026 | `c3b2e33` | Fase 11 (Parte A) — Informações confirmadas pelo cliente: cards Café da manhã (`7h às 10h · à parte`) e Lavanderia paga, horário de recepção (`7h às 19h`) em `termos.html` e `priceRange` no JSON-LD `Hostel` |
 | **v2.4.0** | 09/12/2026 | `02465e7` | Fase 10-G — SEO do Guia "O que fazer" (páginas SSR por dica e categoria, JSON-LD `Event`/`TouristAttraction`/`BreadcrumbList`/`ItemList`, sitemap dinâmico `/sitemap-guia.xml`, categoria Temporada, evento anual e novos campos no `/admin`) |
@@ -32,6 +33,10 @@ Documento oficial de versionamento e registro de mudanças (*Changelog*) do proj
 ---
 
 ## 🚀 Detalhamento por Versão
+
+### [v2.4.4] — 2026-12-13
+#### ⏰ Horário do Café da Manhã (`7h30 às 10h`)
+- Atualizado o horário do café da manhã de `7h às 10h` para `7h30 às 10h` (mantendo `R$ 25 por pessoa/dia`, não incluso na diária) no texto de apresentação, card de comodidades e FAQ em `src/App.tsx`, além de `src/data/knowledge/baseHostelKnowledge.ts`.
 
 ### [v2.4.3] — 2026-12-13
 #### ☕ Correção de Informação — Café da Manhã Pago à Parte
