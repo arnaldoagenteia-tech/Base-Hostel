@@ -8,7 +8,8 @@ Documento oficial de versionamento e registro de mudanças (*Changelog*) do proj
 
 | Versão | Data | Commit | Descrição Principal |
 |---|---|---|---|
-| **v2.4.4** | 13/12/2026 | `cafe-horario` | Atualização do horário do café da manhã de `7h às 10h` para `7h30 às 10h` em `src/App.tsx` (apresentação, comodidades e FAQ) e `src/data/knowledge/baseHostelKnowledge.ts` |
+| **v2.4.5** | 13/12/2026 | `6ebb8d9` | Galeria "Viva a Experiência Base" expandida de 4 para 8 fotos reais com variantes responsivas (`640w`/`1024w`/`1600w`), grid 4×2 no desktop, carrossel `scroll-snap` no celular e Lighthouse Mobile 97 (`CLS 0`) |
+| **v2.4.4** | 13/12/2026 | `a4ede34` | Atualização do horário do café da manhã de `7h às 10h` para `7h30 às 10h` em `src/App.tsx` (apresentação, comodidades e FAQ) e `src/data/knowledge/baseHostelKnowledge.ts` |
 | **v2.4.3** | 13/12/2026 | `2a169e2` | Correção urgente do café da manhã: explicitado como opcional e pago à parte (`R$ 25 por pessoa/dia`, `7h às 10h`, não incluso na diária) no card de comodidades, texto de apresentação, FAQ e `baseHostelKnowledge.ts`; removido dos cards de acomodações |
 | **v2.4.2** | 09/12/2026 | `6157ea8` | Nova apresentação da seção de avaliações do Google (dados em `src/data/avaliacoes.ts`, nota 5,0 em destaque, selo "AVALIAÇÕES NO GOOGLE", carrossel por toque no celular, CTAs "Avaliar no Google" e "Ver todas no Google") + pergunta de check-in/recepção no FAQ |
 | **v2.4.1** | 09/12/2026 | `c3b2e33` | Fase 11 (Parte A) — Informações confirmadas pelo cliente: cards Café da manhã (`7h às 10h · à parte`) e Lavanderia paga, horário de recepção (`7h às 19h`) em `termos.html` e `priceRange` no JSON-LD `Hostel` |
@@ -33,6 +34,15 @@ Documento oficial de versionamento e registro de mudanças (*Changelog*) do proj
 ---
 
 ## 🚀 Detalhamento por Versão
+
+### [v2.4.5] — 2026-12-13
+#### 🖼️ Galeria "Viva a Experiência Base" — 8 Fotos Reais (`6ebb8d9`)
+- **Novas fotos e variantes (`src/assets/images/reais/`, `scripts/gerar-variantes.mjs`, `src/lib/responsiveImages.ts`):**
+  - Adicionadas `recepcao.webp`, `cozinha-completa.webp`, `quarto-luz-leitura.webp` e `vestiario-chuveiros.webp` (`1200×1600`) e geradas variantes responsivas `640w`/`1024w`/`1600w` para elas e para `lockers`, `vestiario` e `recepcao-escada`.
+- **Galeria (`src/App.tsx`):**
+  - Expandida de 4 para 8 fotos na ordem: *Sala de estar*, *Cozinha compartilhada*, *Quartos*, *Pátio*, *Guarda-volumes*, *Vestiário*, *Recepção* e *Pátio à noite*, com legendas sobrepostas, `alt` descritivos em português, `srcSet`/`sizes`, `loading="lazy"` e `aspect-[4/3]`.
+  - Desktop em grid equilibrado `4×2` (`md:grid-cols-2 lg:grid-cols-4`) e celular em carrossel horizontal nativo com `scroll-snap`.
+  - Performance mobile validada no preview Cloudflare Pages: **97** (`LCP 2,3–2,4 s`, `CLS 0`).
 
 ### [v2.4.4] — 2026-12-13
 #### ⏰ Horário do Café da Manhã (`7h30 às 10h`)
