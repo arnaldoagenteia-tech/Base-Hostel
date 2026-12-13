@@ -322,7 +322,7 @@ const About = () => {
                 O Base Hostel está localizado no coração de Belém, em um casarão amplo e restaurado, pensado para oferecer o equilíbrio perfeito entre convivência, história e descanso.
               </p>
               <p>
-                Oferecemos dormitórios compartilhados femininos e mistos, além de quartos privativos e familiar. Conte com ar-condicionado, Wi-Fi gratuito, café da manhã delicioso e áreas comuns feitas para trocar experiências com viajantes do mundo todo.
+                Oferecemos dormitórios compartilhados femininos e mistos, além de quartos privativos e familiar. Conte com ar-condicionado, Wi-Fi gratuito, café da manhã opcional (pago à parte, das 7h às 10h) e áreas comuns feitas para trocar experiências com viajantes do mundo todo.
               </p>
             </div>
             <div className="flex gap-4 pt-2">
@@ -420,7 +420,7 @@ const Accommodations = () => {
       img: IMAGES.quartoColetivo,
       alt: "Quarto coletivo com beliches de madeira no Base Hostel",
       capacity: "8",
-      features: ["Ar-condicionado", "Locker individual", "Wi-Fi Gratuito", "Café da Manhã"]
+      features: ["Ar-condicionado", "Locker individual", "Wi-Fi Gratuito"]
     },
     {
       title: "Dormitório Feminino",
@@ -435,7 +435,7 @@ const Accommodations = () => {
       img: IMAGES.camaDetalhe,
       alt: "Roupa de cama do Base Hostel",
       capacity: "2",
-      features: ["Privacidade total", "Cama de Casal", "Ar-condicionado", "Café da Manhã"]
+      features: ["Privacidade total", "Cama de Casal", "Ar-condicionado"]
     },
     {
       // TODO: trocar por foto real do quarto privativo/familiar quando o Jorge enviar
@@ -443,7 +443,7 @@ const Accommodations = () => {
       img: IMAGES.quartoCamasFerro,
       alt: "Beliches com estrutura de ferro no Base Hostel",
       capacity: "4",
-      features: ["Espaço para famílias", "Ar-condicionado", "Wi-Fi Gratuito", "Café da Manhã"]
+      features: ["Espaço para famílias", "Ar-condicionado", "Wi-Fi Gratuito"]
     }
   ];
 
@@ -480,7 +480,7 @@ const Amenities = () => {
 
   const list = [
     { icon: Wifi, title: "Wi-Fi Gratuito", desc: "Conexão rápida em todas as áreas" },
-    { icon: Coffee, title: "Café da manhã", desc: "Servido das 7h às 10h · à parte" },
+    { icon: Coffee, title: "Café da manhã", desc: "R$ 25 por pessoa/dia · servido das 7h às 10h · não incluso na diária" },
     { icon: Utensils, title: "Cozinha & Áreas Comuns", desc: "Espaço amplo em casarão restaurado" },
     { icon: MapPin, title: "Batista Campos", desc: "Coração cultural e histórico de Belém" },
     { icon: WashingMachine, title: "Lavanderia paga", desc: "Para lavar suas roupas durante a estadia" },
@@ -722,8 +722,12 @@ const FAQ = () => {
       a: "Estamos localizados na Rua Gama Abreu, 138 - Batista Campos, Belém - PA. Uma localização privilegiada perto do Theatro da Paz, Estação das Docas, Ver-o-Peso e Basílica de Nazaré." 
     },
     { 
-      q: "O hostel oferece café da manhã e ar-condicionado?", 
-      a: "Sim! Oferecemos café da manhã, ar-condicionado em todas as acomodações, Wi-Fi gratuito e áreas comuns completas." 
+      q: "O café da manhã está incluso na diária?", 
+      a: "Não. O café da manhã é opcional e custa R$ 25 por pessoa/dia, servido das 7h às 10h. É só avisar na recepção." 
+    },
+    { 
+      q: "O hostel tem ar-condicionado e Wi-Fi?", 
+      a: "Sim! Todas as acomodações contam com ar-condicionado, Wi-Fi gratuito e áreas comuns completas." 
     },
     { 
       q: "Quais tipos de quartos estão disponíveis?", 

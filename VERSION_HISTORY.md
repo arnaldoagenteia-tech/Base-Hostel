@@ -8,7 +8,8 @@ Documento oficial de versionamento e registro de mudanças (*Changelog*) do proj
 
 | Versão | Data | Commit | Descrição Principal |
 |---|---|---|---|
-| **v2.4.2** | 09/12/2026 | `avaliacoes-visual` | Nova apresentação da seção de avaliações do Google (dados em `src/data/avaliacoes.ts`, nota 5,0 em destaque, selo "AVALIAÇÕES NO GOOGLE", carrossel por toque no celular, CTAs "Avaliar no Google" e "Ver todas no Google") + pergunta de check-in/recepção no FAQ |
+| **v2.4.3** | 13/12/2026 | `fix-cafe` | Correção urgente do café da manhã: explicitado como opcional e pago à parte (`R$ 25 por pessoa/dia`, `7h às 10h`, não incluso na diária) no card de comodidades, texto de apresentação, FAQ e `baseHostelKnowledge.ts`; removido dos cards de acomodações |
+| **v2.4.2** | 09/12/2026 | `6157ea8` | Nova apresentação da seção de avaliações do Google (dados em `src/data/avaliacoes.ts`, nota 5,0 em destaque, selo "AVALIAÇÕES NO GOOGLE", carrossel por toque no celular, CTAs "Avaliar no Google" e "Ver todas no Google") + pergunta de check-in/recepção no FAQ |
 | **v2.4.1** | 09/12/2026 | `c3b2e33` | Fase 11 (Parte A) — Informações confirmadas pelo cliente: cards Café da manhã (`7h às 10h · à parte`) e Lavanderia paga, horário de recepção (`7h às 19h`) em `termos.html` e `priceRange` no JSON-LD `Hostel` |
 | **v2.4.0** | 09/12/2026 | `02465e7` | Fase 10-G — SEO do Guia "O que fazer" (páginas SSR por dica e categoria, JSON-LD `Event`/`TouristAttraction`/`BreadcrumbList`/`ItemList`, sitemap dinâmico `/sitemap-guia.xml`, categoria Temporada, evento anual e novos campos no `/admin`) |
 | **v2.3.1** | 09/12/2026 | `f9f981e` | Ajustes de copy no Hero/rodapé/meta (`fda0f0f`, `63a1fa4`) e cards de comodidades (Lavanderia, Ar-condicionado em grid 3×2 e Café da Manhã sem "incluso") |
@@ -31,6 +32,19 @@ Documento oficial de versionamento e registro de mudanças (*Changelog*) do proj
 ---
 
 ## 🚀 Detalhamento por Versão
+
+### [v2.4.3] — 2026-12-13
+#### ☕ Correção de Informação — Café da Manhã Pago à Parte
+- **Card de Comodidades (`src/App.tsx`):**
+  - Atualizado para `"R$ 25 por pessoa/dia · servido das 7h às 10h · não incluso na diária"`.
+- **Cards de Acomodações e Apresentação (`src/App.tsx`):**
+  - Removido café da manhã da lista de `features` dos quartos Coletivo Misto, Privativo Casal e Familiar.
+  - Texto de apresentação ajustado para explicitar café da manhã opcional (pago à parte, das 7h às 10h).
+- **FAQ da Home (`src/App.tsx`):**
+  - Adicionada pergunta `"O café da manhã está incluso na diária?"` com resposta detalhada (`R$ 25 por pessoa/dia`, `7h às 10h`, opcional).
+  - Pergunta anterior ajustada para `"O hostel tem ar-condicionado e Wi-Fi?"`.
+- **Base de Conhecimento (`src/data/knowledge/baseHostelKnowledge.ts`):**
+  - Atualizadas as menções de café da manhã para o valor e horário corretos.
 
 ### [v2.4.2] — 2026-12-09
 #### ⭐ Avaliações do Google (Visual) + FAQ de Recepção
