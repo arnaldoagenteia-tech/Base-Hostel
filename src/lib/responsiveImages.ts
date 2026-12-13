@@ -38,6 +38,34 @@ import cozinha640 from '../assets/images/reais/variantes/cozinha-640w.webp';
 import cozinha1024 from '../assets/images/reais/variantes/cozinha-1024w.webp';
 import cozinha1600 from '../assets/images/reais/variantes/cozinha-1600w.webp';
 
+import lockers640 from '../assets/images/reais/variantes/lockers-640w.webp';
+import lockers1024 from '../assets/images/reais/variantes/lockers-1024w.webp';
+import lockers1600 from '../assets/images/reais/variantes/lockers-1600w.webp';
+
+import vestiario640 from '../assets/images/reais/variantes/vestiario-640w.webp';
+import vestiario1024 from '../assets/images/reais/variantes/vestiario-1024w.webp';
+import vestiario1600 from '../assets/images/reais/variantes/vestiario-1600w.webp';
+
+import recepcaoEscada640 from '../assets/images/reais/variantes/recepcao-escada-640w.webp';
+import recepcaoEscada1024 from '../assets/images/reais/variantes/recepcao-escada-1024w.webp';
+import recepcaoEscada1600 from '../assets/images/reais/variantes/recepcao-escada-1600w.webp';
+
+import recepcao640 from '../assets/images/reais/variantes/recepcao-640w.webp';
+import recepcao1024 from '../assets/images/reais/variantes/recepcao-1024w.webp';
+import recepcao1600 from '../assets/images/reais/variantes/recepcao-1600w.webp';
+
+import cozinhaCompleta640 from '../assets/images/reais/variantes/cozinha-completa-640w.webp';
+import cozinhaCompleta1024 from '../assets/images/reais/variantes/cozinha-completa-1024w.webp';
+import cozinhaCompleta1600 from '../assets/images/reais/variantes/cozinha-completa-1600w.webp';
+
+import quartoLuzLeitura640 from '../assets/images/reais/variantes/quarto-luz-leitura-640w.webp';
+import quartoLuzLeitura1024 from '../assets/images/reais/variantes/quarto-luz-leitura-1024w.webp';
+import quartoLuzLeitura1600 from '../assets/images/reais/variantes/quarto-luz-leitura-1600w.webp';
+
+import vestiarioChuveiros640 from '../assets/images/reais/variantes/vestiario-chuveiros-640w.webp';
+import vestiarioChuveiros1024 from '../assets/images/reais/variantes/vestiario-chuveiros-1024w.webp';
+import vestiarioChuveiros1600 from '../assets/images/reais/variantes/vestiario-chuveiros-1600w.webp';
+
 export interface ResponsiveImage {
   src: string;
   srcSet: string;
@@ -71,4 +99,11 @@ export const RESPONSIVE_IMAGES = {
   cozinha: makeResponsive(cozinha640, cozinha1024, cozinha1600, 1200, 1600),
   quartoColetivo3: makeResponsive(quartoColetivo3_640, quartoColetivo3_1024, quartoColetivo3_1600, 1200, 1600),
   patioLuzes: makeResponsive(patioLuzes640, patioLuzes1024, patioLuzes1600, 1200, 1600),
+  lockers: makeResponsive(lockers640, lockers1024, lockers1600, 1200, 1600),
+  vestiario: makeResponsive(vestiario640, vestiario1024, vestiario1600, 1200, 1600),
+  recepcaoEscada: makeResponsive(recepcaoEscada640, recepcaoEscada1024, recepcaoEscada1600, 1200, 1600),
+  recepcao: makeResponsive(recepcao640, recepcao1024, recepcao1600, 1200, 1600),
+  cozinhaCompleta: makeResponsive(cozinhaCompleta640, cozinhaCompleta1024, cozinhaCompleta1600, 1200, 1600),
+  quartoLuzLeitura: makeResponsive(quartoLuzLeitura640, quartoLuzLeitura1024, quartoLuzLeitura1600, 1200, 1600),
+  vestiarioChuveiros: makeResponsive(vestiarioChuveiros640, vestiarioChuveiros1024, vestiarioChuveiros1600, 1200, 1600),
 };

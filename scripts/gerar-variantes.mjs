@@ -16,6 +16,13 @@ const USED_PHOTOS = [
   'quarto-camas-ferro',
   'sala-de-estar',
   'cozinha',
+  'lockers',
+  'vestiario',
+  'recepcao-escada',
+  'recepcao',
+  'cozinha-completa',
+  'quarto-luz-leitura',
+  'vestiario-chuveiros',
 ];
 
 const WIDTHS = [640, 1024, 1600];

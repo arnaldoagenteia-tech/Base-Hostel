@@ -515,38 +515,48 @@ const Amenities = () => {
 };
 
 const GallerySection = () => {
-  const [currentSlide, setCurrentSlide] = useState(0);
-
   const galleryItems = [
     {
       img: IMAGES.salaDeEstar,
-      title: "Recepção & Convivência",
-      subtitle: "Ambiente amplo e acolhedor no casarão"
+      title: "Sala de estar",
+      alt: "Sala de estar e convivência em casarão restaurado no Base Hostel",
     },
     {
-      img: IMAGES.cozinha,
-      title: "Cozinha Social",
-      subtitle: "Área compartilhada para troca de experiências"
+      img: IMAGES.cozinhaCompleta,
+      title: "Cozinha compartilhada",
+      alt: "Cozinha compartilhada do Base Hostel com fogão, bancada e mesa",
     },
     {
-      img: IMAGES.quartoColetivo3,
-      title: "Dormitórios Climatizados",
-      subtitle: "Conforto, lockers e tomadas individuais"
+      img: IMAGES.quartoLuzLeitura,
+      title: "Quartos",
+      alt: "Beliche com luz de leitura individual no quarto do Base Hostel",
+    },
+    {
+      img: IMAGES.patio,
+      title: "Pátio",
+      alt: "Pátio interno arborizado para descanso no Base Hostel",
+    },
+    {
+      img: IMAGES.lockers,
+      title: "Guarda-volumes",
+      alt: "Armários numerados de madeira para guardar malas e pertences no Base Hostel",
+    },
+    {
+      img: IMAGES.vestiarioChuveiros,
+      title: "Vestiário",
+      alt: "Vestiário com boxes de chuveiro do Base Hostel",
+    },
+    {
+      img: IMAGES.recepcao,
+      title: "Recepção",
+      alt: "Recepção do Base Hostel com balcão de madeira e poltronas",
     },
     {
       img: IMAGES.patioLuzes,
-      title: "Pátio & Área Externa",
-      subtitle: "Privacidade e descanso no coração de Belém"
-    }
+      title: "Pátio à noite",
+      alt: "Pátio iluminado à noite com cordão de luzes no Base Hostel",
+    },
   ];
-
-  const prevSlide = () => {
-    setCurrentSlide((prev) => (prev === 0 ? galleryItems.length - 1 : prev - 1));
-  };
-
-  const nextSlide = () => {
-    setCurrentSlide((prev) => (prev === galleryItems.length - 1 ? 0 : prev + 1));
-  };
 
   return (
     <section className="py-20 sm:py-28 md:py-32 overflow-hidden w-full bg-white">
@@ -564,150 +574,72 @@ const GallerySection = () => {
           </p>
         </div>
 
-        {/* Mobile / Tablet Carousel View */}
-        <div className="block md:hidden">
-          <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-xl aspect-[4/3] sm:aspect-[16/10] bg-base-background border border-base-border">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={currentSlide}
-                initial={{ opacity: 0, scale: 0.98 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.98 }}
-                transition={{ duration: 0.3 }}
-                className="relative w-full h-full"
-              >
-                <img 
-                  src={galleryItems[currentSlide].img.src} 
-                  srcSet={galleryItems[currentSlide].img.srcSet}
-                  sizes="100vw"
-                  width={galleryItems[currentSlide].img.width}
-                  height={galleryItems[currentSlide].img.height}
-                  alt={galleryItems[currentSlide].title} 
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6 text-white z-10 space-y-1">
-                  <span className="text-[10px] sm:text-xs uppercase font-bold tracking-widest text-white/90 bg-black/40 backdrop-blur-md px-2.5 py-1 rounded-full inline-block mb-1 border border-white/20">
-                    {currentSlide + 1} / {galleryItems.length}
-                  </span>
-                  <h3 className="text-lg sm:text-xl font-display uppercase tracking-tight text-white font-bold">
-                    {galleryItems[currentSlide].title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-white/85 font-light">
-                    {galleryItems[currentSlide].subtitle}
-                  </p>
-                </div>
-              </motion.div>
-            </AnimatePresence>
+        {/* Mobile hint */}
+        <p className="md:hidden text-xs text-base-text-muted text-center mb-3">
+          Deslize para conhecer os espaços →
+        </p>
 
-            {/* Navigation Arrows */}
-            <button
-              onClick={prevSlide}
-              aria-label="Foto anterior"
-              className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/50 backdrop-blur-md text-white flex items-center justify-center hover:bg-black/70 active:scale-95 transition-all shadow-lg"
+        {/* Mobile Horizontal Scroll-Snap Carousel */}
+        <div
+          role="region"
+          aria-label="Galeria de espaços do Base Hostel"
+          className="flex md:hidden overflow-x-auto snap-x snap-mandatory gap-3.5 pb-3 -mx-4 px-4 scroll-pl-4"
+        >
+          {galleryItems.map((item, idx) => (
+            <figure
+              key={item.title}
+              className="snap-start shrink-0 w-[82%] sm:w-[62%] aspect-[4/3] rounded-2xl overflow-hidden shadow-md relative bg-base-background border border-base-border"
             >
-              <ChevronLeft size={20} />
-            </button>
-            <button
-              onClick={nextSlide}
-              aria-label="Próxima foto"
-              className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/50 backdrop-blur-md text-white flex items-center justify-center hover:bg-black/70 active:scale-95 transition-all shadow-lg"
-            >
-              <ChevronRight size={20} />
-            </button>
-          </div>
-
-          {/* Dots Indicator */}
-          <div className="flex justify-center items-center gap-2 mt-4">
-            {galleryItems.map((_, idx) => (
-              <button
-                key={idx}
-                onClick={() => setCurrentSlide(idx)}
-                aria-label={`Ir para foto ${idx + 1}`}
-                className={`h-2 rounded-full transition-all duration-300 ${
-                  currentSlide === idx 
-                    ? 'w-7 bg-base-primary' 
-                    : 'w-2 bg-base-secondary/20 hover:bg-base-secondary/40'
-                }`}
+              <img
+                src={item.img.src}
+                srcSet={item.img.srcSet}
+                sizes="(min-width: 640px) 62vw, 82vw"
+                width={item.img.width}
+                height={item.img.height}
+                alt={item.alt}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover"
               />
-            ))}
-          </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
+              <figcaption className="absolute bottom-0 left-0 right-0 p-4 text-white flex items-end justify-between gap-2">
+                <span className="font-display uppercase text-base font-bold tracking-tight leading-snug">
+                  {item.title}
+                </span>
+                <span className="text-[10px] uppercase font-bold tracking-widest text-white/90 bg-black/40 backdrop-blur-sm px-2 py-0.5 rounded-full border border-white/20 shrink-0">
+                  {idx + 1} / {galleryItems.length}
+                </span>
+              </figcaption>
+            </figure>
+          ))}
         </div>
 
-        {/* Desktop Bento Grid View */}
-        <div className="hidden md:grid md:grid-cols-4 gap-4 auto-rows-[280px] lg:auto-rows-[300px]">
-          <div className="md:col-span-2 md:row-span-2 rounded-[2rem] overflow-hidden shadow-md group relative">
-            <img 
-              src={IMAGES.salaDeEstar.src} 
-              srcSet={IMAGES.salaDeEstar.srcSet}
-              sizes="(min-width: 768px) 50vw, 100vw"
-              width={IMAGES.salaDeEstar.width}
-              height={IMAGES.salaDeEstar.height}
-              alt="Sala de estar e convivência do Base Hostel" 
-              loading="lazy"
-              decoding="async"
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6 text-white">
-              <div>
-                <p className="font-display uppercase text-lg font-bold">Recepção & Convivência</p>
-                <p className="text-xs text-white/80">Ambiente amplo e acolhedor</p>
-              </div>
-            </div>
-          </div>
-          <div className="rounded-[2rem] overflow-hidden shadow-md group relative">
-            <img 
-              src={IMAGES.cozinha.src} 
-              srcSet={IMAGES.cozinha.srcSet}
-              sizes="(min-width: 768px) 25vw, 100vw"
-              width={IMAGES.cozinha.width}
-              height={IMAGES.cozinha.height}
-              alt="Cozinha social equipada do Base Hostel" 
-              loading="lazy"
-              decoding="async"
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-5 text-white">
-              <p className="font-display uppercase text-sm font-bold">Cozinha Social</p>
-            </div>
-          </div>
-          <div className="rounded-[2rem] overflow-hidden shadow-md group relative">
-            <img 
-              src={IMAGES.quartoColetivo3.src} 
-              srcSet={IMAGES.quartoColetivo3.srcSet}
-              sizes="(min-width: 768px) 25vw, 100vw"
-              width={IMAGES.quartoColetivo3.width}
-              height={IMAGES.quartoColetivo3.height}
-              alt="Dormitório climatizado com beliches no Base Hostel" 
-              loading="lazy"
-              decoding="async"
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-5 text-white">
-              <p className="font-display uppercase text-sm font-bold">Dormitórios Climatizados</p>
-            </div>
-          </div>
-          <div className="md:col-span-2 rounded-[2rem] overflow-hidden shadow-md group relative">
-            <img 
-              src={IMAGES.patioLuzes.src} 
-              srcSet={IMAGES.patioLuzes.srcSet}
-              sizes="(min-width: 768px) 50vw, 100vw"
-              width={IMAGES.patioLuzes.width}
-              height={IMAGES.patioLuzes.height}
-              alt="Pátio iluminado e área externa de convivência do Base Hostel" 
-              loading="lazy"
-              decoding="async"
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6 text-white">
-              <div>
-                <p className="font-display uppercase text-base font-bold">Pátio & Área Externa</p>
-                <p className="text-xs text-white/80">Privacidade e descanso</p>
-              </div>
-            </div>
-          </div>
+        {/* Desktop Balanced 4x2 Grid */}
+        <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
+          {galleryItems.map((item) => (
+            <figure
+              key={item.title}
+              className="aspect-[4/3] rounded-3xl overflow-hidden shadow-md group relative bg-base-background border border-base-border/60"
+            >
+              <img
+                src={item.img.src}
+                srcSet={item.img.srcSet}
+                sizes="(min-width: 1024px) 25vw, 50vw"
+                width={item.img.width}
+                height={item.img.height}
+                alt={item.alt}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
+              <figcaption className="absolute bottom-0 left-0 right-0 p-5 text-white">
+                <span className="font-display uppercase text-sm lg:text-base font-bold tracking-tight">
+                  {item.title}
+                </span>
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </div>
     </section>
