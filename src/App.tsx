@@ -24,7 +24,6 @@ import { RESPONSIVE_IMAGES } from './lib/responsiveImages';
 import logoGrafite from './assets/brand/logo-grafite.svg';
 import logoMenta from './assets/brand/logo-menta.svg';
 import { GoogleReviewsSection } from './components/GoogleReviewsSection.js';
-import { DiariasSection } from './components/DiariasSection';
 import { useReveal } from './hooks/useReveal';
 import { MapaDicas } from './components/MapaDicas';
 import { track, buildHqBedsUrl } from './lib/track';
@@ -73,26 +72,20 @@ const Header = () => {
         </a>
 
         {/* Zone 2: Navigation (Tablet / Desktop) */}
-        <nav className="hidden md:flex items-center gap-5 lg:gap-7">
-          {[
-            { label: 'O Base', href: '#o-base' },
-            { label: 'Acomodações', href: '#acomodações' },
-            { label: 'Diárias', href: '#diarias' },
-            { label: 'Experiência', href: '#experiência' },
-            { label: 'Localização', href: '#localização' },
-          ].map((item) => (
+        <nav className="hidden md:flex items-center gap-6 lg:gap-8">
+          {['O Base', 'Acomodações', 'Experiência', 'Localização'].map((item) => (
             <a 
-              key={item.label} 
-              href={item.href}
-              className="text-xs lg:text-sm font-medium transition-colors text-base-secondary hover:text-base-text-muted whitespace-nowrap"
+              key={item} 
+              href={`#${item.toLowerCase().replace(' ', '-')}`}
+              className="text-xs lg:text-sm font-medium transition-colors text-base-secondary hover:text-base-text-muted"
             >
-              {item.label}
+              {item}
             </a>
           ))}
           <a
             href="/o-que-fazer"
             onClick={() => track("click_guia_link", { origem: "menu" })}
-            className="text-xs lg:text-sm font-medium transition-colors text-base-secondary hover:text-base-text-muted whitespace-nowrap"
+            className="text-xs lg:text-sm font-medium transition-colors text-base-secondary hover:text-base-text-muted"
           >
             O que fazer
           </a>
@@ -134,20 +127,14 @@ const Header = () => {
             className="w-full bg-white shadow-2xl border-b border-base-border md:hidden overflow-hidden"
           >
             <div className="w-full px-6 py-6 flex flex-col gap-4">
-              {[
-                { label: 'O Base', href: '#o-base' },
-                { label: 'Acomodações', href: '#acomodações' },
-                { label: 'Diárias', href: '#diarias' },
-                { label: 'Experiência', href: '#experiência' },
-                { label: 'Localização', href: '#localização' },
-              ].map((item) => (
+              {['O Base', 'Acomodações', 'Experiência', 'Localização'].map((item) => (
                 <a 
-                  key={item.label} 
-                  href={item.href}
+                  key={item} 
+                  href={`#${item.toLowerCase().replace(' ', '-')}`}
                   className="text-base font-semibold text-base-secondary py-2 border-b border-base-border/50 hover:text-base-primary transition-colors"
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  {item.label}
+                  {item}
                 </a>
               ))}
               <a
@@ -483,6 +470,16 @@ const Accommodations = () => {
             />
           ))}
         </div>
+
+        {/* Faixa discreta de aviso sobre café da manhã */}
+        <div className="mt-8 sm:mt-10 flex justify-center">
+          <div className="w-full md:w-auto inline-flex items-start sm:items-center justify-center gap-2.5 bg-[#E8FFF0] border border-[#2B2B2B]/15 text-[#2B2B2B] rounded-2xl px-4 sm:px-6 py-3 text-xs sm:text-sm leading-relaxed text-left sm:text-center">
+            <Coffee size={16} className="shrink-0 mt-0.5 sm:mt-0 text-[#2B2B2B]" aria-hidden="true" />
+            <span>
+              Café da manhã opcional: R$ 25 por pessoa/dia, das 7h30 às 10h. Pode ser incluído na reserva ou solicitado na recepção.
+            </span>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -668,7 +665,7 @@ const FAQ = () => {
     },
     { 
       q: "O café da manhã está incluso na diária?", 
-      a: "Não. O café da manhã é opcional e custa R$ 25 por pessoa/dia, servido das 7h30 às 10h. É só avisar na recepção. Você pode reservar a diária já com café da manhã — veja os valores na seção Diárias." 
+      a: "Não. O café da manhã é opcional e custa R$ 25 por pessoa/dia, servido das 7h30 às 10h. É só avisar na recepção." 
     },
     { 
       q: "O hostel tem ar-condicionado e Wi-Fi?", 
@@ -924,7 +921,6 @@ export default function App() {
         <BookingBar />
         <About />
         <Accommodations />
-        <DiariasSection />
         <Amenities />
         
         <GallerySection />
