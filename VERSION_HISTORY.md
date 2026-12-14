@@ -8,7 +8,8 @@ Documento oficial de versionamento e registro de mudanças (*Changelog*) do proj
 
 | Versão | Data | Commit | Descrição Principal |
 |---|---|---|---|
-| **v2.4.5** | 13/12/2026 | `6ebb8d9` | Galeria "Viva a Experiência Base" expandida de 4 para 8 fotos reais com variantes responsivas (`640w`/`1024w`/`1600w`), grid 4×2 no desktop, carrossel `scroll-snap` no celular e Lighthouse Mobile 97 (`CLS 0`) |
+| **v2.5.0** | 14/12/2026 | `tabela-diarias` | Nova seção "Diárias" com tabela comparativa (Sem café vs Com café da manhã) a partir de fonte única (`src/data/diarias.ts`), link no menu desktop/mobile, FAQ atualizado e `priceRange` (`R$ 95 – R$ 325`) no JSON-LD `Hostel` |
+| **v2.4.5** | 13/12/2026 | `ffa1d12` | Galeria "Viva a Experiência Base" expandida de 4 para 8 fotos reais com variantes responsivas (`640w`/`1024w`/`1600w`), grid 4×2 no desktop, carrossel `scroll-snap` no celular e Lighthouse Mobile 97 (`CLS 0`) |
 | **v2.4.4** | 13/12/2026 | `a4ede34` | Atualização do horário do café da manhã de `7h às 10h` para `7h30 às 10h` em `src/App.tsx` (apresentação, comodidades e FAQ) e `src/data/knowledge/baseHostelKnowledge.ts` |
 | **v2.4.3** | 13/12/2026 | `2a169e2` | Correção urgente do café da manhã: explicitado como opcional e pago à parte (`R$ 25 por pessoa/dia`, `7h às 10h`, não incluso na diária) no card de comodidades, texto de apresentação, FAQ e `baseHostelKnowledge.ts`; removido dos cards de acomodações |
 | **v2.4.2** | 09/12/2026 | `6157ea8` | Nova apresentação da seção de avaliações do Google (dados em `src/data/avaliacoes.ts`, nota 5,0 em destaque, selo "AVALIAÇÕES NO GOOGLE", carrossel por toque no celular, CTAs "Avaliar no Google" e "Ver todas no Google") + pergunta de check-in/recepção no FAQ |
@@ -34,6 +35,16 @@ Documento oficial de versionamento e registro de mudanças (*Changelog*) do proj
 ---
 
 ## 🚀 Detalhamento por Versão
+
+### [v2.5.0] — 2026-12-14
+#### 💰 Seção "Diárias" — Tarifas Sem Café e Com Café da Manhã
+- **Fonte única de dados (`src/data/diarias.ts`):**
+  - Centralizados os valores de Quarto compartilhado (`R$ 95` / `R$ 120`), Privativo 1 pessoa (`R$ 150` / `R$ 175`), Privativo 2 pessoas (`R$ 200` / `R$ 250`) e Privativo 3 pessoas (`R$ 250` / `R$ 325`), além das informações do café (`R$ 25 por pessoa · 7h30 às 10h`) e observação de tarifas.
+- **Componente e Navegação (`src/components/DiariasSection.tsx`, `src/App.tsx`):**
+  - Seção `#diarias` adicionada logo após Acomodações: tabela acessível (`<table>`/`<caption>`/`<th>`) no desktop com destaque leve em *Com café da manhã*, cards 2 colunas lado a lado sem rolagem horizontal no celular, selo do café e CTA **Reservar** (HQBeds).
+  - Item **"Diárias"** adicionado ao menu desktop e mobile; resposta do FAQ do café atualizada com referência à seção Diárias.
+- **SEO (`index.html`):**
+  - JSON-LD `Hostel` atualizado com `"priceRange": "R$ 95 – R$ 325"`.
 
 ### [v2.4.5] — 2026-12-13
 #### 🖼️ Galeria "Viva a Experiência Base" — 8 Fotos Reais (`6ebb8d9`)

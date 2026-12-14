@@ -24,6 +24,7 @@ import { RESPONSIVE_IMAGES } from './lib/responsiveImages';
 import logoGrafite from './assets/brand/logo-grafite.svg';
 import logoMenta from './assets/brand/logo-menta.svg';
 import { GoogleReviewsSection } from './components/GoogleReviewsSection.js';
+import { DiariasSection } from './components/DiariasSection';
 import { useReveal } from './hooks/useReveal';
 import { MapaDicas } from './components/MapaDicas';
 import { track, buildHqBedsUrl } from './lib/track';
@@ -72,20 +73,26 @@ const Header = () => {
         </a>
 
         {/* Zone 2: Navigation (Tablet / Desktop) */}
-        <nav className="hidden md:flex items-center gap-6 lg:gap-8">
-          {['O Base', 'Acomodações', 'Experiência', 'Localização'].map((item) => (
+        <nav className="hidden md:flex items-center gap-5 lg:gap-7">
+          {[
+            { label: 'O Base', href: '#o-base' },
+            { label: 'Acomodações', href: '#acomodações' },
+            { label: 'Diárias', href: '#diarias' },
+            { label: 'Experiência', href: '#experiência' },
+            { label: 'Localização', href: '#localização' },
+          ].map((item) => (
             <a 
-              key={item} 
-              href={`#${item.toLowerCase().replace(' ', '-')}`}
-              className="text-xs lg:text-sm font-medium transition-colors text-base-secondary hover:text-base-text-muted"
+              key={item.label} 
+              href={item.href}
+              className="text-xs lg:text-sm font-medium transition-colors text-base-secondary hover:text-base-text-muted whitespace-nowrap"
             >
-              {item}
+              {item.label}
             </a>
           ))}
           <a
             href="/o-que-fazer"
             onClick={() => track("click_guia_link", { origem: "menu" })}
-            className="text-xs lg:text-sm font-medium transition-colors text-base-secondary hover:text-base-text-muted"
+            className="text-xs lg:text-sm font-medium transition-colors text-base-secondary hover:text-base-text-muted whitespace-nowrap"
           >
             O que fazer
           </a>
@@ -127,14 +134,20 @@ const Header = () => {
             className="w-full bg-white shadow-2xl border-b border-base-border md:hidden overflow-hidden"
           >
             <div className="w-full px-6 py-6 flex flex-col gap-4">
-              {['O Base', 'Acomodações', 'Experiência', 'Localização'].map((item) => (
+              {[
+                { label: 'O Base', href: '#o-base' },
+                { label: 'Acomodações', href: '#acomodações' },
+                { label: 'Diárias', href: '#diarias' },
+                { label: 'Experiência', href: '#experiência' },
+                { label: 'Localização', href: '#localização' },
+              ].map((item) => (
                 <a 
-                  key={item} 
-                  href={`#${item.toLowerCase().replace(' ', '-')}`}
+                  key={item.label} 
+                  href={item.href}
                   className="text-base font-semibold text-base-secondary py-2 border-b border-base-border/50 hover:text-base-primary transition-colors"
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  {item}
+                  {item.label}
                 </a>
               ))}
               <a
@@ -655,7 +668,7 @@ const FAQ = () => {
     },
     { 
       q: "O café da manhã está incluso na diária?", 
-      a: "Não. O café da manhã é opcional e custa R$ 25 por pessoa/dia, servido das 7h30 às 10h. É só avisar na recepção." 
+      a: "Não. O café da manhã é opcional e custa R$ 25 por pessoa/dia, servido das 7h30 às 10h. É só avisar na recepção. Você pode reservar a diária já com café da manhã — veja os valores na seção Diárias." 
     },
     { 
       q: "O hostel tem ar-condicionado e Wi-Fi?", 
@@ -911,6 +924,7 @@ export default function App() {
         <BookingBar />
         <About />
         <Accommodations />
+        <DiariasSection />
         <Amenities />
         
         <GallerySection />
