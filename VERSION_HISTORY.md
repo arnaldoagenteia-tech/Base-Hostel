@@ -8,6 +8,7 @@ Documento oficial de versionamento e registro de mudanças (*Changelog*) do proj
 
 | Versão | Data | Commit | Descrição Principal |
 |---|---|---|---|
+| **v2.5.2** | 27/12/2026 | `admin-emails` | Adicionado `basehostel138@gmail.com` em `ADMIN_EMAILS` no `wrangler.toml` e ajustado middleware `/api/admin/*` para retornar `403` (`"Este e-mail não tem permissão para o painel"`) em vez de `401` quando autenticado no Access mas fora da lista |
 | **v2.5.1** | 14/12/2026 | `aviso-cafe` | Tabela de diárias (`107fb6b`) retirada a pedido do cliente e substituída por faixa discreta sobre o café da manhã opcional (`R$ 25 por pessoa/dia, 7h30 às 10h`) abaixo dos cards de Acomodações |
 | **v2.4.5** | 13/12/2026 | `6ebb8d9` | Galeria "Viva a Experiência Base" expandida de 4 para 8 fotos reais com variantes responsivas (`640w`/`1024w`/`1600w`), grid 4×2 no desktop, carrossel `scroll-snap` no celular e Lighthouse Mobile 97 (`CLS 0`) |
 | **v2.4.4** | 13/12/2026 | `a4ede34` | Atualização do horário do café da manhã de `7h às 10h` para `7h30 às 10h` em `src/App.tsx` (apresentação, comodidades e FAQ) e `src/data/knowledge/baseHostelKnowledge.ts` |
@@ -35,6 +36,11 @@ Documento oficial de versionamento e registro de mudanças (*Changelog*) do proj
 ---
 
 ## 🚀 Detalhamento por Versão
+
+### [v2.5.2] — 2026-12-27
+#### 🔐 Permissão de E-mails no Painel `/admin`
+- **E-mail adicionado**: `basehostel138@gmail.com` incluído em `ADMIN_EMAILS` no `wrangler.toml`.
+- **Tratamento de acesso negado**: `functions/api/admin/_middleware.ts` agora retorna `403` (`email_sem_permissao`) com a mensagem `"Este e-mail não tem permissão para o painel"` quando o usuário está autenticado no Cloudflare Access mas fora de `ADMIN_EMAILS`, evitando o falso aviso de sessão expirada (`401`) no frontend (`src/admin/api.ts`).
 
 ### [v2.5.1] — 2026-12-14
 #### ☕ Retirada da Tabela de Diárias e Faixa de Aviso do Café da Manhã

@@ -31,6 +31,7 @@ const FRIENDLY_ERROR_MAP: Record<string, string> = {
   conflito: 'Já existe um registro com esse nome.',
   nao_encontrado: 'Registro não encontrado.',
   origem_invalida: 'Requisição bloqueada por segurança. Recarregue a página e tente novamente.',
+  email_sem_permissao: 'Este e-mail não tem permissão para o painel',
   arquivo_muito_grande: 'A foto ultrapassou o limite de 1,5 MB.',
   tipo_arquivo_nao_suportado: 'Formato de foto não suportado. Use WebP ou JPEG.',
   assinatura_webp_invalida: 'O arquivo enviado não é uma imagem WebP válida.',
