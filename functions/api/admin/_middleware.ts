@@ -81,8 +81,13 @@ export const onRequest = async (context: AdminContext): Promise<Response> => {
       });
 
       const emailClaim = typeof payload.email === 'string' ? payload.email.trim().toLowerCase() : '';
-      if (!emailClaim || !allowedEmails.has(emailClaim)) {
+      if (!emailClaim) {
         return errorResponse('nao_autorizado', 401);
+      }
+      if (!allowedEmails.has(emailClaim)) {
+        return errorResponse('email_sem_permissao', 403, {
+          mensagem: 'Este e-mail não tem permissão para o painel',
+        });
       }
 
       verifiedEmail = emailClaim;
