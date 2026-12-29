@@ -32,8 +32,8 @@ import { MapaDicas } from './components/MapaDicas';
 import { track, buildHqBedsUrl } from './lib/track';
 
 const HERO_ROTATING_WORDS = [
-  "ao lado da Praça da República",
   "a passos do Theatro da Paz",
+  "ao lado da Praça da República",
   "no centro cultural de Belém",
   "perto de tudo em Belém"
 ];
@@ -273,7 +273,7 @@ const Hero = () => {
           animate={{ opacity: 1, y: 0 }}
           className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-display uppercase mb-4 sm:mb-6 tracking-normal sm:tracking-tight break-words"
         >
-          Base Hostel
+          Base Hostel{' '}
           <span className="block text-base sm:text-xl md:text-2xl font-sans font-semibold tracking-wide text-[#F6FF72] mt-2 sm:mt-3 normal-case">
             Hostel em Belém do Pará
           </span>
@@ -599,63 +599,35 @@ const GallerySection = () => {
           Deslize para conhecer os espaços →
         </p>
 
-        {/* Mobile Horizontal Scroll-Snap Carousel */}
+        {/* Mobile Horizontal Scroll-Snap Carousel & Desktop Balanced 4x2 Grid */}
         <div
           role="region"
           aria-label="Galeria de espaços do Base Hostel"
-          className="flex md:hidden overflow-x-auto snap-x snap-mandatory gap-3.5 pb-3 -mx-4 px-4 scroll-pl-4"
+          className="flex md:grid overflow-x-auto md:overflow-visible snap-x snap-mandatory md:grid-cols-2 lg:grid-cols-4 gap-3.5 md:gap-4 lg:gap-5 pb-3 md:pb-0 -mx-4 md:mx-0 px-4 md:px-0 scroll-pl-4"
         >
           {galleryItems.map((item, idx) => (
             <figure
               key={item.title}
-              className="snap-start shrink-0 w-[82%] sm:w-[62%] aspect-[4/3] rounded-2xl overflow-hidden shadow-md relative bg-base-background border border-base-border"
+              className="snap-start shrink-0 w-[82%] sm:w-[62%] md:w-auto aspect-[4/3] rounded-2xl md:rounded-3xl overflow-hidden shadow-md group relative bg-base-background border border-base-border md:border-base-border/60"
             >
               <img
                 src={item.img.src}
                 srcSet={item.img.srcSet}
-                sizes="(min-width: 640px) 62vw, 82vw"
+                sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, (min-width: 640px) 62vw, 82vw"
                 width={item.img.width}
                 height={item.img.height}
                 alt={item.alt}
                 loading="lazy"
                 decoding="async"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover md:group-hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
-              <figcaption className="absolute bottom-0 left-0 right-0 p-4 text-white flex items-end justify-between gap-2">
-                <span className="font-display uppercase text-base font-bold tracking-tight leading-snug">
+              <figcaption className="absolute bottom-0 left-0 right-0 p-4 md:p-5 text-white flex items-end justify-between gap-2">
+                <span className="font-display uppercase text-base md:text-sm lg:text-base font-bold tracking-tight leading-snug">
                   {item.title}
                 </span>
-                <span className="text-[10px] uppercase font-bold tracking-widest text-white/90 bg-black/40 backdrop-blur-sm px-2 py-0.5 rounded-full border border-white/20 shrink-0">
+                <span className="md:hidden text-[10px] uppercase font-bold tracking-widest text-white/90 bg-black/40 backdrop-blur-sm px-2 py-0.5 rounded-full border border-white/20 shrink-0">
                   {idx + 1} / {galleryItems.length}
-                </span>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-
-        {/* Desktop Balanced 4x2 Grid */}
-        <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
-          {galleryItems.map((item) => (
-            <figure
-              key={item.title}
-              className="aspect-[4/3] rounded-3xl overflow-hidden shadow-md group relative bg-base-background border border-base-border/60"
-            >
-              <img
-                src={item.img.src}
-                srcSet={item.img.srcSet}
-                sizes="(min-width: 1024px) 25vw, 50vw"
-                width={item.img.width}
-                height={item.img.height}
-                alt={item.alt}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
-              <figcaption className="absolute bottom-0 left-0 right-0 p-5 text-white">
-                <span className="font-display uppercase text-sm lg:text-base font-bold tracking-tight">
-                  {item.title}
                 </span>
               </figcaption>
             </figure>
@@ -687,7 +659,7 @@ const FAQ = () => {
     },
     { 
       q: "Quais tipos de quartos estão disponíveis?", 
-      a: "Temos dormitórios compartilhados femininos e mistos, além de quartos privativos e quartos para famílias." 
+      a: "Oferecemos dormitório misto compartilhado (até 8 pessoas), dormitório feminino (até 6 pessoas), quarto privativo (para 2 pessoas) e quarto familiar (para até 4 pessoas), todos com ar-condicionado." 
     },
     {
       q: "Qual o horário de check-in e da recepção?",
@@ -695,7 +667,7 @@ const FAQ = () => {
     },
     { 
       q: "Como faço para consultar valores e reservar?", 
-      a: "Clique no botão 'RESERVAR' ou 'VER DISPONIBILIDADE' para ser direcionado ao nosso motor oficial de reservas HQBeds com disponibilidade e tarifas em tempo real." 
+      a: "Você pode consultar valores e disponibilidade em tempo real clicando em 'Reservar' ou 'Ver disponibilidade' para acessar nosso motor oficial HQBeds, ou falar com a equipe pelo WhatsApp (91) 98550-7873." 
     },
     {
       q: "Onde fica o Base Hostel em Belém?",
@@ -704,14 +676,6 @@ const FAQ = () => {
     {
       q: "O Base Hostel fica perto do Theatro da Paz?",
       a: "Sim, estamos a passos do Theatro da Paz e da Praça da República, além de próximos à Estação das Docas, ao Mercado Ver-o-Peso e à Basílica de Nazaré."
-    },
-    {
-      q: "Quais tipos de quarto o hostel oferece?",
-      a: "Oferecemos dormitório misto compartilhado (até 8 pessoas), dormitório feminino (até 6 pessoas), quarto privativo (para 2 pessoas) e quarto familiar (para até 4 pessoas), todos com ar-condicionado."
-    },
-    {
-      q: "Como faço uma reserva?",
-      a: "Você pode consultar valores e disponibilidade em tempo real clicando em 'Reservar' ou 'Ver disponibilidade' para acessar nosso motor oficial HQBeds, ou falar com a equipe pelo WhatsApp (91) 98550-7873."
     },
     {
       q: "O hostel é uma boa opção para o Círio de Nazaré?",
@@ -737,18 +701,17 @@ const FAQ = () => {
                   {open === idx ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
                 </span>
               </button>
-              <AnimatePresence>
-                {open === idx && (
-                  <motion.div 
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: 'auto', opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    className="px-4 sm:px-6 pb-4 sm:pb-6 text-xs sm:text-sm text-base-text-muted leading-relaxed"
-                  >
+              <div
+                className={`grid transition-all duration-300 ease-out ${
+                  open === idx ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                }`}
+              >
+                <div className="overflow-hidden">
+                  <div className="px-4 sm:px-6 pb-4 sm:pb-6 text-xs sm:text-sm text-base-text-muted leading-relaxed">
                     {item.a}
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                  </div>
+                </div>
+              </div>
             </div>
           ))}
         </div>
