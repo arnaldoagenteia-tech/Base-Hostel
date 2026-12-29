@@ -8,6 +8,7 @@ Documento oficial de versionamento e registro de mudanças (*Changelog*) do proj
 
 | Versão | Data | Commit | Descrição Principal |
 |---|---|---|---|
+| **v2.6.0** | 29/12/2026 | `diferenciais-tracking` | 3 novos diferenciais nas comodidades (reconhecimento facial, armários com chave, estação de trabalho), fotos novas dos quartos Familiar e Privativo e da estação de trabalho na galeria, FAQ "O hostel é seguro?", `amenityFeature` no JSON-LD, banner de cookies (LGPD) com Google Tag Manager pronto para receber o ID, evento `click_whatsapp` global e seção "Cookies e publicidade" na Política de Privacidade |
 | **v2.5.2** | 27/12/2026 | `admin-emails` | Adicionado `basehostel138@gmail.com` em `ADMIN_EMAILS` no `wrangler.toml` e ajustado middleware `/api/admin/*` para retornar `403` (`"Este e-mail não tem permissão para o painel"`) em vez de `401` quando autenticado no Access mas fora da lista |
 | **v2.5.1** | 14/12/2026 | `aviso-cafe` | Tabela de diárias (`107fb6b`) retirada a pedido do cliente e substituída por faixa discreta sobre o café da manhã opcional (`R$ 25 por pessoa/dia, 7h30 às 10h`) abaixo dos cards de Acomodações |
 | **v2.4.5** | 13/12/2026 | `6ebb8d9` | Galeria "Viva a Experiência Base" expandida de 4 para 8 fotos reais com variantes responsivas (`640w`/`1024w`/`1600w`), grid 4×2 no desktop, carrossel `scroll-snap` no celular e Lighthouse Mobile 97 (`CLS 0`) |
