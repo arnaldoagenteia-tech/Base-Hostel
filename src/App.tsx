@@ -949,7 +949,7 @@ export default function App() {
                   </div>
 
                   <p className="text-xs sm:text-sm text-base-text-muted leading-relaxed">
-                    O Base Hostel está localizado no coração de Belém, em um casarão amplo e restaurado no tradicional bairro de Batista Campos. Localização perfeita para explorar a cidade a pé ou de transporte público.
+                    Para chegar ao Base Hostel, siga para a Rua Gama Abreu, 138, no bairro Batista Campos, tendo como referência a Praça da República e o Theatro da Paz. Localização prática para explorar a cidade a pé ou de transporte público.
                   </p>
 
                   <div className="space-y-2.5 pt-1">
