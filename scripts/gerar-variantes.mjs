@@ -23,6 +23,9 @@ const USED_PHOTOS = [
   'cozinha-completa',
   'quarto-luz-leitura',
   'vestiario-chuveiros',
+  'estacao-trabalho',
+  'quarto-familiar',
+  'quarto-privativo',
 ];
 
 const WIDTHS = [640, 1024, 1600];

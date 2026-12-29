@@ -232,6 +232,13 @@ export const GuiaApp: React.FC = () => {
             <a href="/termos.html" className="hover:text-[#F6FF72] transition-colors">
               Termos
             </a>
+            <button
+              type="button"
+              onClick={() => (window as any).bhOpenConsent?.()}
+              className="underline hover:text-[#F6FF72] transition-colors cursor-pointer"
+            >
+              Preferências de cookies
+            </button>
           </div>
         </div>
       </footer>
