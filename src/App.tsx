@@ -642,10 +642,6 @@ const FAQ = () => {
   const [open, setOpen] = useState(0);
   const questions = [
     { 
-      q: "Qual a localização do Base Hostel?", 
-      a: "Estamos localizados na Rua Gama Abreu, 138 - Batista Campos, Belém - PA. Uma localização privilegiada perto do Theatro da Paz, Estação das Docas, Ver-o-Peso e Basílica de Nazaré." 
-    },
-    { 
       q: "O café da manhã está incluso na diária?", 
       a: "Não. O café da manhã é opcional e custa R$ 25 por pessoa/dia, servido das 7h30 às 10h. É só avisar na recepção." 
     },
@@ -671,7 +667,7 @@ const FAQ = () => {
     },
     {
       q: "Onde fica o Base Hostel em Belém?",
-      a: "Ficamos na Rua Gama Abreu, 138, no bairro Batista Campos, no centro de Belém – PA, em uma região arborizada e fácil de se locomover a pé ou de transporte público."
+      a: "Ficamos na Rua Gama Abreu, 138, no bairro Batista Campos, no centro de Belém – PA, em uma região arborizada e fácil de se locomover a pé ou de transporte público, perto do Theatro da Paz, Estação das Docas, Ver-o-Peso e Basílica de Nazaré."
     },
     {
       q: "O Base Hostel fica perto do Theatro da Paz?",
