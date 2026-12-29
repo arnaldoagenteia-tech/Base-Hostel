@@ -558,6 +558,8 @@ function renderLayout(opts: {
     <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />${ldBlocks}
     <style>${SHARED_STYLES}</style>
+    <script defer src="/js/tracking-config.js"></script>
+    <script defer src="/js/consent.js"></script>
   </head>
   <body>
     <header class="site-header">
@@ -580,6 +582,7 @@ function renderLayout(opts: {
         <a href="/">Início</a>
         <a href="/o-que-fazer">O que fazer em Belém</a>
         <a href="/privacidade">Privacidade</a>
+        <button type="button" onclick="window.bhOpenConsent&&window.bhOpenConsent()" style="background:none;border:none;color:inherit;font:inherit;cursor:pointer;padding:0;text-decoration:underline;">Preferências de cookies</button>
         <a href="/termos">Termos</a>
       </p>
     </footer>

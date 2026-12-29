@@ -66,6 +66,18 @@ import vestiarioChuveiros640 from '../assets/images/reais/variantes/vestiario-ch
 import vestiarioChuveiros1024 from '../assets/images/reais/variantes/vestiario-chuveiros-1024w.webp';
 import vestiarioChuveiros1600 from '../assets/images/reais/variantes/vestiario-chuveiros-1600w.webp';
 
+import estacaoTrabalho640 from '../assets/images/reais/variantes/estacao-trabalho-640w.webp';
+import estacaoTrabalho1024 from '../assets/images/reais/variantes/estacao-trabalho-1024w.webp';
+import estacaoTrabalho1600 from '../assets/images/reais/variantes/estacao-trabalho-1600w.webp';
+
+import quartoFamiliar640 from '../assets/images/reais/variantes/quarto-familiar-640w.webp';
+import quartoFamiliar1024 from '../assets/images/reais/variantes/quarto-familiar-1024w.webp';
+import quartoFamiliar1600 from '../assets/images/reais/variantes/quarto-familiar-1600w.webp';
+
+import quartoPrivativo640 from '../assets/images/reais/variantes/quarto-privativo-640w.webp';
+import quartoPrivativo1024 from '../assets/images/reais/variantes/quarto-privativo-1024w.webp';
+import quartoPrivativo1600 from '../assets/images/reais/variantes/quarto-privativo-1600w.webp';
+
 export interface ResponsiveImage {
   src: string;
   srcSet: string;
@@ -106,4 +118,7 @@ export const RESPONSIVE_IMAGES = {
   cozinhaCompleta: makeResponsive(cozinhaCompleta640, cozinhaCompleta1024, cozinhaCompleta1600, 1200, 1600),
   quartoLuzLeitura: makeResponsive(quartoLuzLeitura640, quartoLuzLeitura1024, quartoLuzLeitura1600, 1200, 1600),
   vestiarioChuveiros: makeResponsive(vestiarioChuveiros640, vestiarioChuveiros1024, vestiarioChuveiros1600, 1200, 1600),
+  estacaoTrabalho: makeResponsive(estacaoTrabalho640, estacaoTrabalho1024, estacaoTrabalho1600, 1200, 1600),
+  quartoFamiliar: makeResponsive(quartoFamiliar640, quartoFamiliar1024, quartoFamiliar1600, 1200, 1600),
+  quartoPrivativo: makeResponsive(quartoPrivativo640, quartoPrivativo1024, quartoPrivativo1600, 1200, 1600),
 };

@@ -16,7 +16,10 @@ import {
   MessageSquare, 
   X,
   Menu,
-  Check
+  Check,
+  ScanFace,
+  Lock,
+  Laptop
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
@@ -430,18 +433,16 @@ const Accommodations = () => {
       features: ["Exclusivo para mulheres", "Ar-condicionado", "Locker individual", "Wi-Fi Gratuito"]
     },
     {
-      // TODO: trocar por foto real do quarto privativo/familiar quando o Jorge enviar
       title: "Quarto Privativo",
-      img: IMAGES.camaDetalhe,
-      alt: "Roupa de cama do Base Hostel",
+      img: IMAGES.quartoPrivativo,
+      alt: "Quarto privativo do Base Hostel com camas de solteiro e enxoval branco",
       capacity: "2",
       features: ["Privacidade total", "Cama de Casal", "Ar-condicionado"]
     },
     {
-      // TODO: trocar por foto real do quarto privativo/familiar quando o Jorge enviar
       title: "Quarto Familiar",
-      img: IMAGES.quartoCamasFerro,
-      alt: "Beliches com estrutura de ferro no Base Hostel",
+      img: IMAGES.quartoFamiliar,
+      alt: "Quarto familiar do Base Hostel com três camas de solteiro e armários com chave",
       capacity: "4",
       features: ["Espaço para famílias", "Ar-condicionado", "Wi-Fi Gratuito"]
     }
@@ -495,6 +496,9 @@ const Amenities = () => {
     { icon: MapPin, title: "Batista Campos", desc: "Coração cultural e histórico de Belém" },
     { icon: WashingMachine, title: "Lavanderia paga", desc: "Para lavar suas roupas durante a estadia" },
     { icon: AirVent, title: "Ar-condicionado", desc: "Quartos climatizados para o calor de Belém" },
+    { icon: ScanFace, title: "Entrada com reconhecimento facial", desc: "Só hóspedes cadastrados entram no casarão" },
+    { icon: Lock, title: "Armários com chave", desc: "Para guardar sua bagagem com tranquilidade" },
+    { icon: Laptop, title: "Estação de trabalho", desc: "Mesa com tomadas para trabalhar com o notebook" },
   ];
 
   return (
@@ -542,9 +546,9 @@ const GallerySection = () => {
       alt: "Beliche com luz de leitura individual no quarto do Base Hostel",
     },
     {
-      img: IMAGES.patio,
-      title: "Pátio",
-      alt: "Pátio interno arborizado para descanso no Base Hostel",
+      img: IMAGES.estacaoTrabalho,
+      title: "Estação de trabalho",
+      alt: "Mesa de trabalho com tomadas e cadeiras no Base Hostel",
     },
     {
       img: IMAGES.lockers,
@@ -670,6 +674,10 @@ const FAQ = () => {
     { 
       q: "O hostel tem ar-condicionado e Wi-Fi?", 
       a: "Sim! Todas as acomodações contam com ar-condicionado, Wi-Fi gratuito e áreas comuns completas." 
+    },
+    {
+      q: "O hostel é seguro?",
+      a: "Sim. A entrada no casarão é feita por reconhecimento facial, liberada só para hóspedes cadastrados, e você tem armários individuais com chave para guardar sua bagagem."
     },
     { 
       q: "Quais tipos de quartos estão disponíveis?", 
@@ -1101,7 +1109,16 @@ export default function App() {
                 Base Hostel Casarao Figueiredo LTDA · CNPJ 62.329.382/0001-59
               </p>
             </div>
-            <p>Rua Gama Abreu, 138 - Batista Campos, Belém - PA</p>
+            <div className="flex flex-col sm:flex-row items-center gap-3">
+              <button
+                type="button"
+                onClick={() => (window as any).bhOpenConsent?.()}
+                className="underline hover:text-[#F6FF72] transition-colors cursor-pointer"
+              >
+                Preferências de cookies
+              </button>
+              <p>Rua Gama Abreu, 138 - Batista Campos, Belém - PA</p>
+            </div>
           </div>
         </div>
       </footer>

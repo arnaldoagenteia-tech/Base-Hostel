@@ -49,8 +49,8 @@ export const BASE_HOSTEL_KNOWLEDGE: KnowledgeChunk[] = [
     id: "comodidades-001",
     category: "COMODIDADES",
     title: "Comodidades e Estrutura",
-    content: "O hostel oferece: ar-condicionado em todas as acomodações, Wi-Fi gratuito de alta velocidade em todas as áreas, café da manhã opcional (pago à parte, R$ 25 por pessoa/dia, servido das 7h30 às 10h, não incluso na diária), cozinha compartilhada totalmente equipada para preparar refeições, amplas áreas comuns e de convivência, e lockers individuais nos dormitórios compartilhados.",
-    keywords: ["comodidades", "servicos", "serviços", "cafe", "café", "cafe da manha", "café da manhã", "ar condicionado", "ar-condicionado", "climatizado", "wifi", "wi-fi", "internet", "cozinha", "cozinha compartilhada", "geladeira", "locker", "lockers", "armario", "armário"]
+    content: "O hostel oferece: ar-condicionado em todas as acomodações, Wi-Fi gratuito de alta velocidade em todas as áreas, café da manhã opcional (pago à parte, R$ 25 por pessoa/dia, servido das 7h30 às 10h, não incluso na diária), cozinha compartilhada totalmente equipada para preparar refeições, amplas áreas comuns e de convivência, entrada com reconhecimento facial (só hóspedes cadastrados entram no casarão), armários individuais com chave para guardar bagagem e estação de trabalho (mesa com tomadas para trabalhar com o notebook).",
+    keywords: ["comodidades", "servicos", "serviços", "cafe", "café", "cafe da manha", "café da manhã", "ar condicionado", "ar-condicionado", "climatizado", "wifi", "wi-fi", "internet", "cozinha", "cozinha compartilhada", "geladeira", "locker", "lockers", "armario", "armário", "reconhecimento facial", "segurança", "estação de trabalho", "notebook", "home office", "chave"]
   },
   {
     id: "checkin-001",
