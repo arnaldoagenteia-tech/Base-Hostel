@@ -174,7 +174,7 @@ export const MapaDicas: React.FC = () => {
             Guia do Bairro
           </span>
           <h3 className="text-xl sm:text-2xl md:text-3xl font-display uppercase tracking-tight text-base-secondary">
-            Dicas de Quem Vive Aqui
+            O que fazer em Belém do Pará
           </h3>
         </div>
         <p className="text-xs sm:text-sm text-base-text-muted">

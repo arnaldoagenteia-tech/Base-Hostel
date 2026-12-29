@@ -274,6 +274,9 @@ const Hero = () => {
           className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-display uppercase mb-4 sm:mb-6 tracking-normal sm:tracking-tight break-words"
         >
           Base Hostel
+          <span className="block text-base sm:text-xl md:text-2xl font-sans font-semibold tracking-wide text-[#F6FF72] mt-2 sm:mt-3 normal-case">
+            Hostel em Belém do Pará
+          </span>
         </motion.h1>
         <motion.p 
           initial={{ opacity: 0, y: 20 }}
@@ -318,7 +321,7 @@ const About = () => {
               O Espírito Base
             </span>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-display uppercase leading-[1.15] text-balance text-base-secondary">
-              Mais que uma cama, um ponto de encontro em Belém.
+              Conheça o Base Hostel em Belém do Pará
             </h2>
             <div className="space-y-4 sm:space-y-6 text-sm sm:text-base text-base-text-muted leading-relaxed">
               <p>
@@ -326,6 +329,9 @@ const About = () => {
               </p>
               <p>
                 Oferecemos dormitórios compartilhados femininos e mistos, além de quartos privativos e familiar. Conte com ar-condicionado, Wi-Fi gratuito, café da manhã opcional (pago à parte, das 7h30 às 10h) e áreas comuns feitas para trocar experiências com viajantes do mundo todo.
+              </p>
+              <p>
+                Para quem busca onde ficar em Belém com bom custo-benefício, estamos na Rua Gama Abreu, 138, no bairro Batista Campos — a passos do Theatro da Paz e perto do centro histórico. Recebemos turistas, mochileiros, viajantes a trabalho e pessoas que vêm à cidade para tratamento de saúde, com entrada por reconhecimento facial e estação de trabalho.
               </p>
             </div>
             <div className="flex gap-4 pt-2">
@@ -455,7 +461,7 @@ const Accommodations = () => {
           <span className="inline-block bg-[#F6FF72] text-[#2B2B2B] text-xs font-semibold uppercase tracking-[0.2em] px-3.5 py-1 rounded-full mb-1">
             Onde você vai descansar
           </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-display uppercase text-base-secondary">Escolha sua Base</h2>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-display uppercase text-base-secondary">Acomodações e hospedagem em Belém</h2>
         </div>
         <div 
           ref={ref}
@@ -581,7 +587,7 @@ const GallerySection = () => {
             Nossos Espaços
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-display uppercase text-base-secondary">
-            Viva a Experiência Base
+            Viva a experiência amazônica
           </h2>
           <p className="text-xs sm:text-sm md:text-base text-base-text-muted font-light max-w-xl mx-auto">
             Casarão histórico restaurado com espaços integrados para descanso, convivência e cultura local.
@@ -690,6 +696,26 @@ const FAQ = () => {
     { 
       q: "Como faço para consultar valores e reservar?", 
       a: "Clique no botão 'RESERVAR' ou 'VER DISPONIBILIDADE' para ser direcionado ao nosso motor oficial de reservas HQBeds com disponibilidade e tarifas em tempo real." 
+    },
+    {
+      q: "Onde fica o Base Hostel em Belém?",
+      a: "Ficamos na Rua Gama Abreu, 138, no bairro Batista Campos, no centro de Belém – PA, em uma região arborizada e fácil de se locomover a pé ou de transporte público."
+    },
+    {
+      q: "O Base Hostel fica perto do Theatro da Paz?",
+      a: "Sim, estamos a passos do Theatro da Paz e da Praça da República, além de próximos à Estação das Docas, ao Mercado Ver-o-Peso e à Basílica de Nazaré."
+    },
+    {
+      q: "Quais tipos de quarto o hostel oferece?",
+      a: "Oferecemos dormitório misto compartilhado (até 8 pessoas), dormitório feminino (até 6 pessoas), quarto privativo (para 2 pessoas) e quarto familiar (para até 4 pessoas), todos com ar-condicionado."
+    },
+    {
+      q: "Como faço uma reserva?",
+      a: "Você pode consultar valores e disponibilidade em tempo real clicando em 'Reservar' ou 'Ver disponibilidade' para acessar nosso motor oficial HQBeds, ou falar com a equipe pelo WhatsApp (91) 98550-7873."
+    },
+    {
+      q: "O hostel é uma boa opção para o Círio de Nazaré?",
+      a: "Sim, estamos no centro de Belém, próximos à Basílica Santuário de Nazaré e aos principais pontos da cidade. Como a procura é alta nessa época, recomendamos reservar com antecedência pelo site ou pelo WhatsApp."
     }
   ];
 
@@ -701,6 +727,8 @@ const FAQ = () => {
           {questions.map((item, idx) => (
             <div key={idx} className="bg-white rounded-2xl border border-base-border overflow-hidden transition-all">
               <button 
+                type="button"
+                aria-expanded={open === idx}
                 onClick={() => setOpen(open === idx ? -1 : idx)}
                 className="w-full p-4 sm:p-6 flex justify-between items-center text-left gap-4"
               >
@@ -942,7 +970,7 @@ export default function App() {
                   <span className="inline-block bg-[#F6FF72] text-[#2B2B2B] text-xs font-semibold uppercase tracking-[0.2em] px-3.5 py-1 rounded-full mb-1">
                     Como chegar
                   </span>
-                  <h2 className="text-3xl sm:text-4xl md:text-5xl font-display uppercase tracking-tight text-base-secondary">Perto de Tudo.</h2>
+                  <h2 className="text-3xl sm:text-4xl md:text-5xl font-display uppercase tracking-tight text-base-secondary">Hostel no centro cultural de Belém</h2>
                 </div>
 
                 <div className="space-y-5 sm:space-y-6">
